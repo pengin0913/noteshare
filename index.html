@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoteShare — 視覺化協作看板平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --success: #059669;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 62px;
+      padding: 0 24px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0f766e);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .mode-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      cursor: pointer;
+    }
+
+    .mode-pill.demo {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 10px;
+    }
+
+    .avatar-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .avatar-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      overflow: hidden;
+    }
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Auth View */
+    .auth-wrap {
+      min-height: calc(100vh - 62px);
+      display: grid;
+      place-items: center;
+      padding: 32px 16px;
+      background: radial-gradient(circle at 15% 20%, #dbeafe 0%, transparent 45%),
+                  radial-gradient(circle at 85% 80%, #ccfbf1 0%, transparent 45%),
+                  var(--bg);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .auth-card h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .auth-card p.sub {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 6px;
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .field textarea { resize: vertical; min-height: 96px; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Dashboard */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    .dash-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .dash-header h1 { margin: 0; font-size: 26px; font-weight: 800; }
+    .dash-header p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+    .boards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .board-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .board-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .board-cover {
+      height: 112px;
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      position: relative;
+    }
+    .board-icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .layout-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+    }
+    .board-card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .board-card-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .board-card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .board-card-meta {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--surface-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Wallpapers */
+    .wp-slate { background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%); }
+    .wp-ocean { background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); }
+    .wp-forest { background: linear-gradient(135deg, #10b981 0%, #0f766e 100%); }
+    .wp-sunset { background: linear-gradient(135deg, #f97316 0%, #db2777 100%); }
+    .wp-cork { background: linear-gradient(135deg, #d6b88d 0%, #b8915e 100%); }
+    .wp-midnight { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+
+    /* Board View */
+    .board-stage {
+      min-height: calc(100vh - 62px);
+      padding: 24px 24px 100px;
+    }
+    .board-stage.dark-text .board-hero-title,
+    .board-stage.dark-text .board-hero-sub { color: #0f172a; }
+    .board-stage.light-text .board-hero-title,
+    .board-stage.light-text .board-hero-sub { color: #ffffff; text-shadow: 0 1px 6px rgba(0,0,0,0.25); }
+
+    .board-toolbar {
+      max-width: 1360px;
+      margin: 0 auto 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .board-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .board-hero-title { margin: 0; font-size: 24px; font-weight: 800; }
+    .board-hero-sub { margin: 2px 0 0; font-size: 14px; opacity: 0.9; }
+
+    .board-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg-control {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Posts Layouts */
+    .posts-wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .posts-wrap.layout-wall {
+      column-count: 4;
+      column-gap: 18px;
+    }
+    @media (max-width: 1180px) { .posts-wrap.layout-wall { column-count: 3; } }
+    @media (max-width: 840px) { .posts-wrap.layout-wall { column-count: 2; } }
+    @media (max-width: 560px) { .posts-wrap.layout-wall { column-count: 1; } }
+
+    .posts-wrap.layout-wall .post-card {
+      break-inside: avoid;
+      margin-bottom: 18px;
+    }
+
+    .posts-wrap.layout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Post Card Colors */
+    .post-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.14s ease;
+    }
+    .post-card:hover { transform: translateY(-2px); }
+
+    .c-white { background: #ffffff; }
+    .c-rose { background: #ffe4e6; }
+    .c-amber { background: #fef3c7; }
+    .c-emerald { background: #d1fae5; }
+    .c-sky { background: #e0f2fe; }
+    .c-violet { background: #ede9fe; }
+
+    .post-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .post-author {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .post-time {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .post-menu {
+      display: flex;
+      gap: 4px;
+    }
+    .post-menu button {
+      border: none;
+      background: rgba(15, 23, 42, 0.06);
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--ink-2);
+    }
+    .post-menu button:hover { background: rgba(15, 23, 42, 0.14); }
+
+    .post-subject {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+    .post-body {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .post-link-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.05);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .post-link-box:hover { background: rgba(37, 99, 235, 0.08); }
+
+    .empty-state {
+      max-width: 460px;
+      margin: 64px auto;
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px dashed var(--border);
+    }
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 30;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: none;
+      background: #f59e0b;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease;
+    }
+    .fab:hover { transform: scale(1.05); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .modal-head h2 { margin: 0; font-size: 19px; font-weight: 800; }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .color-picker {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .color-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+    }
+    .color-dot.selected {
+      border-color: var(--ink);
+      transform: scale(1.12);
+    }
+
+    .wp-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .wp-opt {
+      height: 48px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .wp-opt.selected { border-color: var(--ink); box-shadow: 0 0 0 2px #fff inset; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 80;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="brand" id="brandHomeBtn">
+        <div class="brand-logo">N</div>
+        <span>NoteShare</span>
+      </div>
+      <span class="mode-pill" id="modeBadge" title="點擊設定 GAS API 連線">連線設定</span>
+    </div>
+
+    <div class="topbar-right">
+      <button class="btn btn-sm" id="openConfigBtn" type="button">⚙️ API 設定</button>
+      <div id="userMenuWrap" class="hidden" style="display:flex;align-items:center;gap:8px;">
+        <button class="avatar-btn" id="openProfileBtn" type="button">
+          <span class="avatar-circle" id="topAvatar">U</span>
+          <span id="topUserName">使用者</span>
+        </button>
+        <button class="btn btn-sm" id="logoutBtn" type="button">登出</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- View 1: Auth -->
+  <section id="viewAuth" class="auth-wrap">
+    <div class="auth-card">
+      <h1>歡迎使用 NoteShare</h1>
+      <p class="sub">視覺化協作看板平台 · Phase 1 核心版本</p>
+
+      <div id="googleBtnContainer" style="margin-bottom:12px;display:flex;justify-content:center;"></div>
+      <div id="googleFallbackHint" class="hint" style="text-align:center;margin-bottom:8px;"></div>
+
+      <div class="divider">或使用 Email 帳號密碼</div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLogin" type="button">登入</button>
+        <button class="tab-btn" id="tabRegister" type="button">註冊新帳號</button>
+      </div>
+
+      <form id="authForm">
+        <div class="field hidden" id="regNameField">
+          <label for="authName">顯示名稱</label>
+          <input id="authName" type="text" placeholder="例如：王小明老師" />
+        </div>
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" required placeholder="name@example.com" />
+        </div>
+        <div class="field">
+          <label for="authPassword">密碼（至少 6 碼）</label>
+          <input id="authPassword" type="password" required minlength="6" placeholder="請輸入密碼" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:6px;" type="submit" id="authSubmitBtn">登入 NoteShare</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- View 2: Dashboard -->
+  <section id="viewDashboard" class="container hidden">
+    <div class="dash-header">
+      <div>
+        <h1 id="dashGreeting">我的看板</h1>
+        <p>建立並管理您的視覺化協作看板，支援 Wall 瀑布流與 Grid 網格排版。</p>
+      </div>
+      <button class="btn btn-primary" id="openNewBoardBtn" type="button">＋ 建立新看板</button>
+    </div>
+    <div id="boardsGrid" class="boards-grid"></div>
+  </section>
+
+  <!-- View 3: Board Workspace -->
+  <section id="viewBoard" class="board-stage wp-slate dark-text hidden">
+    <div class="board-toolbar">
+      <div class="board-title-group">
+        <button class="btn btn-sm" id="backToDashBtn" type="button">← 看板列表</button>
+        <div class="board-icon-badge" id="boardIconDisplay">📌</div>
+        <div>
+          <h1 class="board-hero-title" id="boardTitleDisplay">看板標題</h1>
+          <p class="board-hero-sub" id="boardDescDisplay"></p>
+        </div>
+      </div>
+
+      <div class="board-actions">
+        <div class="seg-control">
+          <button class="seg-btn active" id="btnLayoutWall" type="button">Wall 瀑布流</button>
+          <button class="seg-btn" id="btnLayoutGrid" type="button">Grid 網格</button>
+        </div>
+        <button class="btn btn-sm" id="copyBoardLinkBtn" type="button">🔗 複製連結</button>
+        <button class="btn btn-sm" id="openBoardSettingsBtn" type="button">🎨 看板設定</button>
+      </div>
+    </div>
+
+    <div id="postsWrap" class="posts-wrap layout-wall"></div>
+    <button class="fab" id="openNewPostBtn" type="button">＋ 發布貼文</button>
+  </section>
+
+  <!-- Modal: API & Connection Settings -->
+  <div class="modal-backdrop" id="modalConfig">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>⚙️ GAS 後端與連線設定</h2>
+        <button class="btn btn-sm" data-close="modalConfig" type="button">✕</button>
+      </div>
+      <div class="field">
+        <label for="cfgApiUrl">GAS Web App API 網址</label>
+        <input id="cfgApiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        <div class="hint">留空將自動啟用「本機 Demo 展示模式」（資料存於瀏覽器 localStorage，可立即體驗完整介面）。</div>
+      </div>
+      <div class="field">
+        <label for="cfgGoogleClientId">Google OAuth Client ID（選填）</label>
+        <input id="cfgGoogleClientId" type="text" placeholder="1234567890-xxxx.apps.googleusercontent.com" />
+        <div class="hint">填入後將於登入頁啟用「使用 Google 帳戶登入」按鈕。</div>
+      </div>
+      <div id="pingResult" class="hint" style="margin-top:8px;font-weight:600;"></div>
+      <div class="modal-footer">
+        <button class="btn" id="testPingBtn" type="button">測試 API 連線</button>
+        <button class="btn btn-primary" id="saveConfigBtn" type="button">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Create / Edit Board -->
+  <div class="modal-backdrop" id="modalBoard">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalBoardTitle">建立新看板</h2>
+        <button class="btn btn-sm" data-close="modalBoard" type="button">✕</button>
+      </div>
+      <form id="boardForm">
+        <input type="hidden" id="bfBoardId" />
+        <div class="field">
+          <label for="bfTitle">看板標題</label>
+          <input id="bfTitle" type="text" required placeholder="例如：115 學年度公開課共備牆" />
+        </div>
+        <div class="field">
+          <label for="bfDesc">副標題說明（選填）</label>
+          <input id="bfDesc" type="text" placeholder="簡短說明此看板的討論主題或使用方式" />
+        </div>
+        <div style="display:grid;grid-template-columns:100px 1fr;gap:12px;">
+          <div class="field">
+            <label for="bfIcon">圖示</label>
+            <input id="bfIcon" type="text" value="📌" maxlength="4" style="text-align:center;font-size:18px;" />
+          </div>
+          <div class="field">
+            <label for="bfLayout">預設排版 (Layout)</label>
+            <select id="bfLayout">
+              <option value="wall">Wall（瀑布流牆面）</option>
+              <option value="grid">Grid（整齊網格）</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>選擇背景桌布</label>
+          <div class="wp-picker" id="wpPicker">
+            <div class="wp-opt wp-slate selected" data-wp="slate" title="雲霧灰"></div>
+            <div class="wp-opt wp-ocean" data-wp="ocean" title="海洋藍"></div>
+            <div class="wp-opt wp-forest" data-wp="forest" title="森林綠"></div>
+            <div class="wp-opt wp-sunset" data-wp="sunset" title="夕陽暖橘"></div>
+            <div class="wp-opt wp-cork" data-wp="cork" title="軟木塞"></div>
+            <div class="wp-opt wp-midnight" data-wp="midnight" title="午夜深藍"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-danger hidden" id="deleteBoardBtn" type="button" style="margin-right:auto;">刪除看板</button>
+          <button class="btn" data-close="modalBoard" type="button">取消</button>
+          <button class="btn btn-primary" type="submit" id="bfSubmitBtn">建立看板</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Create / Edit Post -->
+  <div class="modal-backdrop" id="modalPost">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalPostTitle">發布新貼文</h2>
+        <button class="btn btn-sm" data-close="modalPost" type="button">✕</button>
+      </div>
+      <form id="postForm">
+        <input type="hidden" id="pfPostId" />
+        <div class="field">
+          <label for="pfSubject">標題</label>
+          <input id="pfSubject" type="text" placeholder="輸入貼文主題..." />
+        </div>
+        <div class="field">
+          <label for="pfLink">連結網址（選填）</label>
+          <input id="pfLink" type="url" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label for="pfBody">內文</label>
+          <textarea id="pfBody" placeholder="寫下想分享的想法、筆記或討論內容..."></textarea>
+        </div>
+        <div class="field">
+          <label>卡片底色</label>
+          <div class="color-picker" id="colorPicker">
+            <div class="color-dot c-white selected" data-color="white" title="白"></div>
+            <div class="color-dot c-rose" data-color="rose" title="粉紅"></div>
+            <div class="color-dot c-amber" data-color="amber" title="暖黃"></div>
+            <div class="color-dot c-emerald" data-color="emerald" title="薄荷綠"></div>
+            <div class="color-dot c-sky" data-color="sky" title="晴空藍"></div>
+            <div class="color-dot c-violet" data-color="violet" title="淡紫"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" data-close="modalPost" type="button">取消</button>
+          <button class="btn btn-primary" type="submit" id="pfSubmitBtn">發布</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: User Profile & Password -->
+  <div class="modal-backdrop" id="modalProfile">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>👤 個人 Profile 與密碼設定</h2>
+        <button class="btn btn-sm" data-close="modalProfile" type="button">✕</button>
+      </div>
+      <form id="profileForm">
+        <div class="field">
+          <label>註冊 Email（唯讀）</label>
+          <input id="prEmail" type="email" disabled />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="field">
+            <label for="prName">顯示名稱</label>
+            <input id="prName" type="text" required />
+          </div>
+          <div class="field">
+            <label for="prHandle">專屬 Handle</label>
+            <input id="prHandle" type="text" required pattern="[a-zA-Z0-9_.-]{3,}" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="prAvatar">頭像圖片網址（選填）</label>
+          <input id="prAvatar" type="url" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label for="prBio">個人簡介</label>
+          <textarea id="prBio" style="min-height:68px;" placeholder="介紹一下自己..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-sm" type="submit">儲存個人資料</button>
+      </form>
+
+      <div class="divider">密碼安全設定</div>
+
+      <form id="passwordForm">
+        <div class="field" id="prCurPassWrap">
+          <label for="prCurPass">目前密碼</label>
+          <input id="prCurPass" type="password" placeholder="請輸入目前密碼" />
+        </div>
+        <div class="field">
+          <label for="prNewPass" id="prNewPassLabel">新密碼（至少 6 碼）</label>
+          <input id="prNewPass" type="password" required minlength="6" placeholder="請輸入新密碼" />
+        </div>
+        <button class="btn btn-sm" type="submit" id="prPassBtn">更新密碼</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ==========================================================================
+     * 預設組態（正式部署至 GitHub Pages 時可直接填入您的 GAS Web App URL）
+     * ======================================================================== */
+    const DEFAULT_CONFIG = {
+      apiUrl: 'https://script.google.com/macros/s/AKfycbzQ42FqqUcJgo_26_L7dKltPefl-TfLv05nsAZio4AOIHDmS0ECxXhOWojQTDZ07p0tCg/exec',           // 例如：'https://script.google.com/macros/s/AKfycb.../exec'
+      googleClientId: ''    // 例如：'1234567890-xxxx.apps.googleusercontent.com'
+    };
+
+    const LS_KEYS = {
+      CONFIG: 'noteshare_cfg_v1',
+      TOKEN: 'noteshare_token_v1',
+      DEMO_DB: 'noteshare_demo_db_v1'
+    };
+
+    const state = {
+      config: loadConfig(),
+      token: localStorage.getItem(LS_KEYS.TOKEN) || '',
+      user: null,
+      boards: [],
+      currentBoard: null,
+      posts: [],
+      authMode: 'login',
+      selectedWp: 'slate',
+      selectedColor: 'white'
+    };
+
+    function loadConfig() {
+      const saved = JSON.parse(localStorage.getItem(LS_KEYS.CONFIG) || '{}');
+      const params = new URLSearchParams(location.search);
+      return {
+        apiUrl: params.get('api') || saved.apiUrl || DEFAULT_CONFIG.apiUrl,
+        googleClientId: saved.googleClientId || DEFAULT_CONFIG.googleClientId
+      };
+    }
+
+    function isDemoMode() {
+      return !state.config.apiUrl;
+    }
+
+    /* ==========================================================================
+     * API 通訊層（自動切換 Live GAS API 或本機 Demo 展示模式）
+     * ======================================================================== */
+    async function apiCall(action, payload = {}) {
+      if (isDemoMode()) {
+        return demoApiCall(action, payload);
+      }
+      const res = await fetch(state.config.apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, token: state.token, payload })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || '請求失敗');
+      return data;
+    }
+
+    /* 本機 Demo 模式引擎（免部署 GAS 即可體驗 Phase 1 完整操作流程） */
+    function getDemoDb() {
+      const raw = localStorage.getItem(LS_KEYS.DEMO_DB);
+      if (raw) return JSON.parse(raw);
+      const now = new Date().toISOString();
+      const seed = {
+        users: [{
+          user_id: 'usr_demo01',
+          email: 'demo@noteshare.app',
+          password: 'password',
+          display_name: 'Demo 體驗老師',
+          handle: 'demo_teacher',
+          avatar_url: '',
+          bio: '正在體驗 NoteShare Phase 1 功能！',
+          has_password: true,
+          has_google: false,
+          created_at: now
+        }],
+        boards: [{
+          board_id: 'brd_welcome',
+          owner_id: 'usr_demo01',
+          owner_name: 'Demo 體驗老師',
+          title: '這是我的 NoteShare 看板',
+          description: '點擊右下角「＋發布貼文」或切換 Wall / Grid 排版體驗操作！',
+          icon: '📌',
+          layout: 'wall',
+          theme: { wallpaper: 'cork', colorScheme: 'light' },
+          created_at: now,
+          updated_at: now
+        }],
+        posts: [
+          {
+            post_id: 'pst_01',
+            board_id: 'brd_welcome',
+            author_id: 'usr_demo01',
+            author_name: 'Demo 體驗老師',
+            subject: '歡迎來到 NoteShare Phase 1',
+            body: '目前處於「本機 Demo 模式」，資料暫存於您的瀏覽器中。\n點擊右上角「⚙️ API 設定」填入部署後的 GAS Web App 網址，即可正式串接 Google Sheets 與 Google Drive！',
+            color: 'amber',
+            attach_type: 'none',
+            attach_url: '',
+            created_at: now
+          },
+          {
+            post_id: 'pst_02',
+            board_id: 'brd_welcome',
+            author_id: 'usr_demo01',
+            author_name: 'Demo 體驗老師',
+            subject: '支援連結貼文與卡片底色',
+            body: '每張貼文都可以挑選 6 種質感底色，並附上教學網站或參考連結。',
+            color: 'sky',
+            attach_type: 'link',
+            attach_url: 'https://developers.google.com/apps-script',
+            created_at: now
+          }
+        ]
+      };
+      localStorage.setItem(LS_KEYS.DEMO_DB, JSON.stringify(seed));
+      return seed;
+    }
+
+    function saveDemoDb(db) {
+      localStorage.setItem(LS_KEYS.DEMO_DB, JSON.stringify(db));
+    }
+
+    async function demoApiCall(action, p) {
+      const db = getDemoDb();
+      const now = new Date().toISOString();
+      const curUser = db.users.find(u => 'demo_' + u.user_id === state.token) || null;
+
+      if (action === 'auth.login') {
+        const u = db.users.find(x => x.email.toLowerCase() === String(p.email).toLowerCase() && x.password === p.password);
+        if (!u) throw new Error('Demo 帳號錯誤（預設帳密：demo@noteshare.app / password，或直接點「註冊新帳號」）');
+        return { ok: true, token: 'demo_' + u.user_id, user: u };
+      }
+      if (action === 'auth.register') {
+        if (db.users.some(x => x.email.toLowerCase() === String(p.email).toLowerCase())) {
+          throw new Error('此 Email 已註冊');
+        }
+        const u = {
+          user_id: 'usr_' + Math.random().toString(36).slice(2, 8),
+          email: p.email,
+          password: p.password,
+          display_name: p.display_name || p.email.split('@')[0],
+          handle: (p.email.split('@')[0]).replace(/[^a-z0-9]/gi, '').toLowerCase() + Math.floor(Math.random() * 99),
+          avatar_url: '',
+          bio: '',
+          has_password: true,
+          has_google: false,
+          created_at: now
+        };
+        db.users.push(u);
+        saveDemoDb(db);
+        return { ok: true, token: 'demo_' + u.user_id, user: u };
+      }
+      if (action === 'auth.me') {
+        if (!curUser) throw new Error('尚未登入');
+        return { ok: true, user: curUser };
+      }
+      if (action === 'auth.logout') return { ok: true };
+      if (action === 'profile.update') {
+        if (!curUser) throw new Error('尚未登入');
+        Object.assign(curUser, {
+          display_name: p.display_name || curUser.display_name,
+          handle: p.handle || curUser.handle,
+          avatar_url: p.avatar_url ?? curUser.avatar_url,
+          bio: p.bio ?? curUser.bio
+        });
+        saveDemoDb(db);
+        return { ok: true, user: curUser };
+      }
+      if (action === 'profile.setPassword') {
+        if (!curUser) throw new Error('尚未登入');
+        if (curUser.has_password && curUser.password !== p.current_password) {
+          throw new Error('目前密碼輸入錯誤');
+        }
+        curUser.password = p.new_password;
+        curUser.has_password = true;
+        saveDemoDb(db);
+        return { ok: true, user: curUser };
+      }
+      if (action === 'boards.list') {
+        const list = db.boards.filter(b => b.owner_id === curUser.user_id).map(b => ({
+          ...b,
+          post_count: db.posts.filter(x => x.board_id === b.board_id).length
+        }));
+        return { ok: true, boards: list };
+      }
+      if (action === 'boards.create') {
+        const b = {
+          board_id: 'brd_' + Math.random().toString(36).slice(2, 8),
+          owner_id: curUser.user_id,
+          owner_name: curUser.display_name,
+          title: p.title || '未命名看板',
+          description: p.description || '',
+          icon: p.icon || '📌',
+          layout: p.layout || 'wall',
+          theme: p.theme || { wallpaper: 'slate' },
+          post_count: 0,
+          created_at: now,
+          updated_at: now
+        };
+        db.boards.unshift(b);
+        saveDemoDb(db);
+        return { ok: true, board: b };
+      }
+      if (action === 'boards.get') {
+        const b = db.boards.find(x => x.board_id === p.board_id);
+        if (!b) throw new Error('找不到此看板');
+        const posts = db.posts.filter(x => x.board_id === b.board_id);
+        return { ok: true, board: b, posts };
+      }
+      if (action === 'boards.update') {
+        const b = db.boards.find(x => x.board_id === p.board_id);
+        if (!b) throw new Error('找不到看板');
+        Object.assign(b, {
+          title: p.title ?? b.title,
+          description: p.description ?? b.description,
+          icon: p.icon ?? b.icon,
+          layout: p.layout ?? b.layout,
+          theme: p.theme ?? b.theme,
+          updated_at: now
+        });
+        saveDemoDb(db);
+        return { ok: true, board: b };
+      }
+      if (action === 'boards.delete') {
+        db.boards = db.boards.filter(x => x.board_id !== p.board_id);
+        db.posts = db.posts.filter(x => x.board_id !== p.board_id);
+        saveDemoDb(db);
+        return { ok: true };
+      }
+      if (action === 'posts.create') {
+        const post = {
+          post_id: 'pst_' + Math.random().toString(36).slice(2, 8),
+          board_id: p.board_id,
+          author_id: curUser ? curUser.user_id : 'guest',
+          author_name: curUser ? curUser.display_name : '訪客',
+          subject: p.subject || '',
+          body: p.body || '',
+          color: p.color || 'white',
+          attach_type: p.attach_url ? 'link' : 'none',
+          attach_url: p.attach_url || '',
+          created_at: now
+        };
+        db.posts.unshift(post);
+        saveDemoDb(db);
+        return { ok: true, post };
+      }
+      if (action === 'posts.update') {
+        const post = db.posts.find(x => x.post_id === p.post_id);
+        if (!post) throw new Error('找不到貼文');
+        Object.assign(post, {
+          subject: p.subject ?? post.subject,
+          body: p.body ?? post.body,
+          color: p.color ?? post.color,
+          attach_url: p.attach_url ?? post.attach_url,
+          attach_type: (p.attach_url ?? post.attach_url) ? 'link' : 'none'
+        });
+        saveDemoDb(db);
+        return { ok: true, post };
+      }
+      if (action === 'posts.delete') {
+        db.posts = db.posts.filter(x => x.post_id !== p.post_id);
+        saveDemoDb(db);
+        return { ok: true };
+      }
+      throw new Error('不支援的操作：' + action);
+    }
+
+    /* ==========================================================================
+     * UI 渲染與互動邏輯
+     * ======================================================================== */
+    const $ = id => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function openModal(id) { $(id).classList.add('open'); }
+    function closeModal(id) { $(id).classList.remove('open'); }
+
+    function showView(name) {
+      ['viewAuth', 'viewDashboard', 'viewBoard'].forEach(v => $(v).classList.add('hidden'));
+      $(name).classList.remove('hidden');
+    }
+
+    function updateModeBadge() {
+      const badge = $('modeBadge');
+      if (isDemoMode()) {
+        badge.textContent = 'Demo 展示模式';
+        badge.classList.add('demo');
+      } else {
+        badge.textContent = 'GAS 雲端已連線';
+        badge.classList.remove('demo');
+      }
+    }
+
+    function updateUserHeader() {
+      const wrap = $('userMenuWrap');
+      if (!state.user) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      $('topUserName').textContent = state.user.display_name;
+      const av = $('topAvatar');
+      if (state.user.avatar_url) {
+        av.innerHTML = `<img src="${escapeHtml(state.user.avatar_url)}" alt="avatar" />`;
+      } else {
+        av.textContent = (state.user.display_name || 'U').slice(0, 1).toUpperCase();
+      }
+    }
+
+    function initGoogleSignIn() {
+      const box = $('googleBtnContainer');
+      const hint = $('googleFallbackHint');
+      box.innerHTML = '';
+
+      if (isDemoMode()) {
+        hint.textContent = 'Demo 測試帳密：demo@noteshare.app ／ password';
+        return;
+      }
+      if (!state.config.googleClientId) {
+        hint.textContent = '尚未設定 Google OAuth Client ID（可至右上角「API 設定」填入啟用 Google 一鍵登入）';
+        return;
+      }
+      hint.textContent = '';
+
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.initialize({
+          client_id: state.config.googleClientId,
+          callback: async (response) => {
+            try {
+              const res = await apiCall('auth.googleLogin', { credential: response.credential });
+              onAuthSuccess(res);
+            } catch (err) {
+              showToast('Google 登入失敗：' + err.message);
+            }
+          }
+        });
+        google.accounts.id.renderButton(box, {
+          theme: 'outline',
+          size: 'large',
+          width: 356,
+          text: 'continue_with'
+        });
+      }
+    }
+
+    function onAuthSuccess(res) {
+      state.token = res.token;
+      state.user = res.user;
+      localStorage.setItem(LS_KEYS.TOKEN, res.token);
+      updateUserHeader();
+      showToast('歡迎回來，' + state.user.display_name);
+      const boardParam = new URLSearchParams(location.search).get('board');
+      if (boardParam) {
+        openBoard(boardParam);
+      } else {
+        loadDashboard();
+      }
+    }
+
+    async function loadDashboard() {
+      showView('viewDashboard');
+      $('dashGreeting').textContent = `${state.user.display_name} 的看板`;
+      const grid = $('boardsGrid');
+      grid.innerHTML = '<div style="color:var(--muted);">載入看板中...</div>';
+      try {
+        const res = await apiCall('boards.list');
+        state.boards = res.boards || [];
+        renderDashboard();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function renderDashboard() {
+      const grid = $('boardsGrid');
+      if (!state.boards.length) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <h3>還沒有任何看板</h3>
+            <p style="color:var(--muted);font-size:14px;">點擊右上角「＋ 建立新看板」，立即打造您的第一個協作空間。</p>
+          </div>`;
+        return;
+      }
+      grid.innerHTML = state.boards.map(b => {
+        const wp = (b.theme && b.theme.wallpaper) || 'slate';
+        return `
+          <div class="board-card" data-board-id="${escapeHtml(b.board_id)}">
+            <div class="board-cover wp-${escapeHtml(wp)}">
+              <div class="board-icon-badge">${escapeHtml(b.icon || '📌')}</div>
+              <span class="layout-tag">${escapeHtml(b.layout || 'wall')}</span>
+            </div>
+            <div class="board-card-body">
+              <div class="board-card-title">${escapeHtml(b.title)}</div>
+              <div class="board-card-desc">${escapeHtml(b.description || '無副標題說明')}</div>
+              <div class="board-card-meta">
+                <span>${b.post_count || 0} 則貼文</span>
+                <span>${formatShortTime(b.updated_at)}</span>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      grid.querySelectorAll('.board-card').forEach(card => {
+        card.addEventListener('click', () => openBoard(card.dataset.boardId));
+      });
+    }
+
+    async function openBoard(boardId) {
+      showView('viewBoard');
+      $('postsWrap').innerHTML = '<div style="padding:32px;color:#fff;font-weight:600;">載入看板內容中...</div>';
+      try {
+        const res = await apiCall('boards.get', { board_id: boardId });
+        state.currentBoard = res.board;
+        state.posts = res.posts || [];
+        renderBoard();
+      } catch (err) {
+        showToast(err.message);
+        if (state.user) loadDashboard();
+      }
+    }
+
+    function renderBoard() {
+      const b = state.currentBoard;
+      const wp = (b.theme && b.theme.wallpaper) || 'slate';
+      const stage = $('viewBoard');
+      stage.className = `board-stage wp-${wp} ${wp === 'slate' ? 'dark-text' : 'light-text'}`;
+
+      $('boardIconDisplay').textContent = b.icon || '📌';
+      $('boardTitleDisplay').textContent = b.title;
+      $('boardDescDisplay').textContent = b.description || '';
+
+      const isGrid = b.layout === 'grid';
+      $('btnLayoutWall').classList.toggle('active', !isGrid);
+      $('btnLayoutGrid').classList.toggle('active', isGrid);
+
+      const wrap = $('postsWrap');
+      wrap.className = `posts-wrap ${isGrid ? 'layout-grid' : 'layout-wall'}`;
+
+      if (!state.posts.length) {
+        wrap.innerHTML = `
+          <div class="empty-state" style="column-span:all;grid-column:1/-1;">
+            <h3>這個看板還是空的</h3>
+            <p style="color:var(--muted);font-size:14px;">點擊右下角「＋ 發布貼文」或雙擊空白處新增第一則筆記！</p>
+          </div>`;
+        return;
+      }
+
+      wrap.innerHTML = state.posts.map(p => {
+        const canEdit = state.user && (state.user.user_id === p.author_id || state.user.user_id === b.owner_id);
+        return `
+          <article class="post-card c-${escapeHtml(p.color || 'white')}" data-post-id="${escapeHtml(p.post_id)}">
+            <div class="post-head">
+              <div>
+                <div class="post-author">${escapeHtml(p.author_name || '訪客')}</div>
+                <div class="post-time">${formatShortTime(p.created_at)}</div>
+              </div>
+              ${canEdit ? `
+                <div class="post-menu">
+                  <button type="button" data-edit="${escapeHtml(p.post_id)}">編輯</button>
+                  <button type="button" data-del="${escapeHtml(p.post_id)}">刪除</button>
+                </div>` : ''}
+            </div>
+            ${p.subject ? `<h3 class="post-subject">${escapeHtml(p.subject)}</h3>` : ''}
+            ${p.attach_url ? `<a class="post-link-box" href="${escapeHtml(p.attach_url)}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHtml(p.attach_url)}</a>` : ''}
+            ${p.body ? `<p class="post-body">${escapeHtml(p.body)}</p>` : ''}
+          </article>`;
+      }).join('');
+
+      wrap.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const post = state.posts.find(x => x.post_id === btn.dataset.edit);
+          if (post) openPostModal(post);
+        });
+      });
+
+      wrap.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('確定要刪除這則貼文嗎？')) return;
+          try {
+            await apiCall('posts.delete', { post_id: btn.dataset.del });
+            state.posts = state.posts.filter(x => x.post_id !== btn.dataset.del);
+            renderBoard();
+            showToast('已刪除貼文');
+          } catch (err) {
+            showToast(err.message);
+          }
+        });
+      });
+    }
+
+    function openBoardModal(board = null) {
+      $('modalBoardTitle').textContent = board ? '🎨 看板設定' : '＋ 建立新看板';
+      $('bfSubmitBtn').textContent = board ? '儲存變更' : '建立看板';
+      $('bfBoardId').value = board ? board.board_id : '';
+      $('bfTitle').value = board ? board.title : '';
+      $('bfDesc').value = board ? (board.description || '') : '';
+      $('bfIcon').value = board ? (board.icon || '📌') : '📌';
+      $('bfLayout').value = board ? (board.layout || 'wall') : 'wall';
+      $('deleteBoardBtn').classList.toggle('hidden', !board);
+
+      state.selectedWp = (board && board.theme && board.theme.wallpaper) || 'slate';
+      document.querySelectorAll('#wpPicker .wp-opt').forEach(el => {
+        el.classList.toggle('selected', el.dataset.wp === state.selectedWp);
+      });
+      openModal('modalBoard');
+    }
+
+    function openPostModal(post = null) {
+      $('modalPostTitle').textContent = post ? '編輯貼文' : '發布新貼文';
+      $('pfSubmitBtn').textContent = post ? '更新貼文' : '發布';
+      $('pfPostId').value = post ? post.post_id : '';
+      $('pfSubject').value = post ? (post.subject || '') : '';
+      $('pfLink').value = post ? (post.attach_url || '') : '';
+      $('pfBody').value = post ? (post.body || '') : '';
+      state.selectedColor = post ? (post.color || 'white') : 'white';
+      document.querySelectorAll('#colorPicker .color-dot').forEach(el => {
+        el.classList.toggle('selected', el.dataset.color === state.selectedColor);
+      });
+      openModal('modalPost');
+    }
+
+    function openProfileModal() {
+      const u = state.user;
+      if (!u) return;
+      $('prEmail').value = u.email;
+      $('prName').value = u.display_name || '';
+      $('prHandle').value = u.handle || '';
+      $('prAvatar').value = u.avatar_url || '';
+      $('prBio').value = u.bio || '';
+
+      $('prCurPassWrap').classList.toggle('hidden', !u.has_password);
+      $('prCurPass').required = Boolean(u.has_password);
+      $('prCurPass').value = '';
+      $('prNewPass').value = '';
+      $('prNewPassLabel').textContent = u.has_password ? '新密碼（至少 6 碼）' : '設定本機登入密碼（至少 6 碼）';
+      $('prPassBtn').textContent = u.has_password ? '變更密碼' : '設定密碼';
+      openModal('modalProfile');
+    }
+
+    /* ==========================================================================
+     * 事件綁定
+     * ======================================================================== */
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    $('brandHomeBtn').addEventListener('click', () => {
+      if (state.user) loadDashboard();
+    });
+
+    $('openConfigBtn').addEventListener('click', () => {
+      $('cfgApiUrl').value = state.config.apiUrl;
+      $('cfgGoogleClientId').value = state.config.googleClientId;
+      $('pingResult').textContent = '';
+      openModal('modalConfig');
+    });
+    $('modeBadge').addEventListener('click', () => $('openConfigBtn').click());
+
+    $('testPingBtn').addEventListener('click', async () => {
+      const url = $('cfgApiUrl').value.trim();
+      const box = $('pingResult');
+      if (!url) {
+        box.style.color = '#92400e';
+        box.textContent = '目前網址為空，將使用本機 Demo 模式。';
+        return;
+      }
+      box.style.color = '#475569';
+      box.textContent = '連線測試中...';
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'system.ping' })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          box.style.color = '#059669';
+          box.textContent = `連線成功！（資料庫初始化：${data.initialized ? '已完成' : '尚未執行 initDatabase()'}）`;
+        } else {
+          throw new Error(data.error);
+        }
+      } catch (err) {
+        box.style.color = '#dc2626';
+        box.textContent = '連線失敗：' + err.message;
+      }
+    });
+
+    $('saveConfigBtn').addEventListener('click', () => {
+      state.config = {
+        apiUrl: $('cfgApiUrl').value.trim(),
+        googleClientId: $('cfgGoogleClientId').value.trim()
+      };
+      localStorage.setItem(LS_KEYS.CONFIG, JSON.stringify(state.config));
+      state.token = '';
+      state.user = null;
+      localStorage.removeItem(LS_KEYS.TOKEN);
+      closeModal('modalConfig');
+      updateModeBadge();
+      updateUserHeader();
+      showView('viewAuth');
+      initGoogleSignIn();
+      showToast('設定已儲存，請重新登入');
+    });
+
+    $('tabLogin').addEventListener('click', () => {
+      state.authMode = 'login';
+      $('tabLogin').classList.add('active');
+      $('tabRegister').classList.remove('active');
+      $('regNameField').classList.add('hidden');
+      $('authSubmitBtn').textContent = '登入 NoteShare';
+    });
+
+    $('tabRegister').addEventListener('click', () => {
+      state.authMode = 'register';
+      $('tabRegister').classList.add('active');
+      $('tabLogin').classList.remove('active');
+      $('regNameField').classList.remove('hidden');
+      $('authSubmitBtn').textContent = '建立帳號並開始';
+    });
+
+    $('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('authSubmitBtn');
+      btn.disabled = true;
+      try {
+        const action = state.authMode === 'login' ? 'auth.login' : 'auth.register';
+        const res = await apiCall(action, {
+          email: $('authEmail').value.trim(),
+          password: $('authPassword').value,
+          display_name: $('authName').value.trim()
+        });
+        onAuthSuccess(res);
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $('logoutBtn').addEventListener('click', async () => {
+      try { await apiCall('auth.logout'); } catch (e) {}
+      state.token = '';
+      state.user = null;
+      localStorage.removeItem(LS_KEYS.TOKEN);
+      updateUserHeader();
+      showView('viewAuth');
+      initGoogleSignIn();
+      showToast('已登出');
+    });
+
+    $('openNewBoardBtn').addEventListener('click', () => openBoardModal(null));
+    $('openBoardSettingsBtn').addEventListener('click', () => openBoardModal(state.currentBoard));
+    $('backToDashBtn').addEventListener('click', () => loadDashboard());
+    $('openNewPostBtn').addEventListener('click', () => openPostModal(null));
+    $('openProfileBtn').addEventListener('click', () => openProfileModal());
+
+    $('viewBoard').addEventListener('dblclick', (e) => {
+      if (e.target.closest('.post-card, .board-toolbar, .fab')) return;
+      openPostModal(null);
+    });
+
+    document.querySelectorAll('#wpPicker .wp-opt').forEach(el => {
+      el.addEventListener('click', () => {
+        state.selectedWp = el.dataset.wp;
+        document.querySelectorAll('#wpPicker .wp-opt').forEach(x => x.classList.remove('selected'));
+        el.classList.add('selected');
+      });
+    });
+
+    document.querySelectorAll('#colorPicker .color-dot').forEach(el => {
+      el.addEventListener('click', () => {
+        state.selectedColor = el.dataset.color;
+        document.querySelectorAll('#colorPicker .color-dot').forEach(x => x.classList.remove('selected'));
+        el.classList.add('selected');
+      });
+    });
+
+    $('boardForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = $('bfBoardId').value;
+      const payload = {
+        board_id: id,
+        title: $('bfTitle').value.trim(),
+        description: $('bfDesc').value.trim(),
+        icon: $('bfIcon').value.trim() || '📌',
+        layout: $('bfLayout').value,
+        theme: { wallpaper: state.selectedWp, colorScheme: 'light' }
+      };
+      try {
+        if (id) {
+          const res = await apiCall('boards.update', payload);
+          state.currentBoard = res.board;
+          renderBoard();
+          showToast('看板設定已更新');
+        } else {
+          const res = await apiCall('boards.create', payload);
+          showToast('看板已建立');
+          openBoard(res.board.board_id);
+        }
+        closeModal('modalBoard');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $('deleteBoardBtn').addEventListener('click', async () => {
+      const id = $('bfBoardId').value;
+      if (!id || !confirm('確定要永久刪除此看板及所有貼文嗎？')) return;
+      try {
+        await apiCall('boards.delete', { board_id: id });
+        closeModal('modalBoard');
+        showToast('已刪除看板');
+        loadDashboard();
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    async function switchBoardLayout(layout) {
+      if (!state.currentBoard || state.currentBoard.layout === layout) return;
+      state.currentBoard.layout = layout;
+      renderBoard();
+      if (state.user && state.user.user_id === state.currentBoard.owner_id) {
+        try {
+          await apiCall('boards.update', { board_id: state.currentBoard.board_id, layout });
+        } catch (err) {
+          showToast(err.message);
+        }
+      }
+    }
+    $('btnLayoutWall').addEventListener('click', () => switchBoardLayout('wall'));
+    $('btnLayoutGrid').addEventListener('click', () => switchBoardLayout('grid'));
+
+    $('copyBoardLinkBtn').addEventListener('click', async () => {
+      if (!state.currentBoard) return;
+      const u = new URL(location.href);
+      u.searchParams.set('board', state.currentBoard.board_id);
+      try {
+        await navigator.clipboard.writeText(u.toString());
+        showToast('已複製看板連結！');
+      } catch (e) {
+        showToast('連結：' + u.toString());
+      }
+    });
+
+    $('postForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const postId = $('pfPostId').value;
+      const payload = {
+        post_id: postId,
+        board_id: state.currentBoard.board_id,
+        subject: $('pfSubject').value.trim(),
+        attach_url: $('pfLink').value.trim(),
+        body: $('pfBody').value.trim(),
+        color: state.selectedColor
+      };
+      try {
+        if (postId) {
+          const res = await apiCall('posts.update', payload);
+          const idx = state.posts.findIndex(x => x.post_id === postId);
+          if (idx !== -1) state.posts[idx] = res.post;
+          showToast('貼文已更新');
+        } else {
+          const res = await apiCall('posts.create', payload);
+          state.posts.unshift(res.post);
+          showToast('貼文已發布');
+        }
+        renderBoard();
+        closeModal('modalPost');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $('profileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await apiCall('profile.update', {
+          display_name: $('prName').value.trim(),
+          handle: $('prHandle').value.trim(),
+          avatar_url: $('prAvatar').value.trim(),
+          bio: $('prBio').value.trim()
+        });
+        state.user = res.user;
+        updateUserHeader();
+        showToast('個人資料已儲存');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $('passwordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await apiCall('profile.setPassword', {
+          current_password: $('prCurPass').value,
+          new_password: $('prNewPass').value
+        });
+        state.user = res.user;
+        openProfileModal();
+        showToast('密碼已成功更新');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatShortTime(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d)) return '';
+      return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    /* ==========================================================================
+     * 啟動程序
+     * ======================================================================== */
+    (async function bootstrap() {
+      updateModeBadge();
+      if (state.token) {
+        try {
+          const res = await apiCall('auth.me');
+          state.user = res.user;
+          updateUserHeader();
+          const boardParam = new URLSearchParams(location.search).get('board');
+          if (boardParam) {
+            openBoard(boardParam);
+          } else {
+            loadDashboard();
+          }
+          return;
+        } catch (e) {
+          state.token = '';
+          localStorage.removeItem(LS_KEYS.TOKEN);
+        }
+      }
+      showView('viewAuth');
+      setTimeout(initGoogleSignIn, 400);
+    })();
+  </script>
+</body>
+</html>
