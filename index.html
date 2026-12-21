@@ -21,9 +21,8 @@
       --primary-hover: #1d4ed8;
       --danger: #dc2626;
       --success: #059669;
-      --radius: 14px;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
-      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.12);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.14);
     }
 
     * { box-sizing: border-box; }
@@ -35,11 +34,7 @@
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
-
-    button, input, textarea, select {
-      font-family: inherit;
-      font-size: 14px;
-    }
+    button, input, textarea, select { font-family: inherit; font-size: 14px; }
 
     /* Top Header */
     .topbar {
@@ -47,27 +42,24 @@
       top: 0;
       z-index: 40;
       height: 62px;
-      padding: 0 24px;
-      background: rgba(255, 255, 255, 0.92);
+      padding: 0 20px;
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
-
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 19px;
+      font-size: 18px;
       letter-spacing: -0.02em;
-      color: var(--ink);
       cursor: pointer;
     }
-
     .brand-logo {
       width: 34px;
       height: 34px;
@@ -79,7 +71,6 @@
       font-size: 17px;
       font-weight: 800;
     }
-
     .mode-pill {
       font-size: 12px;
       font-weight: 600;
@@ -89,26 +80,18 @@
       color: #1d4ed8;
       border: 1px solid #bfdbfe;
       cursor: pointer;
+      white-space: nowrap;
     }
+    .mode-pill.demo { background: #fef3c7; color: #92400e; border-color: #fde68a; }
 
-    .mode-pill.demo {
-      background: #fef3c7;
-      color: #92400e;
-      border-color: #fde68a;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -116,27 +99,15 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
     .btn:hover { background: var(--surface-2); }
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-danger {
-      background: #fef2f2;
-      border-color: #fecaca;
-      color: var(--danger);
-    }
+    .btn-danger { background: #fef2f2; border-color: #fecaca; color: var(--danger); }
     .btn-danger:hover { background: #fee2e2; }
-    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
-    .btn-icon {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      border-radius: 10px;
-    }
+    .btn-sm { padding: 6px 11px; font-size: 13px; border-radius: 8px; }
 
     .avatar-btn {
       display: flex;
@@ -173,7 +144,6 @@
                   radial-gradient(circle at 85% 80%, #ccfbf1 0%, transparent 45%),
                   var(--bg);
     }
-
     .auth-card {
       width: 100%;
       max-width: 420px;
@@ -183,17 +153,8 @@
       padding: 32px;
       box-shadow: var(--shadow-md);
     }
-
-    .auth-card h1 {
-      margin: 0 0 6px;
-      font-size: 24px;
-      font-weight: 800;
-    }
-    .auth-card p.sub {
-      margin: 0 0 22px;
-      font-size: 14px;
-      color: var(--muted);
-    }
+    .auth-card h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; }
+    .auth-card p.sub { margin: 0 0 22px; font-size: 14px; color: var(--muted); }
 
     .tabs {
       display: grid;
@@ -201,7 +162,7 @@
       background: var(--surface-2);
       padding: 4px;
       border-radius: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .tab-btn {
       border: none;
@@ -212,20 +173,10 @@
       color: var(--muted);
       cursor: pointer;
     }
-    .tab-btn.active {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: var(--shadow-sm);
-    }
+    .tab-btn.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
 
     .field { margin-bottom: 14px; }
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-2);
-      margin-bottom: 6px;
-    }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
     .field input, .field textarea, .field select {
       width: 100%;
       padding: 10px 12px;
@@ -234,13 +185,12 @@
       background: var(--surface);
       color: var(--ink);
       outline: none;
-      transition: border-color 0.15s;
     }
     .field input:focus, .field textarea:focus, .field select:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
-    .field textarea { resize: vertical; min-height: 96px; }
+    .field textarea { resize: vertical; min-height: 90px; }
 
     .divider {
       display: flex;
@@ -250,37 +200,15 @@
       color: var(--muted);
       font-size: 12px;
     }
-    .divider::before, .divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
     /* Dashboard */
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 32px 24px 80px;
-    }
-
-    .dash-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
+    .container { max-width: 1220px; margin: 0 auto; padding: 32px 24px 80px; }
+    .dash-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
     .dash-header h1 { margin: 0; font-size: 26px; font-weight: 800; }
     .dash-header p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
 
-    .boards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
+    .boards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
     .board-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -291,68 +219,21 @@
       display: flex;
       flex-direction: column;
     }
-    .board-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .board-cover {
-      height: 112px;
-      padding: 14px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      position: relative;
-    }
+    .board-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .board-cover { height: 112px; padding: 14px; display: flex; align-items: flex-start; justify-content: space-between; }
     .board-icon-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.9);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      box-shadow: var(--shadow-sm);
+      width: 40px; height: 40px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      display: grid; place-items: center; font-size: 20px; box-shadow: var(--shadow-sm);
     }
     .layout-tag {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.72);
-      color: #fff;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      padding: 4px 9px; border-radius: 999px; background: rgba(15, 23, 42, 0.72); color: #fff;
     }
-    .board-card-body {
-      padding: 16px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .board-card-title {
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--ink);
-    }
-    .board-card-desc {
-      font-size: 13px;
-      color: var(--muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .board-card-meta {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--surface-2);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .board-card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .board-card-title { font-weight: 700; font-size: 16px; }
+    .board-card-desc { font-size: 13px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .board-card-meta { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--surface-2); display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
 
     /* Wallpapers */
     .wp-slate { background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%); }
@@ -362,102 +243,103 @@
     .wp-cork { background: linear-gradient(135deg, #d6b88d 0%, #b8915e 100%); }
     .wp-midnight { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
 
-    /* Board View */
-    .board-stage {
-      min-height: calc(100vh - 62px);
-      padding: 24px 24px 100px;
-    }
-    .board-stage.dark-text .board-hero-title,
-    .board-stage.dark-text .board-hero-sub { color: #0f172a; }
-    .board-stage.light-text .board-hero-title,
-    .board-stage.light-text .board-hero-sub { color: #ffffff; text-shadow: 0 1px 6px rgba(0,0,0,0.25); }
+    /* Board Stage */
+    .board-stage { min-height: calc(100vh - 62px); padding: 22px 24px 104px; }
+    .board-stage.dark-text .board-hero-title, .board-stage.dark-text .board-hero-sub { color: #0f172a; }
+    .board-stage.light-text .board-hero-title, .board-stage.light-text .board-hero-sub { color: #ffffff; text-shadow: 0 1px 6px rgba(0,0,0,0.25); }
 
     .board-toolbar {
-      max-width: 1360px;
-      margin: 0 auto 22px;
+      max-width: 1380px;
+      margin: 0 auto 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-    }
-    .board-title-group {
-      display: flex;
-      align-items: center;
       gap: 12px;
     }
-    .board-hero-title { margin: 0; font-size: 24px; font-weight: 800; }
-    .board-hero-sub { margin: 2px 0 0; font-size: 14px; opacity: 0.9; }
+    .board-title-group { display: flex; align-items: center; gap: 12px; }
+    .board-hero-title { margin: 0; font-size: 23px; font-weight: 800; }
+    .board-hero-sub { margin: 2px 0 0; font-size: 13.5px; opacity: 0.92; }
 
-    .board-actions {
+    .board-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* Search Box */
+    .search-box {
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: 10px;
+      padding: 0 10px;
+      height: 36px;
+      min-width: 210px;
+    }
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      padding: 0 6px;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .search-clear {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      padding: 2px 4px;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--ink-2);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      cursor: pointer;
+    }
+    .sync-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #10b981;
     }
 
     .seg-control {
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       padding: 3px;
       border-radius: 10px;
       border: 1px solid rgba(15, 23, 42, 0.12);
     }
-    .seg-btn {
-      border: none;
-      background: transparent;
-      padding: 6px 12px;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-2);
-      cursor: pointer;
-    }
-    .seg-btn.active {
-      background: var(--ink);
-      color: #fff;
-    }
+    .seg-btn { border: none; background: transparent; padding: 6px 11px; border-radius: 7px; font-size: 13px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+    .seg-btn.active { background: var(--ink); color: #fff; }
 
-    /* Posts Layouts */
-    .posts-wrap {
-      max-width: 1360px;
-      margin: 0 auto;
-    }
-
-    .posts-wrap.layout-wall {
-      column-count: 4;
-      column-gap: 18px;
-    }
-    @media (max-width: 1180px) { .posts-wrap.layout-wall { column-count: 3; } }
-    @media (max-width: 840px) { .posts-wrap.layout-wall { column-count: 2; } }
+    /* Posts Layout */
+    .posts-wrap { max-width: 1380px; margin: 0 auto; }
+    .posts-wrap.layout-wall { column-count: 4; column-gap: 18px; }
+    @media (max-width: 1220px) { .posts-wrap.layout-wall { column-count: 3; } }
+    @media (max-width: 860px) { .posts-wrap.layout-wall { column-count: 2; } }
     @media (max-width: 560px) { .posts-wrap.layout-wall { column-count: 1; } }
+    .posts-wrap.layout-wall .post-card { break-inside: avoid; margin-bottom: 18px; }
+    .posts-wrap.layout-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; align-items: start; }
 
-    .posts-wrap.layout-wall .post-card {
-      break-inside: avoid;
-      margin-bottom: 18px;
-    }
-
-    .posts-wrap.layout-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
-      align-items: start;
-    }
-
-    /* Post Card Colors */
+    /* Post Card */
     .post-card {
       background: #ffffff;
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
       border: 1px solid rgba(15, 23, 42, 0.08);
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: transform 0.14s ease;
     }
-    .post-card:hover { transform: translateY(-2px); }
-
     .c-white { background: #ffffff; }
     .c-rose { background: #ffe4e6; }
     .c-amber { background: #fef3c7; }
@@ -465,183 +347,313 @@
     .c-sky { background: #e0f2fe; }
     .c-violet { background: #ede9fe; }
 
-    .post-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .post-author {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-2);
-    }
-    .post-time {
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .post-menu {
-      display: flex;
-      gap: 4px;
-    }
+    .post-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .post-author { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+    .post-time { font-size: 11px; color: var(--muted); }
+    .post-menu { display: flex; gap: 4px; }
     .post-menu button {
-      border: none;
-      background: rgba(15, 23, 42, 0.06);
-      border-radius: 6px;
-      padding: 4px 7px;
-      font-size: 12px;
-      cursor: pointer;
-      color: var(--ink-2);
+      border: none; background: rgba(15, 23, 42, 0.06); border-radius: 6px;
+      padding: 3px 7px; font-size: 12px; cursor: pointer; color: var(--ink-2);
     }
     .post-menu button:hover { background: rgba(15, 23, 42, 0.14); }
 
-    .post-subject {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.38;
+    .post-subject { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.38; }
+    .post-body { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+
+    /* Media Attachments */
+    .media-box { border-radius: 10px; overflow: hidden; background: rgba(15, 23, 42, 0.05); }
+    .media-img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      cursor: zoom-in;
     }
-    .post-body {
-      margin: 0;
-      font-size: 14px;
+    .media-caption {
+      padding: 6px 10px;
+      font-size: 12px;
       color: var(--ink-2);
-      line-height: 1.6;
-      white-space: pre-wrap;
-      word-break: break-word;
+      background: rgba(15, 23, 42, 0.04);
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
     }
-    .post-link-box {
+
+    /* YouTube Lite Embed */
+    .yt-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0f172a;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .yt-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.92; }
+    .yt-play-btn {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 58px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(220, 38, 38, 0.92);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+    .yt-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+    /* PDF / File Box */
+    .pdf-box {
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .pdf-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.05);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      text-decoration: none;
-      color: var(--primary);
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
       font-size: 13px;
       font-weight: 600;
-      word-break: break-all;
     }
-    .post-link-box:hover { background: rgba(37, 99, 235, 0.08); }
+    .pdf-bar a { color: var(--primary); text-decoration: none; font-size: 12px; }
+    .pdf-frame { width: 100%; height: 220px; border: 0; border-top: 1px solid rgba(15, 23, 42, 0.1); display: block; }
 
-    .empty-state {
-      max-width: 460px;
-      margin: 64px auto;
-      text-align: center;
-      padding: 36px 24px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px dashed var(--border);
+    .post-link-box {
+      display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.05); border: 1px solid rgba(15, 23, 42, 0.08);
+      text-decoration: none; color: var(--primary); font-size: 13px; font-weight: 600; word-break: break-all;
     }
 
-    /* FAB */
-    .fab {
-      position: fixed;
-      right: 28px;
-      bottom: 28px;
-      z-index: 30;
-      padding: 14px 22px;
-      border-radius: 999px;
-      border: none;
-      background: #f59e0b;
-      color: #0f172a;
-      font-size: 15px;
-      font-weight: 800;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
-      cursor: pointer;
+    /* Reactions Bar */
+    .reactions-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      transition: transform 0.15s ease;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      position: relative;
     }
-    .fab:hover { transform: scale(1.05); }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px);
-      display: none;
-      place-items: center;
-      padding: 16px;
+    .rxn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.75);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
     }
-    .modal-backdrop.open { display: grid; }
-    .modal {
-      width: 100%;
-      max-width: 480px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border-radius: 18px;
-      padding: 24px;
+    .rxn-pill.mine {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      color: #1e40af;
+    }
+    .rxn-add-btn {
+      border: 1px dashed rgba(15, 23, 42, 0.22);
+      background: transparent;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--ink-2);
+    }
+    .rxn-add-btn:hover { background: rgba(15, 23, 42, 0.06); }
+    .emoji-popover {
+      position: absolute;
+      bottom: 34px;
+      left: 0;
+      z-index: 25;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 8px;
       box-shadow: var(--shadow-md);
+      display: flex;
+      gap: 4px;
     }
-    .modal-head {
+    .emoji-popover button {
+      border: none;
+      background: transparent;
+      font-size: 18px;
+      padding: 4px 5px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .emoji-popover button:hover { background: var(--surface-2); transform: scale(1.15); }
+
+    .cmt-count-btn {
+      margin-left: auto;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+    .cmt-count-btn:hover { background: rgba(15, 23, 42, 0.06); }
+
+    /* Comments Section */
+    .comments-box {
+      padding-top: 8px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cmt-item {
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    .cmt-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      gap: 6px;
+      margin-bottom: 3px;
     }
-    .modal-head h2 { margin: 0; font-size: 19px; font-weight: 800; }
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+    .cmt-author { font-weight: 700; font-size: 12px; color: var(--ink); }
+    .cmt-time { font-size: 11px; color: var(--muted); }
+    .cmt-actions button {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 11px; cursor: pointer; padding: 2px 4px;
     }
+    .cmt-actions button:hover { color: var(--ink); }
+    .cmt-text { color: var(--ink-2); line-height: 1.48; white-space: pre-wrap; word-break: break-word; }
 
-    .color-picker {
+    .cmt-form {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
     }
-    .color-dot {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
+    .cmt-form input {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      background: rgba(255, 255, 255, 0.88);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .cmt-form input:focus { border-color: var(--primary); }
+    .cmt-form button {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .color-dot.selected {
-      border-color: var(--ink);
-      transform: scale(1.12);
-    }
 
-    .wp-picker {
+    /* Attach Mode Tabs in Post Modal */
+    .attach-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
     }
-    .wp-opt {
-      height: 48px;
-      border-radius: 10px;
-      border: 2px solid transparent;
+    .attach-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
+      color: var(--ink-2);
     }
+    .attach-tab.active {
+      background: #eff6ff;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .upload-dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--surface-2);
+      transition: border-color 0.15s;
+    }
+    .upload-dropzone:hover { border-color: var(--primary); }
+    .upload-preview {
+      margin-top: 10px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 8px;
+      font-size: 12.5px;
+    }
+    .upload-preview img { width: 100%; max-height: 180px; object-fit: contain; display: block; border-radius: 6px; }
+
+    /* Empty State & FAB */
+    .empty-state {
+      max-width: 460px; margin: 64px auto; text-align: center; padding: 36px 24px;
+      border-radius: 18px; background: rgba(255, 255, 255, 0.92); border: 1px dashed var(--border);
+    }
+    .fab {
+      position: fixed; right: 26px; bottom: 26px; z-index: 30;
+      padding: 14px 22px; border-radius: 999px; border: none;
+      background: #f59e0b; color: #0f172a; font-size: 15px; font-weight: 800;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25); cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .fab:hover { transform: scale(1.05); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(15, 23, 42, 0.88);
+      display: none; place-items: center; padding: 24px; cursor: zoom-out;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px);
+      display: none; place-items: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border-radius: 18px; padding: 24px; box-shadow: var(--shadow-md);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-head h2 { margin: 0; font-size: 19px; font-weight: 800; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+    .color-picker { display: flex; gap: 10px; flex-wrap: wrap; }
+    .color-dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; }
+    .color-dot.selected { border-color: var(--ink); transform: scale(1.12); }
+
+    .wp-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .wp-opt { height: 48px; border-radius: 10px; border: 2px solid transparent; cursor: pointer; }
     .wp-opt.selected { border-color: var(--ink); box-shadow: 0 0 0 2px #fff inset; }
 
-    /* Toast */
     .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      z-index: 80;
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      z-index: 100; background: #0f172a; color: #fff; padding: 10px 18px;
+      border-radius: 10px; font-size: 13.5px; font-weight: 600; opacity: 0;
+      pointer-events: none; transition: all 0.2s ease;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -652,14 +664,13 @@
 <body>
   <!-- Top Bar -->
   <header class="topbar">
-    <div style="display:flex;align-items:center;gap:12px;">
+    <div style="display:flex;align-items:center;gap:10px;">
       <div class="brand" id="brandHomeBtn">
         <div class="brand-logo">N</div>
         <span>NoteShare</span>
       </div>
       <span class="mode-pill" id="modeBadge" title="點擊設定 GAS API 連線">連線設定</span>
     </div>
-
     <div class="topbar-right">
       <button class="btn btn-sm" id="openConfigBtn" type="button">⚙️ API 設定</button>
       <div id="userMenuWrap" class="hidden" style="display:flex;align-items:center;gap:8px;">
@@ -676,9 +687,9 @@
   <section id="viewAuth" class="auth-wrap">
     <div class="auth-card">
       <h1>歡迎使用 NoteShare</h1>
-      <p class="sub">視覺化協作看板平台 · Phase 1 核心版本</p>
+      <p class="sub">視覺化協作看板平台 · Phase 2 多媒體與互動版</p>
 
-      <div id="googleBtnContainer" style="margin-bottom:12px;display:flex;justify-content:center;"></div>
+      <div id="googleBtnContainer" style="margin-bottom:10px;display:flex;justify-content:center;"></div>
       <div id="googleFallbackHint" class="hint" style="text-align:center;margin-bottom:8px;"></div>
 
       <div class="divider">或使用 Email 帳號密碼</div>
@@ -711,7 +722,7 @@
     <div class="dash-header">
       <div>
         <h1 id="dashGreeting">我的看板</h1>
-        <p>建立並管理您的視覺化協作看板，支援 Wall 瀑布流與 Grid 網格排版。</p>
+        <p>建立並管理您的視覺化協作看板，支援圖片/PDF 上傳、YouTube 內嵌、Emoji 按讚與留言討論。</p>
       </div>
       <button class="btn btn-primary" id="openNewBoardBtn" type="button">＋ 建立新看板</button>
     </div>
@@ -731,20 +742,35 @@
       </div>
 
       <div class="board-actions">
-        <div class="seg-control">
-          <button class="seg-btn active" id="btnLayoutWall" type="button">Wall 瀑布流</button>
-          <button class="seg-btn" id="btnLayoutGrid" type="button">Grid 網格</button>
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="searchInput" type="text" placeholder="搜尋貼文、作者或留言..." />
+          <button class="search-clear hidden" id="searchClearBtn" type="button" title="清除搜尋">✕</button>
         </div>
-        <button class="btn btn-sm" id="copyBoardLinkBtn" type="button">🔗 複製連結</button>
-        <button class="btn btn-sm" id="openBoardSettingsBtn" type="button">🎨 看板設定</button>
+        <button class="sync-badge" id="manualSyncBtn" type="button" title="點擊立即同步最新內容">
+          <span class="sync-dot"></span>
+          <span id="syncStatusText">自動同步中</span>
+        </button>
+        <div class="seg-control">
+          <button class="seg-btn active" id="btnLayoutWall" type="button">Wall</button>
+          <button class="seg-btn" id="btnLayoutGrid" type="button">Grid</button>
+        </div>
+        <button class="btn btn-sm" id="copyBoardLinkBtn" type="button">🔗 分享</button>
+        <button class="btn btn-sm" id="openBoardSettingsBtn" type="button">🎨 設定</button>
       </div>
     </div>
 
+    <div id="searchBanner" class="hidden" style="max-width:1380px;margin:0 auto 14px;font-size:13px;font-weight:700;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,0.88);color:var(--ink);"></div>
     <div id="postsWrap" class="posts-wrap layout-wall"></div>
     <button class="fab" id="openNewPostBtn" type="button">＋ 發布貼文</button>
   </section>
 
-  <!-- Modal: API & Connection Settings -->
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="預覽圖片" />
+  </div>
+
+  <!-- Modal: API Config -->
   <div class="modal-backdrop" id="modalConfig">
     <div class="modal">
       <div class="modal-head">
@@ -754,12 +780,11 @@
       <div class="field">
         <label for="cfgApiUrl">GAS Web App API 網址</label>
         <input id="cfgApiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
-        <div class="hint">留空將自動啟用「本機 Demo 展示模式」（資料存於瀏覽器 localStorage，可立即體驗完整介面）。</div>
+        <div class="hint">留空將啟用「本機 Demo 展示模式」（支援圖片上傳、YouTube、按讚與留言完整體驗）。</div>
       </div>
       <div class="field">
         <label for="cfgGoogleClientId">Google OAuth Client ID（選填）</label>
         <input id="cfgGoogleClientId" type="text" placeholder="1234567890-xxxx.apps.googleusercontent.com" />
-        <div class="hint">填入後將於登入頁啟用「使用 Google 帳戶登入」按鈕。</div>
       </div>
       <div id="pingResult" class="hint" style="margin-top:8px;font-weight:600;"></div>
       <div class="modal-footer">
@@ -784,7 +809,7 @@
         </div>
         <div class="field">
           <label for="bfDesc">副標題說明（選填）</label>
-          <input id="bfDesc" type="text" placeholder="簡短說明此看板的討論主題或使用方式" />
+          <input id="bfDesc" type="text" placeholder="簡短說明此看板的討論主題" />
         </div>
         <div style="display:grid;grid-template-columns:100px 1fr;gap:12px;">
           <div class="field">
@@ -792,7 +817,7 @@
             <input id="bfIcon" type="text" value="📌" maxlength="4" style="text-align:center;font-size:18px;" />
           </div>
           <div class="field">
-            <label for="bfLayout">預設排版 (Layout)</label>
+            <label for="bfLayout">預設排版</label>
             <select id="bfLayout">
               <option value="wall">Wall（瀑布流牆面）</option>
               <option value="grid">Grid（整齊網格）</option>
@@ -802,12 +827,12 @@
         <div class="field">
           <label>選擇背景桌布</label>
           <div class="wp-picker" id="wpPicker">
-            <div class="wp-opt wp-slate selected" data-wp="slate" title="雲霧灰"></div>
-            <div class="wp-opt wp-ocean" data-wp="ocean" title="海洋藍"></div>
-            <div class="wp-opt wp-forest" data-wp="forest" title="森林綠"></div>
-            <div class="wp-opt wp-sunset" data-wp="sunset" title="夕陽暖橘"></div>
-            <div class="wp-opt wp-cork" data-wp="cork" title="軟木塞"></div>
-            <div class="wp-opt wp-midnight" data-wp="midnight" title="午夜深藍"></div>
+            <div class="wp-opt wp-slate selected" data-wp="slate"></div>
+            <div class="wp-opt wp-ocean" data-wp="ocean"></div>
+            <div class="wp-opt wp-forest" data-wp="forest"></div>
+            <div class="wp-opt wp-sunset" data-wp="sunset"></div>
+            <div class="wp-opt wp-cork" data-wp="cork"></div>
+            <div class="wp-opt wp-midnight" data-wp="midnight"></div>
           </div>
         </div>
         <div class="modal-footer">
@@ -819,7 +844,7 @@
     </div>
   </div>
 
-  <!-- Modal: Create / Edit Post -->
+  <!-- Modal: Create / Edit Post (Phase 2 Media Support) -->
   <div class="modal-backdrop" id="modalPost">
     <div class="modal">
       <div class="modal-head">
@@ -832,25 +857,65 @@
           <label for="pfSubject">標題</label>
           <input id="pfSubject" type="text" placeholder="輸入貼文主題..." />
         </div>
+
         <div class="field">
-          <label for="pfLink">連結網址（選填）</label>
-          <input id="pfLink" type="url" placeholder="https://..." />
+          <label>附件類型</label>
+          <div class="attach-tabs" id="attachTabs">
+            <button type="button" class="attach-tab active" data-atype="none">無附件</button>
+            <button type="button" class="attach-tab" data-atype="image">🖼️ 圖片</button>
+            <button type="button" class="attach-tab" data-atype="pdf">📄 PDF</button>
+            <button type="button" class="attach-tab" data-atype="link">🎬 連結/YT</button>
+          </div>
+
+          <!-- Panel: Image Upload -->
+          <div id="panelImage" class="hidden">
+            <label class="upload-dropzone" for="pfImageInput">
+              <div style="font-weight:700;">點擊選擇圖片（自動壓縮上傳至 Google Drive）</div>
+              <div class="hint">支援 JPG / PNG / WebP，自動縮放至 1920px 以內加快上傳</div>
+            </label>
+            <input id="pfImageInput" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <!-- Panel: PDF Upload -->
+          <div id="panelPdf" class="hidden">
+            <label class="upload-dropzone" for="pfPdfInput">
+              <div style="font-weight:700;">點擊選擇 PDF 文件（上限 8 MB）</div>
+              <div class="hint">上傳後將直接於卡片內支援線上預覽</div>
+            </label>
+            <input id="pfPdfInput" type="file" accept="application/pdf" class="hidden" />
+          </div>
+
+          <!-- Panel: Link / YouTube -->
+          <div id="panelLink" class="hidden">
+            <input id="pfLink" type="url" placeholder="貼上 YouTube 影片連結或任意網址 (https://...)" />
+            <div class="hint">貼上 YouTube 網址將自動轉換為可播放的影片卡片</div>
+          </div>
+
+          <div id="uploadPreviewBox" class="upload-preview hidden"></div>
         </div>
+
+        <div class="field hidden" id="pfCaptionWrap">
+          <label for="pfCaption">圖片／附件說明（選填）</label>
+          <input id="pfCaption" type="text" placeholder="為圖片或文件加上簡短說明..." />
+        </div>
+
         <div class="field">
           <label for="pfBody">內文</label>
           <textarea id="pfBody" placeholder="寫下想分享的想法、筆記或討論內容..."></textarea>
         </div>
+
         <div class="field">
           <label>卡片底色</label>
           <div class="color-picker" id="colorPicker">
-            <div class="color-dot c-white selected" data-color="white" title="白"></div>
-            <div class="color-dot c-rose" data-color="rose" title="粉紅"></div>
-            <div class="color-dot c-amber" data-color="amber" title="暖黃"></div>
-            <div class="color-dot c-emerald" data-color="emerald" title="薄荷綠"></div>
-            <div class="color-dot c-sky" data-color="sky" title="晴空藍"></div>
-            <div class="color-dot c-violet" data-color="violet" title="淡紫"></div>
+            <div class="color-dot c-white selected" data-color="white"></div>
+            <div class="color-dot c-rose" data-color="rose"></div>
+            <div class="color-dot c-amber" data-color="amber"></div>
+            <div class="color-dot c-emerald" data-color="emerald"></div>
+            <div class="color-dot c-sky" data-color="sky"></div>
+            <div class="color-dot c-violet" data-color="violet"></div>
           </div>
         </div>
+
         <div class="modal-footer">
           <button class="btn" data-close="modalPost" type="button">取消</button>
           <button class="btn btn-primary" type="submit" id="pfSubmitBtn">發布</button>
@@ -911,30 +976,41 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    /* ==========================================================================
-     * 預設組態（正式部署至 GitHub Pages 時可直接填入您的 GAS Web App URL）
-     * ======================================================================== */
     const DEFAULT_CONFIG = {
-      apiUrl: 'https://script.google.com/macros/s/AKfycbzQ42FqqUcJgo_26_L7dKltPefl-TfLv05nsAZio4AOIHDmS0ECxXhOWojQTDZ07p0tCg/exec',           // 例如：'https://script.google.com/macros/s/AKfycb.../exec'
-      googleClientId: '245541055929-4fslkvgm9gkif36h1or6i4au4p38m0t2.apps.googleusercontent.com'    // 例如：'1234567890-xxxx.apps.googleusercontent.com'
+      apiUrl: '',
+      googleClientId: ''
     };
+
+    const QUICK_EMOJIS = ['👍', '❤️', '😂', '🎉', '🔥', '💡', '👏', '😮'];
+    const POLL_INTERVAL_MS = 12000;
 
     const LS_KEYS = {
       CONFIG: 'noteshare_cfg_v1',
       TOKEN: 'noteshare_token_v1',
-      DEMO_DB: 'noteshare_demo_db_v1'
+      GUEST_ID: 'noteshare_guest_id_v1',
+      DEMO_DB: 'noteshare_demo_db_v2'
     };
 
     const state = {
       config: loadConfig(),
       token: localStorage.getItem(LS_KEYS.TOKEN) || '',
+      guestId: getOrCreateGuestId(),
       user: null,
       boards: [],
       currentBoard: null,
       posts: [],
+      comments: [],
+      reactions: [],
+      searchQuery: '',
+      openEmojiPostId: null,
+      expandedComments: new Set(),
       authMode: 'login',
       selectedWp: 'slate',
-      selectedColor: 'white'
+      selectedColor: 'white',
+      attachMode: 'none',
+      pendingFile: null,      // { file_name, mime_type, base64_data, size_bytes, preview_url }
+      existingAttach: null,   // { attach_type, attach_url, drive_file_id }
+      pollTimer: null
     };
 
     function loadConfig() {
@@ -946,17 +1022,23 @@
       };
     }
 
-    function isDemoMode() {
-      return !state.config.apiUrl;
+    function getOrCreateGuestId() {
+      let id = localStorage.getItem(LS_KEYS.GUEST_ID);
+      if (!id) {
+        id = Math.random().toString(36).slice(2, 12);
+        localStorage.setItem(LS_KEYS.GUEST_ID, id);
+      }
+      return id;
     }
 
+    function isDemoMode() { return !state.config.apiUrl; }
+    function getActorKey() { return state.user ? state.user.user_id : ('guest_' + state.guestId); }
+
     /* ==========================================================================
-     * API 通訊層（自動切換 Live GAS API 或本機 Demo 展示模式）
+     * API 通訊層（Live GAS API / Demo Mode）
      * ======================================================================== */
     async function apiCall(action, payload = {}) {
-      if (isDemoMode()) {
-        return demoApiCall(action, payload);
-      }
+      if (isDemoMode()) return demoApiCall(action, payload);
       const res = await fetch(state.config.apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -967,70 +1049,54 @@
       return data;
     }
 
-    /* 本機 Demo 模式引擎（免部署 GAS 即可體驗 Phase 1 完整操作流程） */
     function getDemoDb() {
       const raw = localStorage.getItem(LS_KEYS.DEMO_DB);
       if (raw) return JSON.parse(raw);
       const now = new Date().toISOString();
       const seed = {
         users: [{
-          user_id: 'usr_demo01',
-          email: 'demo@noteshare.app',
-          password: 'password',
-          display_name: 'Demo 體驗老師',
-          handle: 'demo_teacher',
-          avatar_url: '',
-          bio: '正在體驗 NoteShare Phase 1 功能！',
-          has_password: true,
-          has_google: false,
-          created_at: now
+          user_id: 'usr_demo01', email: 'demo@noteshare.app', password: 'password',
+          display_name: 'Demo 體驗老師', handle: 'demo_teacher', avatar_url: '',
+          bio: '正在體驗 NoteShare Phase 2 媒體與互動功能！', has_password: true, has_google: false, created_at: now
         }],
         boards: [{
-          board_id: 'brd_welcome',
-          owner_id: 'usr_demo01',
-          owner_name: 'Demo 體驗老師',
-          title: '這是我的 NoteShare 看板',
-          description: '點擊右下角「＋發布貼文」或切換 Wall / Grid 排版體驗操作！',
-          icon: '📌',
-          layout: 'wall',
-          theme: { wallpaper: 'cork', colorScheme: 'light' },
-          created_at: now,
-          updated_at: now
+          board_id: 'brd_welcome', owner_id: 'usr_demo01', owner_name: 'Demo 體驗老師',
+          title: '這是我的 NoteShare 平台', description: 'Phase 2 已支援圖片壓縮上傳、YouTube 內嵌、Emoji 按讚、留言與即時搜尋！',
+          icon: '📌', layout: 'wall', theme: { wallpaper: 'cork', colorScheme: 'light' },
+          created_at: now, updated_at: now
         }],
         posts: [
           {
-            post_id: 'pst_01',
-            board_id: 'brd_welcome',
-            author_id: 'usr_demo01',
-            author_name: 'Demo 體驗老師',
-            subject: '歡迎來到 NoteShare Phase 1',
-            body: '目前處於「本機 Demo 模式」，資料暫存於您的瀏覽器中。\n點擊右上角「⚙️ API 設定」填入部署後的 GAS Web App 網址，即可正式串接 Google Sheets 與 Google Drive！',
-            color: 'amber',
-            attach_type: 'none',
-            attach_url: '',
-            created_at: now
+            post_id: 'pst_yt01', board_id: 'brd_welcome', author_id: 'usr_demo01', author_name: 'Demo 體驗老師',
+            subject: '支援 YouTube 影片自動內嵌播放',
+            body: '貼上 YouTube 連結就會自動轉成可播放的影片卡片，點下播放鍵立即觀看！',
+            color: 'amber', attach_type: 'youtube', attach_url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+            drive_file_id: '', caption: '示範影片（Big Buck Bunny）', created_at: now
           },
           {
-            post_id: 'pst_02',
-            board_id: 'brd_welcome',
-            author_id: 'usr_demo01',
-            author_name: 'Demo 體驗老師',
-            subject: '支援連結貼文與卡片底色',
-            body: '每張貼文都可以挑選 6 種質感底色，並附上教學網站或參考連結。',
-            color: 'sky',
-            attach_type: 'link',
-            attach_url: 'https://developers.google.com/apps-script',
-            created_at: now
+            post_id: 'pst_info02', board_id: 'brd_welcome', author_id: 'usr_demo01', author_name: 'Demo 體驗老師',
+            subject: '試試圖片上傳、按讚與留言互動',
+            body: '點擊右下角「＋ 發布貼文」選擇圖片分頁，前端會自動壓縮圖片並上傳至 Google Drive；下方也可直接按讚與留言！',
+            color: 'emerald', attach_type: 'none', attach_url: '', drive_file_id: '', caption: '', created_at: now
           }
+        ],
+        comments: [
+          {
+            comment_id: 'cmt_01', post_id: 'pst_yt01', board_id: 'brd_welcome',
+            author_id: 'usr_demo01', author_name: 'Demo 體驗老師',
+            content: '可以在頂部搜尋框輸入「YouTube」或「圖片」測試即時篩選！', created_at: now, updated_at: now
+          }
+        ],
+        reactions: [
+          { reaction_id: 'rxn_01', post_id: 'pst_yt01', board_id: 'brd_welcome', actor_key: 'usr_demo01', emoji: '👍', created_at: now },
+          { reaction_id: 'rxn_02', post_id: 'pst_info02', board_id: 'brd_welcome', actor_key: 'usr_demo01', emoji: '🔥', created_at: now }
         ]
       };
       localStorage.setItem(LS_KEYS.DEMO_DB, JSON.stringify(seed));
       return seed;
     }
 
-    function saveDemoDb(db) {
-      localStorage.setItem(LS_KEYS.DEMO_DB, JSON.stringify(db));
-    }
+    function saveDemoDb(db) { localStorage.setItem(LS_KEYS.DEMO_DB, JSON.stringify(db)); }
 
     async function demoApiCall(action, p) {
       const db = getDemoDb();
@@ -1039,146 +1105,202 @@
 
       if (action === 'auth.login') {
         const u = db.users.find(x => x.email.toLowerCase() === String(p.email).toLowerCase() && x.password === p.password);
-        if (!u) throw new Error('Demo 帳號錯誤（預設帳密：demo@noteshare.app / password，或直接點「註冊新帳號」）');
+        if (!u) throw new Error('Demo 帳號錯誤（預設帳密：demo@noteshare.app / password）');
         return { ok: true, token: 'demo_' + u.user_id, user: u };
       }
       if (action === 'auth.register') {
-        if (db.users.some(x => x.email.toLowerCase() === String(p.email).toLowerCase())) {
-          throw new Error('此 Email 已註冊');
-        }
+        if (db.users.some(x => x.email.toLowerCase() === String(p.email).toLowerCase())) throw new Error('此 Email 已註冊');
         const u = {
-          user_id: 'usr_' + Math.random().toString(36).slice(2, 8),
-          email: p.email,
-          password: p.password,
+          user_id: 'usr_' + Math.random().toString(36).slice(2, 8), email: p.email, password: p.password,
           display_name: p.display_name || p.email.split('@')[0],
           handle: (p.email.split('@')[0]).replace(/[^a-z0-9]/gi, '').toLowerCase() + Math.floor(Math.random() * 99),
-          avatar_url: '',
-          bio: '',
-          has_password: true,
-          has_google: false,
-          created_at: now
+          avatar_url: '', bio: '', has_password: true, has_google: false, created_at: now
         };
-        db.users.push(u);
-        saveDemoDb(db);
+        db.users.push(u); saveDemoDb(db);
         return { ok: true, token: 'demo_' + u.user_id, user: u };
       }
-      if (action === 'auth.me') {
-        if (!curUser) throw new Error('尚未登入');
-        return { ok: true, user: curUser };
-      }
+      if (action === 'auth.me') { if (!curUser) throw new Error('尚未登入'); return { ok: true, user: curUser }; }
       if (action === 'auth.logout') return { ok: true };
       if (action === 'profile.update') {
-        if (!curUser) throw new Error('尚未登入');
-        Object.assign(curUser, {
-          display_name: p.display_name || curUser.display_name,
-          handle: p.handle || curUser.handle,
-          avatar_url: p.avatar_url ?? curUser.avatar_url,
-          bio: p.bio ?? curUser.bio
-        });
-        saveDemoDb(db);
-        return { ok: true, user: curUser };
+        Object.assign(curUser, { display_name: p.display_name || curUser.display_name, handle: p.handle || curUser.handle, avatar_url: p.avatar_url ?? curUser.avatar_url, bio: p.bio ?? curUser.bio });
+        saveDemoDb(db); return { ok: true, user: curUser };
       }
       if (action === 'profile.setPassword') {
-        if (!curUser) throw new Error('尚未登入');
-        if (curUser.has_password && curUser.password !== p.current_password) {
-          throw new Error('目前密碼輸入錯誤');
-        }
-        curUser.password = p.new_password;
-        curUser.has_password = true;
-        saveDemoDb(db);
+        if (curUser.has_password && curUser.password !== p.current_password) throw new Error('目前密碼錯誤');
+        curUser.password = p.new_password; curUser.has_password = true; saveDemoDb(db);
         return { ok: true, user: curUser };
       }
       if (action === 'boards.list') {
         const list = db.boards.filter(b => b.owner_id === curUser.user_id).map(b => ({
-          ...b,
-          post_count: db.posts.filter(x => x.board_id === b.board_id).length
+          ...b, post_count: db.posts.filter(x => x.board_id === b.board_id).length
         }));
         return { ok: true, boards: list };
       }
       if (action === 'boards.create') {
         const b = {
-          board_id: 'brd_' + Math.random().toString(36).slice(2, 8),
-          owner_id: curUser.user_id,
-          owner_name: curUser.display_name,
-          title: p.title || '未命名看板',
-          description: p.description || '',
-          icon: p.icon || '📌',
-          layout: p.layout || 'wall',
-          theme: p.theme || { wallpaper: 'slate' },
-          post_count: 0,
-          created_at: now,
-          updated_at: now
+          board_id: 'brd_' + Math.random().toString(36).slice(2, 8), owner_id: curUser.user_id, owner_name: curUser.display_name,
+          title: p.title || '未命名看板', description: p.description || '', icon: p.icon || '📌',
+          layout: p.layout || 'wall', theme: p.theme || { wallpaper: 'slate' }, post_count: 0, created_at: now, updated_at: now
         };
-        db.boards.unshift(b);
-        saveDemoDb(db);
-        return { ok: true, board: b };
+        db.boards.unshift(b); saveDemoDb(db); return { ok: true, board: b };
       }
       if (action === 'boards.get') {
         const b = db.boards.find(x => x.board_id === p.board_id);
         if (!b) throw new Error('找不到此看板');
-        const posts = db.posts.filter(x => x.board_id === b.board_id);
-        return { ok: true, board: b, posts };
+        return {
+          ok: true, board: b,
+          posts: db.posts.filter(x => x.board_id === b.board_id),
+          comments: db.comments.filter(x => x.board_id === b.board_id),
+          reactions: db.reactions.filter(x => x.board_id === b.board_id)
+        };
       }
+      if (action === 'boards.checkUpdate') return { ok: true, changed: false, updated_at: now };
       if (action === 'boards.update') {
         const b = db.boards.find(x => x.board_id === p.board_id);
-        if (!b) throw new Error('找不到看板');
-        Object.assign(b, {
-          title: p.title ?? b.title,
-          description: p.description ?? b.description,
-          icon: p.icon ?? b.icon,
-          layout: p.layout ?? b.layout,
-          theme: p.theme ?? b.theme,
-          updated_at: now
-        });
-        saveDemoDb(db);
-        return { ok: true, board: b };
+        Object.assign(b, { title: p.title ?? b.title, description: p.description ?? b.description, icon: p.icon ?? b.icon, layout: p.layout ?? b.layout, theme: p.theme ?? b.theme, updated_at: now });
+        saveDemoDb(db); return { ok: true, board: b };
       }
       if (action === 'boards.delete') {
         db.boards = db.boards.filter(x => x.board_id !== p.board_id);
         db.posts = db.posts.filter(x => x.board_id !== p.board_id);
-        saveDemoDb(db);
-        return { ok: true };
+        db.comments = db.comments.filter(x => x.board_id !== p.board_id);
+        db.reactions = db.reactions.filter(x => x.board_id !== p.board_id);
+        saveDemoDb(db); return { ok: true };
+      }
+      if (action === 'files.upload') {
+        const isImg = String(p.mime_type || '').startsWith('image/');
+        return {
+          ok: true,
+          file: {
+            file_id: 'fil_demo_' + Date.now(), drive_file_id: 'drv_demo_' + Date.now(),
+            file_name: p.file_name, mime_type: p.mime_type, size_bytes: p.size_bytes || 0,
+            attach_type: isImg ? 'image' : 'pdf', attach_url: p.base64_data, thumb_url: p.base64_data
+          }
+        };
       }
       if (action === 'posts.create') {
+        const atype = p.attach_type && p.attach_type !== 'none'
+          ? p.attach_type
+          : (p.attach_url ? (extractYoutubeId(p.attach_url) ? 'youtube' : 'link') : 'none');
         const post = {
-          post_id: 'pst_' + Math.random().toString(36).slice(2, 8),
-          board_id: p.board_id,
-          author_id: curUser ? curUser.user_id : 'guest',
-          author_name: curUser ? curUser.display_name : '訪客',
-          subject: p.subject || '',
-          body: p.body || '',
-          color: p.color || 'white',
-          attach_type: p.attach_url ? 'link' : 'none',
-          attach_url: p.attach_url || '',
-          created_at: now
+          post_id: 'pst_' + Math.random().toString(36).slice(2, 8), board_id: p.board_id,
+          author_id: curUser ? curUser.user_id : 'guest', author_name: curUser ? curUser.display_name : '訪客',
+          subject: p.subject || '', body: p.body || '', color: p.color || 'white',
+          attach_type: atype, attach_url: p.attach_url || '', drive_file_id: p.drive_file_id || '',
+          caption: p.caption || '', created_at: now
         };
-        db.posts.unshift(post);
-        saveDemoDb(db);
-        return { ok: true, post };
+        db.posts.unshift(post); saveDemoDb(db); return { ok: true, post };
       }
       if (action === 'posts.update') {
         const post = db.posts.find(x => x.post_id === p.post_id);
-        if (!post) throw new Error('找不到貼文');
+        const url = p.attach_url ?? post.attach_url;
+        const atype = p.attach_type ?? (url ? (extractYoutubeId(url) ? 'youtube' : 'link') : 'none');
         Object.assign(post, {
-          subject: p.subject ?? post.subject,
-          body: p.body ?? post.body,
-          color: p.color ?? post.color,
-          attach_url: p.attach_url ?? post.attach_url,
-          attach_type: (p.attach_url ?? post.attach_url) ? 'link' : 'none'
+          subject: p.subject ?? post.subject, body: p.body ?? post.body, color: p.color ?? post.color,
+          attach_url: url, attach_type: atype, drive_file_id: p.drive_file_id ?? post.drive_file_id,
+          caption: p.caption ?? post.caption
         });
-        saveDemoDb(db);
-        return { ok: true, post };
+        saveDemoDb(db); return { ok: true, post };
       }
       if (action === 'posts.delete') {
         db.posts = db.posts.filter(x => x.post_id !== p.post_id);
+        db.comments = db.comments.filter(x => x.post_id !== p.post_id);
+        db.reactions = db.reactions.filter(x => x.post_id !== p.post_id);
+        saveDemoDb(db); return { ok: true };
+      }
+      if (action === 'reactions.toggle') {
+        const actorKey = getActorKey();
+        const idx = db.reactions.findIndex(r => r.post_id === p.post_id && r.actor_key === actorKey && r.emoji === p.emoji);
+        let active = false;
+        if (idx !== -1) { db.reactions.splice(idx, 1); }
+        else {
+          db.reactions.push({ reaction_id: 'rxn_' + Date.now(), post_id: p.post_id, board_id: p.board_id, actor_key: actorKey, emoji: p.emoji, created_at: now });
+          active = true;
+        }
         saveDemoDb(db);
-        return { ok: true };
+        return { ok: true, active, reactions: db.reactions.filter(r => r.post_id === p.post_id) };
+      }
+      if (action === 'comments.create') {
+        const c = {
+          comment_id: 'cmt_' + Math.random().toString(36).slice(2, 8), post_id: p.post_id, board_id: p.board_id,
+          author_id: curUser ? curUser.user_id : 'guest', author_name: curUser ? curUser.display_name : '訪客',
+          content: p.content, created_at: now, updated_at: now
+        };
+        db.comments.push(c); saveDemoDb(db); return { ok: true, comment: c };
+      }
+      if (action === 'comments.update') {
+        const c = db.comments.find(x => x.comment_id === p.comment_id);
+        if (!c) throw new Error('找不到留言');
+        c.content = p.content; c.updated_at = now; saveDemoDb(db); return { ok: true, comment: c };
+      }
+      if (action === 'comments.delete') {
+        db.comments = db.comments.filter(x => x.comment_id !== p.comment_id);
+        saveDemoDb(db); return { ok: true };
       }
       throw new Error('不支援的操作：' + action);
     }
 
     /* ==========================================================================
-     * UI 渲染與互動邏輯
+     * 圖片前端 Canvas 壓縮與 YouTube ID 解析工具
+     * ======================================================================== */
+    function compressImageFile(file, maxDim = 1920, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('讀取圖片失敗'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('圖片格式無法解析'));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) { height = Math.round(height * (maxDim / width)); width = maxDim; }
+              else { width = Math.round(width * (maxDim / height)); height = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width; canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            const keepPng = file.type === 'image/png' && file.size < 1.5 * 1024 * 1024;
+            const outMime = keepPng ? 'image/png' : 'image/jpeg';
+            const dataUrl = canvas.toDataURL(outMime, quality);
+            const approxBytes = Math.round((dataUrl.length * 3) / 4);
+            resolve({
+              file_name: file.name.replace(/\.[^.]+$/, keepPng ? '.png' : '.jpg'),
+              mime_type: outMime,
+              base64_data: dataUrl,
+              size_bytes: approxBytes,
+              preview_url: dataUrl
+            });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('讀取檔案失敗'));
+        reader.onload = () => resolve({
+          file_name: file.name,
+          mime_type: file.type || 'application/pdf',
+          base64_data: reader.result,
+          size_bytes: file.size,
+          preview_url: ''
+        });
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function extractYoutubeId(url) {
+      if (!url) return null;
+      const m = String(url).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    /* ==========================================================================
+     * UI 渲染邏輯
      * ======================================================================== */
     const $ = id => document.getElementById(id);
 
@@ -1192,54 +1314,37 @@
 
     function openModal(id) { $(id).classList.add('open'); }
     function closeModal(id) { $(id).classList.remove('open'); }
+    function isAnyModalOpen() { return Boolean(document.querySelector('.modal-backdrop.open')); }
 
     function showView(name) {
       ['viewAuth', 'viewDashboard', 'viewBoard'].forEach(v => $(v).classList.add('hidden'));
       $(name).classList.remove('hidden');
+      if (name !== 'viewBoard') stopPolling();
     }
 
     function updateModeBadge() {
       const badge = $('modeBadge');
-      if (isDemoMode()) {
-        badge.textContent = 'Demo 展示模式';
-        badge.classList.add('demo');
-      } else {
-        badge.textContent = 'GAS 雲端已連線';
-        badge.classList.remove('demo');
-      }
+      if (isDemoMode()) { badge.textContent = 'Demo 展示模式'; badge.classList.add('demo'); }
+      else { badge.textContent = 'GAS 雲端已連線'; badge.classList.remove('demo'); }
     }
 
     function updateUserHeader() {
       const wrap = $('userMenuWrap');
-      if (!state.user) {
-        wrap.classList.add('hidden');
-        return;
-      }
+      if (!state.user) { wrap.classList.add('hidden'); return; }
       wrap.classList.remove('hidden');
       $('topUserName').textContent = state.user.display_name;
       const av = $('topAvatar');
-      if (state.user.avatar_url) {
-        av.innerHTML = `<img src="${escapeHtml(state.user.avatar_url)}" alt="avatar" />`;
-      } else {
-        av.textContent = (state.user.display_name || 'U').slice(0, 1).toUpperCase();
-      }
+      if (state.user.avatar_url) av.innerHTML = `<img src="${escapeHtml(state.user.avatar_url)}" alt="avatar" />`;
+      else av.textContent = (state.user.display_name || 'U').slice(0, 1).toUpperCase();
     }
 
     function initGoogleSignIn() {
       const box = $('googleBtnContainer');
       const hint = $('googleFallbackHint');
       box.innerHTML = '';
-
-      if (isDemoMode()) {
-        hint.textContent = 'Demo 測試帳密：demo@noteshare.app ／ password';
-        return;
-      }
-      if (!state.config.googleClientId) {
-        hint.textContent = '尚未設定 Google OAuth Client ID（可至右上角「API 設定」填入啟用 Google 一鍵登入）';
-        return;
-      }
+      if (isDemoMode()) { hint.textContent = 'Demo 測試帳密：demo@noteshare.app ／ password'; return; }
+      if (!state.config.googleClientId) { hint.textContent = '尚未設定 Google OAuth Client ID（可至「⚙️ API 設定」填入）'; return; }
       hint.textContent = '';
-
       if (window.google && google.accounts && google.accounts.id) {
         google.accounts.id.initialize({
           client_id: state.config.googleClientId,
@@ -1247,17 +1352,10 @@
             try {
               const res = await apiCall('auth.googleLogin', { credential: response.credential });
               onAuthSuccess(res);
-            } catch (err) {
-              showToast('Google 登入失敗：' + err.message);
-            }
+            } catch (err) { showToast('Google 登入失敗：' + err.message); }
           }
         });
-        google.accounts.id.renderButton(box, {
-          theme: 'outline',
-          size: 'large',
-          width: 356,
-          text: 'continue_with'
-        });
+        google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', width: 356, text: 'continue_with' });
       }
     }
 
@@ -1268,11 +1366,8 @@
       updateUserHeader();
       showToast('歡迎回來，' + state.user.display_name);
       const boardParam = new URLSearchParams(location.search).get('board');
-      if (boardParam) {
-        openBoard(boardParam);
-      } else {
-        loadDashboard();
-      }
+      if (boardParam) openBoard(boardParam);
+      else loadDashboard();
     }
 
     async function loadDashboard() {
@@ -1284,19 +1379,13 @@
         const res = await apiCall('boards.list');
         state.boards = res.boards || [];
         renderDashboard();
-      } catch (err) {
-        showToast(err.message);
-      }
+      } catch (err) { showToast(err.message); }
     }
 
     function renderDashboard() {
       const grid = $('boardsGrid');
       if (!state.boards.length) {
-        grid.innerHTML = `
-          <div class="empty-state" style="grid-column:1/-1;">
-            <h3>還沒有任何看板</h3>
-            <p style="color:var(--muted);font-size:14px;">點擊右上角「＋ 建立新看板」，立即打造您的第一個協作空間。</p>
-          </div>`;
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>還沒有任何看板</h3><p style="color:var(--muted);font-size:14px;">點擊右上角「＋ 建立新看板」立即開始。</p></div>`;
         return;
       }
       grid.innerHTML = state.boards.map(b => {
@@ -1310,31 +1399,166 @@
             <div class="board-card-body">
               <div class="board-card-title">${escapeHtml(b.title)}</div>
               <div class="board-card-desc">${escapeHtml(b.description || '無副標題說明')}</div>
-              <div class="board-card-meta">
-                <span>${b.post_count || 0} 則貼文</span>
-                <span>${formatShortTime(b.updated_at)}</span>
-              </div>
+              <div class="board-card-meta"><span>${b.post_count || 0} 則貼文</span><span>${formatShortTime(b.updated_at)}</span></div>
             </div>
           </div>`;
       }).join('');
-
-      grid.querySelectorAll('.board-card').forEach(card => {
-        card.addEventListener('click', () => openBoard(card.dataset.boardId));
-      });
+      grid.querySelectorAll('.board-card').forEach(c => c.addEventListener('click', () => openBoard(c.dataset.boardId)));
     }
 
-    async function openBoard(boardId) {
-      showView('viewBoard');
-      $('postsWrap').innerHTML = '<div style="padding:32px;color:#fff;font-weight:600;">載入看板內容中...</div>';
+    async function openBoard(boardId, silent = false) {
+      if (!silent) {
+        showView('viewBoard');
+        state.searchQuery = '';
+        $('searchInput').value = '';
+        $('searchClearBtn').classList.add('hidden');
+        $('postsWrap').innerHTML = '<div style="padding:32px;color:#fff;font-weight:600;">載入看板內容中...</div>';
+      }
       try {
         const res = await apiCall('boards.get', { board_id: boardId });
         state.currentBoard = res.board;
         state.posts = res.posts || [];
+        state.comments = res.comments || [];
+        state.reactions = res.reactions || [];
         renderBoard();
+        startPolling();
       } catch (err) {
-        showToast(err.message);
-        if (state.user) loadDashboard();
+        if (!silent) {
+          showToast(err.message);
+          if (state.user) loadDashboard();
+        }
       }
+    }
+
+    /* 增量輪詢同步 */
+    function startPolling() {
+      stopPolling();
+      if (isDemoMode()) return;
+      state.pollTimer = setInterval(async () => {
+        if (!state.currentBoard || document.visibilityState !== 'visible' || isAnyModalOpen()) return;
+        try {
+          const res = await apiCall('boards.checkUpdate', {
+            board_id: state.currentBoard.board_id,
+            since: state.currentBoard.updated_at
+          });
+          if (res.changed) {
+            $('syncStatusText').textContent = '更新中...';
+            await openBoard(state.currentBoard.board_id, true);
+            $('syncStatusText').textContent = '已同步 ' + formatClock(new Date());
+          }
+        } catch (e) {}
+      }, POLL_INTERVAL_MS);
+    }
+
+    function stopPolling() {
+      if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+    }
+
+    function getFilteredPosts() {
+      const q = state.searchQuery.trim().toLowerCase();
+      if (!q) return state.posts;
+      return state.posts.filter(p => {
+        const inPost = [p.subject, p.body, p.author_name, p.caption].some(v => String(v || '').toLowerCase().includes(q));
+        if (inPost) return true;
+        return state.comments.some(c => c.post_id === p.post_id && String(c.content || '').toLowerCase().includes(q));
+      });
+    }
+
+    function renderMediaHtml(p) {
+      if (!p.attach_url) return '';
+      const ytId = p.attach_type === 'youtube' ? extractYoutubeId(p.attach_url) : extractYoutubeId(p.attach_url);
+      if (ytId) {
+        return `
+          <div class="media-box">
+            <div class="yt-wrap" data-yt-id="${escapeHtml(ytId)}">
+              <img src="https://i.ytimg.com/vi/${escapeHtml(ytId)}/hqdefault.jpg" alt="YouTube 影片縮圖" loading="lazy" />
+              <div class="yt-play-btn">▶</div>
+            </div>
+            ${p.caption ? `<div class="media-caption">${escapeHtml(p.caption)}</div>` : ''}
+          </div>`;
+      }
+      if (p.attach_type === 'image') {
+        const fallback = p.drive_file_id ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(p.drive_file_id)}&sz=w1200` : '';
+        return `
+          <div class="media-box">
+            <img class="media-img" src="${escapeHtml(p.attach_url)}" data-fallback="${escapeHtml(fallback)}" alt="${escapeHtml(p.caption || p.subject || '貼文圖片')}" loading="lazy" />
+            ${p.caption ? `<div class="media-caption">${escapeHtml(p.caption)}</div>` : ''}
+          </div>`;
+      }
+      if (p.attach_type === 'pdf') {
+        const isDataUrl = p.attach_url.startsWith('data:');
+        return `
+          <div class="pdf-box">
+            <div class="pdf-bar">
+              <span>📄 PDF 文件附件</span>
+              ${!isDataUrl ? `<a href="${escapeHtml(p.attach_url)}" target="_blank" rel="noopener noreferrer">新分頁開啟 ↗</a>` : '<span style="font-size:11px;color:var(--muted);">Demo 本機預覽</span>'}
+            </div>
+            <iframe class="pdf-frame" src="${escapeHtml(p.attach_url)}" title="PDF 預覽"></iframe>
+            ${p.caption ? `<div class="media-caption">${escapeHtml(p.caption)}</div>` : ''}
+          </div>`;
+      }
+      return `<a class="post-link-box" href="${escapeHtml(p.attach_url)}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHtml(p.attach_url)}</a>`;
+    }
+
+    function renderReactionsHtml(postId) {
+      const list = state.reactions.filter(r => r.post_id === postId);
+      const actorKey = getActorKey();
+      const map = new Map();
+      list.forEach(r => {
+        if (!map.has(r.emoji)) map.set(r.emoji, { count: 0, mine: false });
+        const item = map.get(r.emoji);
+        item.count++;
+        if (r.actor_key === actorKey) item.mine = true;
+      });
+
+      const pills = Array.from(map.entries()).map(([emoji, info]) => `
+        <button type="button" class="rxn-pill ${info.mine ? 'mine' : ''}" data-rxn-post="${escapeHtml(postId)}" data-rxn-emoji="${escapeHtml(emoji)}">
+          <span>${emoji}</span><span>${info.count}</span>
+        </button>`).join('');
+
+      const picker = state.openEmojiPostId === postId ? `
+        <div class="emoji-popover">
+          ${QUICK_EMOJIS.map(e => `<button type="button" data-rxn-post="${escapeHtml(postId)}" data-rxn-emoji="${e}">${e}</button>`).join('')}
+        </div>` : '';
+
+      const cmtCount = state.comments.filter(c => c.post_id === postId).length;
+      return `
+        <div class="reactions-row">
+          ${pills}
+          <button type="button" class="rxn-add-btn" data-open-emoji="${escapeHtml(postId)}" title="新增表情回應">＋😊</button>
+          ${picker}
+          <button type="button" class="cmt-count-btn" data-toggle-cmt="${escapeHtml(postId)}">💬 ${cmtCount} 則留言</button>
+        </div>`;
+    }
+
+    function renderCommentsHtml(postId, boardOwnerId) {
+      const list = state.comments.filter(c => c.post_id === postId);
+      const showAll = state.expandedComments.has(postId) || list.length <= 2;
+      const visible = showAll ? list : list.slice(-2);
+
+      const itemsHtml = visible.map(c => {
+        const canEdit = state.user && (state.user.user_id === c.author_id || state.user.user_id === boardOwnerId);
+        return `
+          <div class="cmt-item" data-cmt-id="${escapeHtml(c.comment_id)}">
+            <div class="cmt-head">
+              <div><span class="cmt-author">${escapeHtml(c.author_name || '訪客')}</span> <span class="cmt-time">${formatShortTime(c.created_at)}</span></div>
+              ${canEdit ? `<div class="cmt-actions"><button type="button" data-edit-cmt="${escapeHtml(c.comment_id)}">編輯</button><button type="button" data-del-cmt="${escapeHtml(c.comment_id)}">刪除</button></div>` : ''}
+            </div>
+            <div class="cmt-text">${escapeHtml(c.content)}</div>
+          </div>`;
+      }).join('');
+
+      const moreBtn = !showAll ? `<button type="button" class="btn btn-sm" style="align-self:flex-start;padding:3px 8px;font-size:11.5px;" data-expand-cmt="${escapeHtml(postId)}">展開全部 ${list.length} 則留言</button>` : '';
+
+      return `
+        <div class="comments-box">
+          ${moreBtn}
+          ${itemsHtml}
+          <form class="cmt-form" data-cmt-form="${escapeHtml(postId)}">
+            <input type="text" placeholder="撰寫留言..." maxlength="500" required />
+            <button type="submit">送出</button>
+          </form>
+        </div>`;
     }
 
     function renderBoard() {
@@ -1351,19 +1575,24 @@
       $('btnLayoutWall').classList.toggle('active', !isGrid);
       $('btnLayoutGrid').classList.toggle('active', isGrid);
 
+      const filtered = getFilteredPosts();
+      const banner = $('searchBanner');
+      if (state.searchQuery.trim()) {
+        banner.classList.remove('hidden');
+        banner.textContent = `🔍 搜尋「${state.searchQuery.trim()}」：共找到 ${filtered.length} 則符合的貼文`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
       const wrap = $('postsWrap');
       wrap.className = `posts-wrap ${isGrid ? 'layout-grid' : 'layout-wall'}`;
 
-      if (!state.posts.length) {
-        wrap.innerHTML = `
-          <div class="empty-state" style="column-span:all;grid-column:1/-1;">
-            <h3>這個看板還是空的</h3>
-            <p style="color:var(--muted);font-size:14px;">點擊右下角「＋ 發布貼文」或雙擊空白處新增第一則筆記！</p>
-          </div>`;
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="empty-state" style="column-span:all;grid-column:1/-1;"><h3>${state.searchQuery ? '找不到符合關鍵字的貼文' : '這個看板還是空的'}</h3><p style="color:var(--muted);font-size:14px;">${state.searchQuery ? '請嘗試其他關鍵字或清除搜尋條件。' : '點擊右下角「＋ 發布貼文」新增第一則內容！'}</p></div>`;
         return;
       }
 
-      wrap.innerHTML = state.posts.map(p => {
+      wrap.innerHTML = filtered.map(p => {
         const canEdit = state.user && (state.user.user_id === p.author_id || state.user.user_id === b.owner_id);
         return `
           <article class="post-card c-${escapeHtml(p.color || 'white')}" data-post-id="${escapeHtml(p.post_id)}">
@@ -1372,18 +1601,42 @@
                 <div class="post-author">${escapeHtml(p.author_name || '訪客')}</div>
                 <div class="post-time">${formatShortTime(p.created_at)}</div>
               </div>
-              ${canEdit ? `
-                <div class="post-menu">
-                  <button type="button" data-edit="${escapeHtml(p.post_id)}">編輯</button>
-                  <button type="button" data-del="${escapeHtml(p.post_id)}">刪除</button>
-                </div>` : ''}
+              ${canEdit ? `<div class="post-menu"><button type="button" data-edit="${escapeHtml(p.post_id)}">編輯</button><button type="button" data-del="${escapeHtml(p.post_id)}">刪除</button></div>` : ''}
             </div>
             ${p.subject ? `<h3 class="post-subject">${escapeHtml(p.subject)}</h3>` : ''}
-            ${p.attach_url ? `<a class="post-link-box" href="${escapeHtml(p.attach_url)}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHtml(p.attach_url)}</a>` : ''}
+            ${renderMediaHtml(p)}
             ${p.body ? `<p class="post-body">${escapeHtml(p.body)}</p>` : ''}
+            ${renderReactionsHtml(p.post_id)}
+            ${renderCommentsHtml(p.post_id, b.owner_id)}
           </article>`;
       }).join('');
 
+      bindPostCardEvents(wrap);
+    }
+
+    function bindPostCardEvents(wrap) {
+      // 圖片點擊放大 & 防破圖備援
+      wrap.querySelectorAll('.media-img').forEach(img => {
+        img.addEventListener('error', () => {
+          if (img.dataset.fallback && img.src !== img.dataset.fallback) {
+            img.src = img.dataset.fallback;
+          }
+        });
+        img.addEventListener('click', () => {
+          $('lightboxImg').src = img.src;
+          $('lightbox').classList.add('open');
+        });
+      });
+
+      // YouTube 點擊載入播放器
+      wrap.querySelectorAll('.yt-wrap').forEach(box => {
+        box.addEventListener('click', () => {
+          const id = box.dataset.ytId;
+          box.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }, { once: true });
+      });
+
+      // 編輯 / 刪除貼文
       wrap.querySelectorAll('[data-edit]').forEach(btn => {
         btn.addEventListener('click', () => {
           const post = state.posts.find(x => x.post_id === btn.dataset.edit);
@@ -1393,17 +1646,129 @@
 
       wrap.querySelectorAll('[data-del]').forEach(btn => {
         btn.addEventListener('click', async () => {
-          if (!confirm('確定要刪除這則貼文嗎？')) return;
+          if (!confirm('確定要刪除這則貼文（含附件與留言）嗎？')) return;
           try {
             await apiCall('posts.delete', { post_id: btn.dataset.del });
             state.posts = state.posts.filter(x => x.post_id !== btn.dataset.del);
+            state.comments = state.comments.filter(x => x.post_id !== btn.dataset.del);
+            state.reactions = state.reactions.filter(x => x.post_id !== btn.dataset.del);
             renderBoard();
             showToast('已刪除貼文');
+          } catch (err) { showToast(err.message); }
+        });
+      });
+
+      // 開啟 Emoji 選擇器
+      wrap.querySelectorAll('[data-open-emoji]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const pid = btn.dataset.openEmoji;
+          state.openEmojiPostId = state.openEmojiPostId === pid ? null : pid;
+          renderBoard();
+        });
+      });
+
+      // 切換 Emoji 回應（樂觀更新）
+      wrap.querySelectorAll('[data-rxn-emoji]').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const postId = btn.dataset.rxnPost;
+          const emoji = btn.dataset.rxnEmoji;
+          state.openEmojiPostId = null;
+
+          // Optimistic UI
+          const actorKey = getActorKey();
+          const idx = state.reactions.findIndex(r => r.post_id === postId && r.actor_key === actorKey && r.emoji === emoji);
+          if (idx !== -1) state.reactions.splice(idx, 1);
+          else state.reactions.push({ reaction_id: 'tmp_' + Date.now(), post_id: postId, board_id: state.currentBoard.board_id, actor_key: actorKey, emoji });
+          renderBoard();
+
+          try {
+            const res = await apiCall('reactions.toggle', {
+              board_id: state.currentBoard.board_id, post_id: postId, emoji, guest_id: state.guestId
+            });
+            state.reactions = state.reactions.filter(r => r.post_id !== postId).concat(res.reactions || []);
+            renderBoard();
+          } catch (err) { showToast(err.message); }
+        });
+      });
+
+      // 展開留言
+      wrap.querySelectorAll('[data-expand-cmt], [data-toggle-cmt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pid = btn.dataset.expandCmt || btn.dataset.toggleCmt;
+          state.expandedComments.add(pid);
+          renderBoard();
+        });
+      });
+
+      // 新增留言
+      wrap.querySelectorAll('[data-cmt-form]').forEach(form => {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const postId = form.dataset.cmtForm;
+          const input = form.querySelector('input');
+          const content = input.value.trim();
+          if (!content) return;
+          input.disabled = true;
+          try {
+            const res = await apiCall('comments.create', {
+              board_id: state.currentBoard.board_id, post_id: postId, content
+            });
+            state.comments.push(res.comment);
+            state.expandedComments.add(postId);
+            renderBoard();
           } catch (err) {
             showToast(err.message);
+            input.disabled = false;
           }
         });
       });
+
+      // 編輯 / 刪除留言
+      wrap.querySelectorAll('[data-edit-cmt]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const c = state.comments.find(x => x.comment_id === btn.dataset.editCmt);
+          if (!c) return;
+          const updated = prompt('編輯留言內容：', c.content);
+          if (updated === null || !updated.trim()) return;
+          try {
+            const res = await apiCall('comments.update', { comment_id: c.comment_id, content: updated.trim() });
+            c.content = res.comment.content;
+            renderBoard();
+            showToast('留言已更新');
+          } catch (err) { showToast(err.message); }
+        });
+      });
+
+      wrap.querySelectorAll('[data-del-cmt]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('確定要刪除這則留言嗎？')) return;
+          try {
+            await apiCall('comments.delete', { comment_id: btn.dataset.delCmt });
+            state.comments = state.comments.filter(x => x.comment_id !== btn.dataset.delCmt);
+            renderBoard();
+            showToast('留言已刪除');
+          } catch (err) { showToast(err.message); }
+        });
+      });
+    }
+
+    /* ==========================================================================
+     * Modal 控制與附件面板切換
+     * ======================================================================== */
+    function setAttachMode(mode) {
+      state.attachMode = mode;
+      document.querySelectorAll('#attachTabs .attach-tab').forEach(b => b.classList.toggle('active', b.dataset.atype === mode));
+      $('panelImage').classList.toggle('hidden', mode !== 'image');
+      $('panelPdf').classList.toggle('hidden', mode !== 'pdf');
+      $('panelLink').classList.toggle('hidden', mode !== 'link');
+      $('pfCaptionWrap').classList.toggle('hidden', mode === 'none');
+      if (mode === 'none') {
+        state.pendingFile = null;
+        state.existingAttach = null;
+        $('uploadPreviewBox').classList.add('hidden');
+      }
     }
 
     function openBoardModal(board = null) {
@@ -1415,11 +1780,8 @@
       $('bfIcon').value = board ? (board.icon || '📌') : '📌';
       $('bfLayout').value = board ? (board.layout || 'wall') : 'wall';
       $('deleteBoardBtn').classList.toggle('hidden', !board);
-
       state.selectedWp = (board && board.theme && board.theme.wallpaper) || 'slate';
-      document.querySelectorAll('#wpPicker .wp-opt').forEach(el => {
-        el.classList.toggle('selected', el.dataset.wp === state.selectedWp);
-      });
+      document.querySelectorAll('#wpPicker .wp-opt').forEach(el => el.classList.toggle('selected', el.dataset.wp === state.selectedWp));
       openModal('modalBoard');
     }
 
@@ -1428,12 +1790,35 @@
       $('pfSubmitBtn').textContent = post ? '更新貼文' : '發布';
       $('pfPostId').value = post ? post.post_id : '';
       $('pfSubject').value = post ? (post.subject || '') : '';
-      $('pfLink').value = post ? (post.attach_url || '') : '';
       $('pfBody').value = post ? (post.body || '') : '';
+      $('pfCaption').value = post ? (post.caption || '') : '';
+      $('pfLink').value = '';
+      $('pfImageInput').value = '';
+      $('pfPdfInput').value = '';
+      state.pendingFile = null;
+      state.existingAttach = null;
+      $('uploadPreviewBox').classList.add('hidden');
+
+      if (post && post.attach_url) {
+        state.existingAttach = { attach_type: post.attach_type, attach_url: post.attach_url, drive_file_id: post.drive_file_id || '' };
+        if (post.attach_type === 'image') {
+          setAttachMode('image');
+          $('uploadPreviewBox').innerHTML = `<img src="${escapeHtml(post.attach_url)}" alt="目前圖片" /><div class="hint" style="margin-top:6px;">已保留目前圖片（重新選檔可替換）</div>`;
+          $('uploadPreviewBox').classList.remove('hidden');
+        } else if (post.attach_type === 'pdf') {
+          setAttachMode('pdf');
+          $('uploadPreviewBox').innerHTML = `<div>📄 已附加 PDF 文件（重新選檔可替換）</div>`;
+          $('uploadPreviewBox').classList.remove('hidden');
+        } else {
+          setAttachMode('link');
+          $('pfLink').value = post.attach_url;
+        }
+      } else {
+        setAttachMode('none');
+      }
+
       state.selectedColor = post ? (post.color || 'white') : 'white';
-      document.querySelectorAll('#colorPicker .color-dot').forEach(el => {
-        el.classList.toggle('selected', el.dataset.color === state.selectedColor);
-      });
+      document.querySelectorAll('#colorPicker .color-dot').forEach(el => el.classList.toggle('selected', el.dataset.color === state.selectedColor));
       openModal('modalPost');
     }
 
@@ -1445,7 +1830,6 @@
       $('prHandle').value = u.handle || '';
       $('prAvatar').value = u.avatar_url || '';
       $('prBio').value = u.bio || '';
-
       $('prCurPassWrap').classList.toggle('hidden', !u.has_password);
       $('prCurPass').required = Boolean(u.has_password);
       $('prCurPass').value = '';
@@ -1456,15 +1840,15 @@
     }
 
     /* ==========================================================================
-     * 事件綁定
+     * 全域事件綁定
      * ======================================================================== */
-    document.querySelectorAll('[data-close]').forEach(btn => {
-      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    document.addEventListener('click', () => {
+      if (state.openEmojiPostId) { state.openEmojiPostId = null; renderBoard(); }
     });
 
-    $('brandHomeBtn').addEventListener('click', () => {
-      if (state.user) loadDashboard();
-    });
+    $('lightbox').addEventListener('click', () => $('lightbox').classList.remove('open'));
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
+    $('brandHomeBtn').addEventListener('click', () => { if (state.user) loadDashboard(); });
 
     $('openConfigBtn').addEventListener('click', () => {
       $('cfgApiUrl').value = state.config.apiUrl;
@@ -1477,93 +1861,53 @@
     $('testPingBtn').addEventListener('click', async () => {
       const url = $('cfgApiUrl').value.trim();
       const box = $('pingResult');
-      if (!url) {
-        box.style.color = '#92400e';
-        box.textContent = '目前網址為空，將使用本機 Demo 模式。';
-        return;
-      }
-      box.style.color = '#475569';
-      box.textContent = '連線測試中...';
+      if (!url) { box.style.color = '#92400e'; box.textContent = '網址為空，將使用本機 Demo 模式。'; return; }
+      box.style.color = '#475569'; box.textContent = '連線測試中...';
       try {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'system.ping' })
-        });
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'system.ping' }) });
         const data = await res.json();
         if (data.ok) {
           box.style.color = '#059669';
-          box.textContent = `連線成功！（資料庫初始化：${data.initialized ? '已完成' : '尚未執行 initDatabase()'}）`;
-        } else {
-          throw new Error(data.error);
-        }
-      } catch (err) {
-        box.style.color = '#dc2626';
-        box.textContent = '連線失敗：' + err.message;
-      }
+          box.textContent = `連線成功！（Phase ${data.phase || 1}｜資料庫：${data.initialized ? '已初始化' : '請先執行 initDatabase()'}）`;
+        } else throw new Error(data.error);
+      } catch (err) { box.style.color = '#dc2626'; box.textContent = '連線失敗：' + err.message; }
     });
 
     $('saveConfigBtn').addEventListener('click', () => {
-      state.config = {
-        apiUrl: $('cfgApiUrl').value.trim(),
-        googleClientId: $('cfgGoogleClientId').value.trim()
-      };
+      state.config = { apiUrl: $('cfgApiUrl').value.trim(), googleClientId: $('cfgGoogleClientId').value.trim() };
       localStorage.setItem(LS_KEYS.CONFIG, JSON.stringify(state.config));
-      state.token = '';
-      state.user = null;
-      localStorage.removeItem(LS_KEYS.TOKEN);
-      closeModal('modalConfig');
-      updateModeBadge();
-      updateUserHeader();
-      showView('viewAuth');
-      initGoogleSignIn();
+      state.token = ''; state.user = null; localStorage.removeItem(LS_KEYS.TOKEN);
+      closeModal('modalConfig'); updateModeBadge(); updateUserHeader(); showView('viewAuth'); initGoogleSignIn();
       showToast('設定已儲存，請重新登入');
     });
 
     $('tabLogin').addEventListener('click', () => {
       state.authMode = 'login';
-      $('tabLogin').classList.add('active');
-      $('tabRegister').classList.remove('active');
-      $('regNameField').classList.add('hidden');
-      $('authSubmitBtn').textContent = '登入 NoteShare';
+      $('tabLogin').classList.add('active'); $('tabRegister').classList.remove('active');
+      $('regNameField').classList.add('hidden'); $('authSubmitBtn').textContent = '登入 NoteShare';
     });
-
     $('tabRegister').addEventListener('click', () => {
       state.authMode = 'register';
-      $('tabRegister').classList.add('active');
-      $('tabLogin').classList.remove('active');
-      $('regNameField').classList.remove('hidden');
-      $('authSubmitBtn').textContent = '建立帳號並開始';
+      $('tabRegister').classList.add('active'); $('tabLogin').classList.remove('active');
+      $('regNameField').classList.remove('hidden'); $('authSubmitBtn').textContent = '建立帳號並開始';
     });
 
     $('authForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = $('authSubmitBtn');
-      btn.disabled = true;
+      const btn = $('authSubmitBtn'); btn.disabled = true;
       try {
-        const action = state.authMode === 'login' ? 'auth.login' : 'auth.register';
-        const res = await apiCall(action, {
-          email: $('authEmail').value.trim(),
-          password: $('authPassword').value,
-          display_name: $('authName').value.trim()
+        const res = await apiCall(state.authMode === 'login' ? 'auth.login' : 'auth.register', {
+          email: $('authEmail').value.trim(), password: $('authPassword').value, display_name: $('authName').value.trim()
         });
         onAuthSuccess(res);
-      } catch (err) {
-        showToast(err.message);
-      } finally {
-        btn.disabled = false;
-      }
+      } catch (err) { showToast(err.message); }
+      finally { btn.disabled = false; }
     });
 
     $('logoutBtn').addEventListener('click', async () => {
       try { await apiCall('auth.logout'); } catch (e) {}
-      state.token = '';
-      state.user = null;
-      localStorage.removeItem(LS_KEYS.TOKEN);
-      updateUserHeader();
-      showView('viewAuth');
-      initGoogleSignIn();
-      showToast('已登出');
+      state.token = ''; state.user = null; localStorage.removeItem(LS_KEYS.TOKEN);
+      updateUserHeader(); showView('viewAuth'); initGoogleSignIn(); showToast('已登出');
     });
 
     $('openNewBoardBtn').addEventListener('click', () => openBoardModal(null));
@@ -1572,9 +1916,61 @@
     $('openNewPostBtn').addEventListener('click', () => openPostModal(null));
     $('openProfileBtn').addEventListener('click', () => openProfileModal());
 
-    $('viewBoard').addEventListener('dblclick', (e) => {
-      if (e.target.closest('.post-card, .board-toolbar, .fab')) return;
-      openPostModal(null);
+    $('manualSyncBtn').addEventListener('click', async () => {
+      if (!state.currentBoard) return;
+      $('syncStatusText').textContent = '同步中...';
+      await openBoard(state.currentBoard.board_id, true);
+      $('syncStatusText').textContent = '已同步 ' + formatClock(new Date());
+      showToast('已更新至最新狀態');
+    });
+
+    $('searchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      $('searchClearBtn').classList.toggle('hidden', !state.searchQuery);
+      renderBoard();
+    });
+    $('searchClearBtn').addEventListener('click', () => {
+      state.searchQuery = '';
+      $('searchInput').value = '';
+      $('searchClearBtn').classList.add('hidden');
+      renderBoard();
+    });
+
+    document.querySelectorAll('#attachTabs .attach-tab').forEach(btn => {
+      btn.addEventListener('click', () => setAttachMode(btn.dataset.atype));
+    });
+
+    $('pfImageInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const box = $('uploadPreviewBox');
+      box.classList.remove('hidden');
+      box.innerHTML = '圖片壓縮處理中...';
+      try {
+        const compressed = await compressImageFile(file);
+        state.pendingFile = compressed;
+        box.innerHTML = `<img src="${compressed.preview_url}" alt="預覽" /><div class="hint" style="margin-top:6px;">${escapeHtml(compressed.file_name)}（壓縮後 ${(compressed.size_bytes / 1024).toFixed(0)} KB）</div>`;
+      } catch (err) {
+        box.classList.add('hidden');
+        showToast(err.message);
+      }
+    });
+
+    $('pfPdfInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 8 * 1024 * 1024) { showToast('PDF 檔案超過 8 MB 上限'); e.target.value = ''; return; }
+      const box = $('uploadPreviewBox');
+      box.classList.remove('hidden');
+      box.innerHTML = '讀取 PDF 檔案中...';
+      try {
+        const data = await readFileAsDataUrl(file);
+        state.pendingFile = data;
+        box.innerHTML = `<div>📄 <strong>${escapeHtml(data.file_name)}</strong>（${(data.size_bytes / 1024).toFixed(0)} KB）已就緒，發布時自動上傳至 Google Drive</div>`;
+      } catch (err) {
+        box.classList.add('hidden');
+        showToast(err.message);
+      }
     });
 
     document.querySelectorAll('#wpPicker .wp-opt').forEach(el => {
@@ -1597,53 +1993,36 @@
       e.preventDefault();
       const id = $('bfBoardId').value;
       const payload = {
-        board_id: id,
-        title: $('bfTitle').value.trim(),
-        description: $('bfDesc').value.trim(),
-        icon: $('bfIcon').value.trim() || '📌',
-        layout: $('bfLayout').value,
+        board_id: id, title: $('bfTitle').value.trim(), description: $('bfDesc').value.trim(),
+        icon: $('bfIcon').value.trim() || '📌', layout: $('bfLayout').value,
         theme: { wallpaper: state.selectedWp, colorScheme: 'light' }
       };
       try {
         if (id) {
           const res = await apiCall('boards.update', payload);
-          state.currentBoard = res.board;
-          renderBoard();
-          showToast('看板設定已更新');
+          state.currentBoard = res.board; renderBoard(); showToast('看板設定已更新');
         } else {
           const res = await apiCall('boards.create', payload);
-          showToast('看板已建立');
-          openBoard(res.board.board_id);
+          showToast('看板已建立'); openBoard(res.board.board_id);
         }
         closeModal('modalBoard');
-      } catch (err) {
-        showToast(err.message);
-      }
+      } catch (err) { showToast(err.message); }
     });
 
     $('deleteBoardBtn').addEventListener('click', async () => {
       const id = $('bfBoardId').value;
-      if (!id || !confirm('確定要永久刪除此看板及所有貼文嗎？')) return;
+      if (!id || !confirm('確定要永久刪除此看板及所有貼文與雲端附件嗎？')) return;
       try {
         await apiCall('boards.delete', { board_id: id });
-        closeModal('modalBoard');
-        showToast('已刪除看板');
-        loadDashboard();
-      } catch (err) {
-        showToast(err.message);
-      }
+        closeModal('modalBoard'); showToast('已刪除看板'); loadDashboard();
+      } catch (err) { showToast(err.message); }
     });
 
     async function switchBoardLayout(layout) {
       if (!state.currentBoard || state.currentBoard.layout === layout) return;
-      state.currentBoard.layout = layout;
-      renderBoard();
+      state.currentBoard.layout = layout; renderBoard();
       if (state.user && state.user.user_id === state.currentBoard.owner_id) {
-        try {
-          await apiCall('boards.update', { board_id: state.currentBoard.board_id, layout });
-        } catch (err) {
-          showToast(err.message);
-        }
+        try { await apiCall('boards.update', { board_id: state.currentBoard.board_id, layout }); } catch (err) {}
       }
     }
     $('btnLayoutWall').addEventListener('click', () => switchBoardLayout('wall'));
@@ -1653,26 +2032,54 @@
       if (!state.currentBoard) return;
       const u = new URL(location.href);
       u.searchParams.set('board', state.currentBoard.board_id);
-      try {
-        await navigator.clipboard.writeText(u.toString());
-        showToast('已複製看板連結！');
-      } catch (e) {
-        showToast('連結：' + u.toString());
-      }
+      try { await navigator.clipboard.writeText(u.toString()); showToast('已複製看板分享連結！'); }
+      catch (e) { showToast('連結：' + u.toString()); }
     });
 
     $('postForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const btn = $('pfSubmitBtn');
       const postId = $('pfPostId').value;
-      const payload = {
-        post_id: postId,
-        board_id: state.currentBoard.board_id,
-        subject: $('pfSubject').value.trim(),
-        attach_url: $('pfLink').value.trim(),
-        body: $('pfBody').value.trim(),
-        color: state.selectedColor
-      };
+      btn.disabled = true;
+      btn.textContent = state.pendingFile ? '上傳檔案中...' : '處理中...';
+
       try {
+        let attachType = 'none';
+        let attachUrl = '';
+        let driveFileId = '';
+
+        if ((state.attachMode === 'image' || state.attachMode === 'pdf') && state.pendingFile) {
+          const up = await apiCall('files.upload', {
+            board_id: state.currentBoard.board_id,
+            file_name: state.pendingFile.file_name,
+            mime_type: state.pendingFile.mime_type,
+            base64_data: state.pendingFile.base64_data,
+            size_bytes: state.pendingFile.size_bytes
+          });
+          attachType = up.file.attach_type;
+          attachUrl = up.file.attach_url;
+          driveFileId = up.file.drive_file_id;
+        } else if (state.attachMode === 'link') {
+          attachUrl = $('pfLink').value.trim();
+          attachType = attachUrl ? (extractYoutubeId(attachUrl) ? 'youtube' : 'link') : 'none';
+        } else if ((state.attachMode === 'image' || state.attachMode === 'pdf') && state.existingAttach) {
+          attachType = state.existingAttach.attach_type;
+          attachUrl = state.existingAttach.attach_url;
+          driveFileId = state.existingAttach.drive_file_id;
+        }
+
+        const payload = {
+          post_id: postId,
+          board_id: state.currentBoard.board_id,
+          subject: $('pfSubject').value.trim(),
+          body: $('pfBody').value.trim(),
+          caption: $('pfCaption').value.trim(),
+          color: state.selectedColor,
+          attach_type: attachType,
+          attach_url: attachUrl,
+          drive_file_id: driveFileId
+        };
+
         if (postId) {
           const res = await apiCall('posts.update', payload);
           const idx = state.posts.findIndex(x => x.post_id === postId);
@@ -1687,6 +2094,9 @@
         closeModal('modalPost');
       } catch (err) {
         showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = postId ? '更新貼文' : '發布';
       }
     });
 
@@ -1694,41 +2104,25 @@
       e.preventDefault();
       try {
         const res = await apiCall('profile.update', {
-          display_name: $('prName').value.trim(),
-          handle: $('prHandle').value.trim(),
-          avatar_url: $('prAvatar').value.trim(),
-          bio: $('prBio').value.trim()
+          display_name: $('prName').value.trim(), handle: $('prHandle').value.trim(),
+          avatar_url: $('prAvatar').value.trim(), bio: $('prBio').value.trim()
         });
-        state.user = res.user;
-        updateUserHeader();
-        showToast('個人資料已儲存');
-      } catch (err) {
-        showToast(err.message);
-      }
+        state.user = res.user; updateUserHeader(); showToast('個人資料已儲存');
+      } catch (err) { showToast(err.message); }
     });
 
     $('passwordForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       try {
         const res = await apiCall('profile.setPassword', {
-          current_password: $('prCurPass').value,
-          new_password: $('prNewPass').value
+          current_password: $('prCurPass').value, new_password: $('prNewPass').value
         });
-        state.user = res.user;
-        openProfileModal();
-        showToast('密碼已成功更新');
-      } catch (err) {
-        showToast(err.message);
-      }
+        state.user = res.user; openProfileModal(); showToast('密碼已成功更新');
+      } catch (err) { showToast(err.message); }
     });
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function formatShortTime(iso) {
@@ -1738,27 +2132,21 @@
       return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
 
-    /* ==========================================================================
-     * 啟動程序
-     * ======================================================================== */
+    function formatClock(d) {
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
     (async function bootstrap() {
       updateModeBadge();
       if (state.token) {
         try {
           const res = await apiCall('auth.me');
-          state.user = res.user;
-          updateUserHeader();
+          state.user = res.user; updateUserHeader();
           const boardParam = new URLSearchParams(location.search).get('board');
-          if (boardParam) {
-            openBoard(boardParam);
-          } else {
-            loadDashboard();
-          }
+          if (boardParam) openBoard(boardParam);
+          else loadDashboard();
           return;
-        } catch (e) {
-          state.token = '';
-          localStorage.removeItem(LS_KEYS.TOKEN);
-        }
+        } catch (e) { state.token = ''; localStorage.removeItem(LS_KEYS.TOKEN); }
       }
       showView('viewAuth');
       setTimeout(initGoogleSignIn, 400);
