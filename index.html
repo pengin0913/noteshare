@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -1273,6 +1275,91 @@
       font-size: 11.5px; font-weight: 700; background: #fef3c7; color: #92400e;
     }
 
+
+    /* Phase 5: Embed mode */
+    body.embed-mode .topbar { display: none !important; }
+    body.embed-mode .board-stage { min-height: 100vh; }
+
+    /* Phase 5: Moderation Banner & Pending Card */
+    .pending-banner { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .pending-card { border: 2px dashed #f59e0b !important; }
+    .pending-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #fef3c7; color: #92400e; padding: 6px 10px; border-radius: 9px;
+      font-size: 12px; font-weight: 700;
+    }
+
+    /* Phase 5: Freeform Canvas */
+    .freeform-canvas {
+      position: relative;
+      width: 100%;
+      min-height: 760px;
+      border-radius: 18px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.45);
+      background-image: radial-gradient(rgba(15, 23, 42, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      overflow: auto;
+    }
+    .freeform-hint {
+      position: sticky; top: 10px; left: 12px; z-index: 5;
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72); color: #fff; font-size: 12px; font-weight: 600;
+      margin: 10px 0 0 12px; pointer-events: none;
+    }
+    .freeform-item {
+      position: absolute;
+      width: 300px;
+      z-index: 2;
+      transition: box-shadow 0.12s;
+    }
+    .freeform-item.dragging-free { z-index: 20; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35); }
+    .freeform-drag-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 4px 10px; margin: -15px -15px 4px;
+      border-radius: 14px 14px 0 0;
+      background: rgba(15, 23, 42, 0.06);
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      cursor: move; user-select: none;
+    }
+
+    /* Phase 5: Map Layout */
+    .map-layout-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .map-layout-grid { grid-template-columns: 1fr; } }
+    .map-canvas-box {
+      height: 580px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: var(--shadow-md);
+      background: #e2e8f0;
+      z-index: 1;
+    }
+    .map-side-list {
+      display: flex; flex-direction: column; gap: 12px;
+      max-height: 580px; overflow-y: auto; padding-right: 4px;
+    }
+    .loc-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11.5px; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; background: #ecfdf5; color: #047857;
+      margin-top: 2px;
+    }
+
+    /* Phase 5: Drive Storage List */
+    .drive-file-list { display: flex; flex-direction: column; gap: 8px; max-height: 380px; overflow-y: auto; }
+    .drive-file-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .drive-file-meta { min-width: 0; flex: 1; }
+    .drive-file-name { font-weight: 700; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .drive-file-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
   </style>
 </head>
 <body>
@@ -1288,6 +1375,7 @@
     <div class="topbar-right">
       <button class="btn btn-sm" id="openConfigBtn" type="button">⚙️ API 設定</button>
       <div id="userMenuWrap" class="hidden" style="display:flex;align-items:center;gap:8px;">
+        <button class="btn btn-sm" id="openDriveModalBtn" type="button" title="管理您上傳至 Google Drive 的檔案">☁️ 空間</button>
         <button class="avatar-btn" id="openProfileBtn" type="button">
           <span class="avatar-circle" id="topAvatar">U</span>
           <span id="topUserName">使用者</span>
@@ -1301,7 +1389,7 @@
   <section id="viewAuth" class="auth-wrap">
     <div class="auth-card">
       <h1>歡迎使用 NoteShare</h1>
-      <p class="sub">視覺化協作看板平台 · Phase 4 分享權限與協作治理版</p>
+      <p class="sub">視覺化協作看板平台 · Phase 5 完整旗艦版</p>
 
       <div id="googleBtnContainer" style="margin-bottom:10px;display:flex;justify-content:center;"></div>
       <div id="googleFallbackHint" class="hint" style="text-align:center;margin-bottom:8px;"></div>
@@ -1336,7 +1424,7 @@
     <div class="dash-header">
       <div>
         <h1 id="dashGreeting">我的看板</h1>
-        <p>建立並管理您的視覺化協作看板，支援 7 種排版、全螢幕簡報、QR Code 海報、4 級權限與密碼鎖。</p>
+        <p>支援 9 種排版（含自由畫布與地圖）、全螢幕簡報、QR 海報、審核流、嵌入碼、整板 PDF 匯出與雲端空間管理。</p>
       </div>
       <button class="btn btn-primary" id="openNewBoardBtn" type="button">＋ 建立新看板</button>
     </div>
@@ -1377,6 +1465,8 @@
           <option value="table">📊 Table 表格</option>
           <option value="timeline">🕒 Timeline 時間軸</option>
           <option value="stream">📜 Stream 動態流</option>
+          <option value="freeform">🎨 Freeform 自由畫布</option>
+          <option value="map">🗺️ Map 地圖模式</option>
         </select>
         <button class="btn btn-sm btn-slideshow" id="openSlideshowBtn" type="button">▶ 簡報</button>
         <button class="btn btn-sm" id="openShareModalBtn" type="button">🔗 分享與權限</button>
@@ -1389,6 +1479,7 @@
       <span>❄️ 此看板已凍結（唯讀模式）— 訪客暫時無法新增貼文、留言或按讚。</span>
       <button type="button" class="btn btn-sm hidden" id="quickUnfreezeBtn">解除凍結</button>
     </div>
+    <div id="pendingBanner" class="status-banner pending-banner hidden"></div>
     <div id="roleBanner" class="status-banner role-banner hidden"></div>
     <div id="searchBanner" class="hidden" style="max-width:1380px;margin:0 auto 14px;font-size:13px;font-weight:700;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,0.88);color:var(--ink);"></div>
     <div id="postsWrap" class="posts-wrap layout-wall"></div>
@@ -1481,6 +1572,8 @@
               <option value="table">Table（結構表格）</option>
               <option value="timeline">Timeline（時間軸）</option>
               <option value="stream">Stream（單欄動態流）</option>
+              <option value="freeform">Freeform（自由拖曳畫布）</option>
+              <option value="map">Map（OpenStreetMap 地圖）</option>
             </select>
           </div>
         </div>
@@ -1590,6 +1683,17 @@
           <input id="pfCaption" type="text" placeholder="為圖片或文件加上簡短說明..." />
         </div>
 
+        <div class="field hidden" id="pfMapFields" style="background:var(--surface-2);padding:10px 12px;border-radius:12px;border:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <label style="margin:0;">🗺️ 地圖座標標記（選填）</label>
+            <button type="button" class="btn btn-sm" id="btnLocateMe" style="padding:3px 8px;font-size:11.5px;">📍 帶入目前位置</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;">
+            <input id="pfPlaceName" type="text" placeholder="地點名稱（如：高雄市三民區）" />
+            <input id="pfLat" type="number" step="any" placeholder="緯度 Lat" />
+            <input id="pfLng" type="number" step="any" placeholder="經度 Lng" />
+          </div>
+        </div>
         <div class="field">
           <label for="pfBody">內文</label>
           <textarea id="pfBody" placeholder="寫下想分享的想法、筆記或討論內容..."></textarea>
@@ -1705,6 +1809,18 @@
           </div>
           <input type="checkbox" id="sharePinQrToggle" />
         </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label>網站嵌入碼（Embed iframe，自動隱藏頂部導覽列）</label>
+          <div class="share-link-row">
+            <input id="embedCodeInput" type="text" readonly />
+            <button type="button" class="btn btn-sm" id="btnCopyEmbedCode">複製嵌入碼</button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+          <button type="button" class="btn btn-sm" id="btnExportBoardPdfShare">📄 匯出整板 PDF 存檔</button>
+        </div>
       </div>
 
       <!-- Tab 2: Security & 4-Tier Permissions -->
@@ -1744,6 +1860,14 @@
               <span>活動結束後鎖定版面，停止新增貼文、留言與表情</span>
             </div>
             <input type="checkbox" id="secIsFrozen" />
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <strong>🛡️ 開啟貼文審核流（Moderation）</strong>
+              <span>開啟後，一般訪客送出的貼文需經管理員核准才會公開顯示</span>
+            </div>
+            <input type="checkbox" id="secModeration" />
           </div>
 
           <div class="field" style="margin-top:12px;">
@@ -1804,6 +1928,9 @@
       <div id="infoPanelStats">
         <div class="stats-grid" id="boardStatsGrid"></div>
         <div id="boardMetaDetails" style="font-size:13px;color:var(--ink-2);line-height:1.8;background:var(--surface-2);padding:12px 14px;border-radius:12px;"></div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnExportBoardPdf">📄 匯出整板 PDF（含所有貼文與留言）</button>
+        </div>
       </div>
 
       <div id="infoPanelActivity" class="hidden">
@@ -1854,6 +1981,22 @@
     </div>
   </div>
 
+
+  <!-- Modal: Personal Google Drive Storage Manager (Phase 5) -->
+  <div class="modal-backdrop" id="modalDriveManager">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <h2>☁️ 個人 Drive 雲端空間管理</h2>
+        <button class="btn btn-sm" data-close="modalDriveManager" type="button">✕</button>
+      </div>
+      <div id="driveSummaryBar" style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:12px;background:#eff6ff;color:#1e40af;font-weight:700;font-size:13.5px;margin-bottom:14px;">
+        <span>載入雲端檔案統計中...</span>
+        <button type="button" class="btn btn-sm" id="btnRefreshDrive">🔄 重新整理</button>
+      </div>
+      <div id="driveFileList" class="drive-file-list"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1869,7 +2012,7 @@
       CONFIG: 'noteshare_cfg_v1',
       TOKEN: 'noteshare_token_v1',
       GUEST_ID: 'noteshare_guest_id_v1',
-      DEMO_DB: 'noteshare_demo_db_v4'
+      DEMO_DB: 'noteshare_demo_db_v5'
     };
 
     const state = {
@@ -1887,6 +2030,8 @@
       myRole: 'owner',
       collaborators: [],
       stats: null,
+      mapInstance: null,
+      pendingPos: { x: 0, y: 0 },
       slideshow: { open: false, index: 0, slides: [], autoTimer: null },
       searchQuery: '',
       openEmojiPostId: null,
@@ -1943,6 +2088,7 @@
         if (!Array.isArray(parsed.sections)) parsed.sections = [];
         if (!Array.isArray(parsed.collaborators)) parsed.collaborators = [];
         if (!Array.isArray(parsed.activityLogs)) parsed.activityLogs = [];
+        if (!Array.isArray(parsed.files)) parsed.files = [];
         return parsed;
       }
       const now = new Date().toISOString();
@@ -1959,7 +2105,7 @@
           title: '這是我的 NoteShare 平台',
           description: '試試切換上方 7 種排版（含 Columns 分區拖曳）、調整外觀主題，或點擊「▶ 簡報」全螢幕播放！',
           icon: '📌', layout: 'columns',
-          theme: { wallpaper: 'cork', colorScheme: 'light', font: 'sans', postSize: 'standard', pinQr: false },
+          theme: { wallpaper: 'cork', colorScheme: 'light', font: 'sans', postSize: 'standard', pinQr: false, moderation: false },
           visitor_role: 'writer', require_login: false, pass_plain: '', has_password: false, is_frozen: false, is_public: true, views: 12,
           created_at: earliest, updated_at: now
         }],
@@ -1974,19 +2120,19 @@
             subject: '支援 YouTube 影片自動內嵌播放',
             body: '貼上 YouTube 連結就會自動轉成可播放的影片卡片，在簡報模式中也能直接播放！',
             color: 'amber', attach_type: 'youtube', attach_url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
-            drive_file_id: '', caption: '示範影片（Big Buck Bunny）', created_at: earliest
+            drive_file_id: '', caption: '示範影片（Big Buck Bunny）', pos_x: 36, pos_y: 44, status: 'published', custom_fields_json: JSON.stringify({ place_name: '高雄市三民區', lat: 22.6465, lng: 120.3198 }), created_at: earliest
           },
           {
             post_id: 'pst_info02', board_id: 'brd_welcome', section_id: 'sec_02', author_id: 'usr_demo01', author_name: 'Demo 體驗老師',
             subject: '試試拖曳卡片跨分區與切換 7 種排版',
             body: '在 Columns 模式下可以直接將這張卡片拖曳到其他分區欄位；點擊上方下拉選單可切換 Wall、Grid、Rows、Table、Timeline、Stream。',
-            color: 'emerald', attach_type: 'none', attach_url: '', drive_file_id: '', caption: '', created_at: earlier
+            color: 'emerald', attach_type: 'none', attach_url: '', drive_file_id: '', caption: '', pos_x: 372, pos_y: 78, status: 'published', custom_fields_json: JSON.stringify({ place_name: '台中市西區', lat: 24.1477, lng: 120.6736 }), created_at: earlier
           },
           {
             post_id: 'pst_slide03', board_id: 'brd_welcome', section_id: 'sec_03', author_id: 'usr_demo01', author_name: 'Demo 體驗老師',
             subject: '一鍵進入全螢幕 Slideshow 簡報模式',
             body: '點擊工具列的「▶ 簡報」，首頁會自動生成本看板的 QR Code 方便課堂掃碼加入，並可用方向鍵或自動播放逐則展示貼文。',
-            color: 'sky', attach_type: 'none', attach_url: '', drive_file_id: '', caption: '', created_at: now
+            color: 'sky', attach_type: 'none', attach_url: '', drive_file_id: '', caption: '', pos_x: 710, pos_y: 48, status: 'published', custom_fields_json: JSON.stringify({ place_name: '台北市信義區', lat: 25.0339, lng: 121.5645 }), created_at: now
           }
         ],
         comments: [
@@ -2001,6 +2147,7 @@
           { reaction_id: 'rxn_02', post_id: 'pst_info02', board_id: 'brd_welcome', actor_key: 'usr_demo01', emoji: '🔥', created_at: now },
           { reaction_id: 'rxn_03', post_id: 'pst_slide03', board_id: 'brd_welcome', actor_key: 'usr_demo01', emoji: '🎉', created_at: now }
         ],
+        files: [],
         collaborators: [],
         activityLogs: [
           { log_id: 'log_01', board_id: 'brd_welcome', actor_id: 'usr_demo01', actor_name: 'Demo 體驗老師', action_type: 'board.create', target_id: 'brd_welcome', summary: '建立了看板「這是我的 NoteShare 平台」', created_at: earliest },
@@ -2186,14 +2333,33 @@
       }
       if (action === 'files.upload') {
         const isImg = String(p.mime_type || '').startsWith('image/');
-        return {
-          ok: true,
-          file: {
-            file_id: 'fil_demo_' + Date.now(), drive_file_id: 'drv_demo_' + Date.now(),
-            file_name: p.file_name, mime_type: p.mime_type, size_bytes: p.size_bytes || 0,
-            attach_type: isImg ? 'image' : 'pdf', attach_url: p.base64_data, thumb_url: p.base64_data
-          }
+        const f = {
+          file_id: 'fil_demo_' + Date.now(), owner_id: curUser ? curUser.user_id : 'usr_demo01',
+          board_id: p.board_id, drive_file_id: 'drv_demo_' + Date.now(),
+          file_name: p.file_name, mime_type: p.mime_type, size_bytes: p.size_bytes || 0,
+          attach_type: isImg ? 'image' : 'pdf', attach_url: p.base64_data, thumb_url: p.base64_data, created_at: now
         };
+        db.files.unshift(f); saveDemoDb(db);
+        return { ok: true, file: f };
+      }
+      if (action === 'files.list') {
+        const bMap = Object.fromEntries(db.boards.map(b => [b.board_id, b.title]));
+        const list = (db.files || []).map(f => ({ ...f, board_title: bMap[f.board_id] || 'Demo 看板', view_url: f.attach_url || '#' }));
+        return { ok: true, files: list, count: list.length, total_bytes: list.reduce((s, x) => s + (x.size_bytes || 0), 0) };
+      }
+      if (action === 'files.delete') {
+        const target = (db.files || []).find(f => f.file_id === p.file_id);
+        db.files = (db.files || []).filter(f => f.file_id !== p.file_id);
+        if (target) {
+          db.posts.forEach(x => { if (x.drive_file_id === target.drive_file_id) { x.attach_type = 'none'; x.attach_url = ''; x.drive_file_id = ''; } });
+        }
+        saveDemoDb(db); return { ok: true };
+      }
+      if (action === 'posts.moderate') {
+        const post = db.posts.find(x => x.post_id === p.post_id);
+        if (!post) throw new Error('找不到貼文');
+        if (p.decision === 'approve') { post.status = 'published'; saveDemoDb(db); return { ok: true, post }; }
+        db.posts = db.posts.filter(x => x.post_id !== p.post_id); saveDemoDb(db); return { ok: true, rejected: true };
       }
       if (action === 'posts.create') {
         const atype = p.attach_type && p.attach_type !== 'none'
@@ -2204,7 +2370,9 @@
           author_id: curUser ? curUser.user_id : 'guest', author_name: curUser ? curUser.display_name : '訪客',
           subject: p.subject || '', body: p.body || '', color: p.color || 'white',
           attach_type: atype, attach_url: p.attach_url || '', drive_file_id: p.drive_file_id || '',
-          caption: p.caption || '', created_at: now
+          caption: p.caption || '', pos_x: Number(p.pos_x) || 0, pos_y: Number(p.pos_y) || 0,
+          custom_fields_json: p.custom_fields ? JSON.stringify(p.custom_fields) : '{}',
+          status: 'published', created_at: now
         };
         db.posts.unshift(post); saveDemoDb(db); return { ok: true, post };
       }
@@ -2216,7 +2384,10 @@
           subject: p.subject ?? post.subject, body: p.body ?? post.body, color: p.color ?? post.color,
           section_id: p.section_id !== undefined ? p.section_id : (post.section_id || ''),
           attach_url: url, attach_type: atype, drive_file_id: p.drive_file_id ?? post.drive_file_id,
-          caption: p.caption ?? post.caption
+          caption: p.caption ?? post.caption,
+          pos_x: p.pos_x !== undefined ? Number(p.pos_x) : (post.pos_x || 0),
+          pos_y: p.pos_y !== undefined ? Number(p.pos_y) : (post.pos_y || 0),
+          custom_fields_json: p.custom_fields ? JSON.stringify(p.custom_fields) : (post.custom_fields_json || '{}')
         });
         saveDemoDb(db); return { ok: true, post };
       }
@@ -2635,17 +2806,31 @@
       return s ? s.title : '未分類';
     }
 
+    function parsePostMeta(p) {
+      try { return JSON.parse(p.custom_fields_json || '{}') || {}; } catch (e) { return {}; }
+    }
+
     function buildPostCardHtml(p, b, opts = {}) {
       const canEdit = Boolean(state.user && (!b.is_frozen || state.myRole === 'owner') && (state.user.user_id === p.author_id || canModerateBoard()));
       const draggableAttr = opts.draggable && canEdit ? 'draggable="true"' : '';
       const showSectionChip = opts.showSectionChip && p.section_id && state.sections.some(s => s.section_id === p.section_id);
+      const isPending = p.status === 'pending';
+      const meta = parsePostMeta(p);
+      const locChip = (meta.place_name || (meta.lat && meta.lng)) ? `<span class="loc-chip">📍 ${escapeHtml(meta.place_name || (Number(meta.lat).toFixed(3) + ', ' + Number(meta.lng).toFixed(3)))}</span>` : '';
+      const pendingBar = isPending ? `
+        <div class="pending-bar">
+          <span>⏳ 等待管理員審核中</span>
+          ${canModerateBoard() ? `<div style="display:flex;gap:4px;"><button type="button" class="btn btn-sm btn-primary" style="padding:2px 8px;font-size:11px;" data-mod-approve="${escapeHtml(p.post_id)}">✅ 核准</button><button type="button" class="btn btn-sm btn-danger" style="padding:2px 8px;font-size:11px;" data-mod-reject="${escapeHtml(p.post_id)}">❌ 退回</button></div>` : ''}
+        </div>` : '';
       return `
-        <article class="post-card c-${escapeHtml(p.color || 'white')}" data-post-id="${escapeHtml(p.post_id)}" ${draggableAttr}>
+        <article class="post-card c-${escapeHtml(p.color || 'white')} ${isPending ? 'pending-card' : ''}" data-post-id="${escapeHtml(p.post_id)}" ${draggableAttr}>
+          ${opts.freeformHandle ? '<div class="freeform-drag-bar"><span>⋮⋮ 按住拖曳移動卡片</span><span>自由畫布</span></div>' : ''}
+          ${pendingBar}
           <div class="post-head">
             <div>
               <div class="post-author">${escapeHtml(p.author_name || '訪客')}</div>
               <div class="post-time">${formatShortTime(p.created_at)}</div>
-              ${showSectionChip ? `<span class="post-sec-chip">🗂️ ${escapeHtml(getSectionName(p.section_id))}</span>` : ''}
+              ${showSectionChip ? `<span class="post-sec-chip">🗂️ ${escapeHtml(getSectionName(p.section_id))}</span>` : ''} ${locChip}
             </div>
             ${canEdit ? `<div class="post-menu"><button type="button" data-edit="${escapeHtml(p.post_id)}">編輯</button><button type="button" data-del="${escapeHtml(p.post_id)}">刪除</button></div>` : ''}
           </div>
@@ -2747,8 +2932,31 @@
         renderTableLayout(wrap, filtered, b);
         return;
       }
+      // 待審核佇列提示橫幅
+      const pendingPosts = state.posts.filter(p => p.status === 'pending');
+      const pBanner = $('pendingBanner');
+      if (canModerateBoard() && pendingPosts.length > 0) {
+        pBanner.innerHTML = `<span>🛡️ 目前有 ${pendingPosts.length} 則待審核貼文，請於下方黃色虛線卡片點選「✅ 核准」或「❌ 退回」。</span>`;
+        pBanner.classList.remove('hidden');
+      } else {
+        pBanner.classList.add('hidden');
+      }
+
+      if (state.mapInstance && layout !== 'map') {
+        state.mapInstance.remove();
+        state.mapInstance = null;
+      }
+
       if (layout === 'timeline') {
         renderTimelineLayout(wrap, filtered, b);
+        return;
+      }
+      if (layout === 'freeform') {
+        renderFreeformLayout(wrap, filtered, b);
+        return;
+      }
+      if (layout === 'map') {
+        renderMapLayout(wrap, filtered, b);
         return;
       }
 
@@ -2884,6 +3092,133 @@
           ${buildPostCardHtml(p, b)}
         </div>`).join('')}</div>`;
       bindPostCardEvents(wrap);
+    }
+
+    function renderFreeformLayout(wrap, filtered, b) {
+      const itemsHtml = filtered.map((p, idx) => {
+        const x = Number(p.pos_x) || (32 + (idx % 4) * 326);
+        const y = Number(p.pos_y) || (56 + Math.floor(idx / 4) * 290);
+        return `<div class="freeform-item" data-free-post="${escapeHtml(p.post_id)}" style="left:${x}px;top:${y}px;">${buildPostCardHtml(p, b, { freeformHandle: true })}</div>`;
+      }).join('');
+
+      wrap.innerHTML = `
+        <div class="freeform-canvas" id="freeformCanvas">
+          <div class="freeform-hint">🎨 拖曳卡片頂部橫條自由擺放 · 空白處雙擊可於指定座標新增貼文</div>
+          ${itemsHtml}
+        </div>`;
+      bindPostCardEvents(wrap);
+
+      const canvas = $('freeformCanvas');
+      canvas.addEventListener('dblclick', (e) => {
+        if (e.target !== canvas || !canWriteBoard()) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = Math.max(16, Math.round(e.clientX - rect.left + canvas.scrollLeft - 140));
+        const y = Math.max(48, Math.round(e.clientY - rect.top + canvas.scrollTop - 30));
+        openPostModal(null, '', { x, y });
+      });
+
+      canvas.querySelectorAll('.freeform-item').forEach(item => {
+        const handle = item.querySelector('.freeform-drag-bar');
+        if (!handle) return;
+        handle.addEventListener('pointerdown', (e) => {
+          const postId = item.dataset.freePost;
+          const post = state.posts.find(p => p.post_id === postId);
+          const canDrag = state.user && post && (post.author_id === state.user.user_id || canModerateBoard());
+          if (!canDrag) { showToast('您沒有移動此卡片的權限'); return; }
+          e.preventDefault();
+          const startX = e.clientX, startY = e.clientY;
+          const origLeft = parseInt(item.style.left, 10) || 0;
+          const origTop = parseInt(item.style.top, 10) || 0;
+          item.classList.add('dragging-free');
+          let lastLeft = origLeft, lastTop = origTop;
+
+          const onMove = (mv) => {
+            lastLeft = Math.max(8, origLeft + (mv.clientX - startX));
+            lastTop = Math.max(40, origTop + (mv.clientY - startY));
+            item.style.left = lastLeft + 'px';
+            item.style.top = lastTop + 'px';
+          };
+          const onUp = async () => {
+            document.removeEventListener('pointermove', onMove);
+            document.removeEventListener('pointerup', onUp);
+            item.classList.remove('dragging-free');
+            if (lastLeft === origLeft && lastTop === origTop) return;
+            post.pos_x = lastLeft; post.pos_y = lastTop;
+            try { await apiCall('posts.update', { post_id: postId, pos_x: lastLeft, pos_y: lastTop }); }
+            catch (err) { showToast(err.message); }
+          };
+          document.addEventListener('pointermove', onMove);
+          document.addEventListener('pointerup', onUp);
+        });
+      });
+    }
+
+    function renderMapLayout(wrap, filtered, b) {
+      wrap.innerHTML = `
+        <div class="map-layout-grid">
+          <div class="map-canvas-box" id="nsMapCanvas"></div>
+          <div class="map-side-list">
+            <div style="background:rgba(255,255,255,0.92);padding:10px 14px;border-radius:12px;font-size:12.5px;color:var(--ink-2);font-weight:600;">
+              🗺️ 點擊地圖任意位置可直接釘選新貼文；點擊地標氣泡可查看內容。
+            </div>
+            ${filtered.length ? filtered.map(p => buildPostCardHtml(p, b)).join('') : '<div class="empty-state" style="margin:0;"><h3>尚無地圖貼文</h3></div>'}
+          </div>
+        </div>`;
+      bindPostCardEvents(wrap);
+
+      const mapEl = $('nsMapCanvas');
+      if (!window.L) {
+        mapEl.innerHTML = '<div style="padding:36px;text-align:center;color:var(--muted);">Leaflet 地圖元件載入中或目前為離線環境，請確認網路連線。</div>';
+        return;
+      }
+      if (state.mapInstance) { state.mapInstance.remove(); state.mapInstance = null; }
+
+      const pinned = filtered.map(p => ({ post: p, meta: parsePostMeta(p) }))
+        .filter(x => x.meta.lat !== undefined && x.meta.lng !== undefined && !isNaN(Number(x.meta.lat)) && !isNaN(Number(x.meta.lng)) && (Number(x.meta.lat) !== 0 || Number(x.meta.lng) !== 0));
+
+      const defaultCenter = pinned.length ? [Number(pinned[0].meta.lat), Number(pinned[0].meta.lng)] : [22.6465, 120.3198];
+      const map = L.map(mapEl).setView(defaultCenter, pinned.length ? 8 : 7);
+      state.mapInstance = map;
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19
+      }).addTo(map);
+
+      const bounds = [];
+      pinned.forEach(({ post, meta }) => {
+        const lat = Number(meta.lat), lng = Number(meta.lng);
+        bounds.push([lat, lng]);
+        const popupHtml = `
+          <div style="min-width:190px;max-width:250px;font-family:inherit;">
+            <div style="font-weight:800;font-size:14px;margin-bottom:4px;">${escapeHtml(post.subject || '無標題')}</div>
+            ${meta.place_name ? `<div style="font-size:11.5px;color:#047857;margin-bottom:4px;">📍 ${escapeHtml(meta.place_name)}</div>` : ''}
+            ${post.attach_type === 'image' && post.attach_url ? `<img src="${escapeHtml(post.attach_url)}" style="width:100%;max-height:110px;object-fit:cover;border-radius:6px;margin-bottom:6px;" />` : ''}
+            <div style="font-size:12.5px;color:#334155;margin-bottom:6px;">${escapeHtml((post.body || '').slice(0, 80))}</div>
+            <div style="font-size:11px;color:#64748b;">👤 ${escapeHtml(post.author_name || '訪客')}</div>
+          </div>`;
+        L.marker([lat, lng]).addTo(map).bindPopup(popupHtml);
+      });
+      if (bounds.length > 1) map.fitBounds(bounds, { padding: [36, 36] });
+
+      map.on('click', (e) => {
+        if (!canWriteBoard()) return;
+        const lat = Number(e.latlng.lat.toFixed(5));
+        const lng = Number(e.latlng.lng.toFixed(5));
+        const btnId = 'mapPinBtn_' + Date.now();
+        L.popup().setLatLng(e.latlng).setContent(
+          `<div style="text-align:center;">
+            <div style="font-size:12px;margin-bottom:6px;">座標：${lat}, ${lng}</div>
+            <button type="button" id="${btnId}" style="padding:5px 10px;border-radius:8px;border:none;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;">📍 在此處新增貼文</button>
+          </div>`
+        ).openOn(map);
+        setTimeout(() => {
+          const btn = document.getElementById(btnId);
+          if (btn) btn.addEventListener('click', () => {
+            map.closePopup();
+            openPostModal(null, '', { lat, lng });
+          });
+        }, 50);
+      });
     }
 
     function bindSectionAndDragEvents(wrap) {
@@ -3166,6 +3501,28 @@
         }, { once: true });
       });
 
+      // Phase 5: 審核核准 / 退回
+      wrap.querySelectorAll('[data-mod-approve]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          try {
+            const res = await apiCall('posts.moderate', { post_id: btn.dataset.modApprove, decision: 'approve' });
+            const p = state.posts.find(x => x.post_id === btn.dataset.modApprove);
+            if (p) p.status = 'published';
+            renderBoard(); showToast('已核准並公開貼文！');
+          } catch (err) { showToast(err.message); }
+        });
+      });
+      wrap.querySelectorAll('[data-mod-reject]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('確定退回並刪除此待審貼文嗎？')) return;
+          try {
+            await apiCall('posts.moderate', { post_id: btn.dataset.modReject, decision: 'reject' });
+            state.posts = state.posts.filter(x => x.post_id !== btn.dataset.modReject);
+            renderBoard(); showToast('已退回並刪除該貼文');
+          } catch (err) { showToast(err.message); }
+        });
+      });
+
       // 編輯 / 刪除貼文
       wrap.querySelectorAll('[data-edit]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3319,7 +3676,7 @@
       openModal('modalBoard');
     }
 
-    function openPostModal(post = null, defaultSectionId = '') {
+    function openPostModal(post = null, defaultSectionId = '', extraPos = null) {
       $('modalPostTitle').textContent = post ? '編輯貼文' : '發布新貼文';
       $('pfSubmitBtn').textContent = post ? '更新貼文' : '發布';
       $('pfPostId').value = post ? post.post_id : '';
@@ -3337,6 +3694,16 @@
       $('pfSubject').value = post ? (post.subject || '') : '';
       $('pfBody').value = post ? (post.body || '') : '';
       $('pfCaption').value = post ? (post.caption || '') : '';
+      state.pendingPos = {
+        x: post ? (Number(post.pos_x) || 0) : (extraPos && extraPos.x ? extraPos.x : 0),
+        y: post ? (Number(post.pos_y) || 0) : (extraPos && extraPos.y ? extraPos.y : 0)
+      };
+      const meta = post ? parsePostMeta(post) : {};
+      const showMapFields = (state.currentBoard && state.currentBoard.layout === 'map') || (extraPos && extraPos.lat !== undefined) || (meta.lat !== undefined);
+      $('pfMapFields').classList.toggle('hidden', !showMapFields);
+      $('pfPlaceName').value = meta.place_name || '';
+      $('pfLat').value = (extraPos && extraPos.lat !== undefined) ? extraPos.lat : (meta.lat ?? '');
+      $('pfLng').value = (extraPos && extraPos.lng !== undefined) ? extraPos.lng : (meta.lng ?? '');
       $('pfLink').value = '';
       $('pfImageInput').value = '';
       $('pfPdfInput').value = '';
@@ -3640,6 +4007,9 @@
       const b = state.currentBoard;
       const shareUrl = getBoardShareUrl(b.board_id);
       $('shareLinkInput').value = shareUrl;
+      const embedUrl = new URL(shareUrl);
+      embedUrl.searchParams.set('embed', '1');
+      $('embedCodeInput').value = `<iframe src="${embedUrl.toString()}" width="100%" height="640" style="border:1px solid #e2e8f0;border-radius:12px;" allowfullscreen></iframe>`;
 
       const qrBox = $('shareQrBox');
       qrBox.innerHTML = '';
@@ -3662,6 +4032,7 @@
       $('secVisitorRole').value = b.visitor_role || 'writer';
       $('secRequireLogin').checked = Boolean(b.require_login);
       $('secIsFrozen').checked = Boolean(b.is_frozen);
+      $('secModeration').checked = Boolean(b.theme && b.theme.moderation);
       $('secBoardPassword').value = '';
       $('secPassStatusBadge').classList.toggle('hidden', !b.has_password);
       $('btnClearBoardPass').classList.toggle('hidden', !b.has_password || !owner);
@@ -3847,6 +4218,7 @@
           visitor_role: $('secVisitorRole').value,
           require_login: $('secRequireLogin').checked,
           is_frozen: $('secIsFrozen').checked,
+          theme: Object.assign({}, state.currentBoard.theme || {}, { moderation: $('secModeration').checked }),
           board_password: $('secBoardPassword').value.trim()
         });
         state.currentBoard = res.board;
@@ -3968,7 +4340,12 @@
           color: state.selectedColor,
           attach_type: attachType,
           attach_url: attachUrl,
-          drive_file_id: driveFileId
+          drive_file_id: driveFileId,
+          pos_x: state.pendingPos.x || 0,
+          pos_y: state.pendingPos.y || 0,
+          custom_fields: ($('pfLat').value !== '' && $('pfLng').value !== '')
+            ? { place_name: $('pfPlaceName').value.trim(), lat: Number($('pfLat').value), lng: Number($('pfLng').value) }
+            : {}
         };
 
         if (postId) {
@@ -3979,7 +4356,7 @@
         } else {
           const res = await apiCall('posts.create', payload);
           state.posts.unshift(res.post);
-          showToast('貼文已發布');
+          showToast(res.pending_moderation ? '貼文已送出，待管理員審核後公開' : '貼文已發布');
         }
         renderBoard();
         closeModal('modalPost');
@@ -4027,7 +4404,143 @@
       return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
 
+
+    /* ==========================================================================
+     * Phase 5: Embed 複製、整板 PDF 匯出、定位按鈕與個人 Drive 空間管理
+     * ======================================================================== */
+    $('btnCopyEmbedCode').addEventListener('click', async () => {
+      const code = $('embedCodeInput').value;
+      try { await navigator.clipboard.writeText(code); showToast('已複製 Embed iframe 嵌入碼！'); }
+      catch (e) { $('embedCodeInput').select(); document.execCommand('copy'); showToast('已複製嵌入碼'); }
+    });
+
+    $('btnLocateMe').addEventListener('click', () => {
+      if (!navigator.geolocation) { showToast('瀏覽器不支援定位功能'); return; }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          $('pfLat').value = pos.coords.latitude.toFixed(5);
+          $('pfLng').value = pos.coords.longitude.toFixed(5);
+          showToast('已帶入目前座標');
+        },
+        () => showToast('無法取得定位權限，請手動輸入或直接點擊地圖')
+      );
+    });
+
+    function exportFullBoardPdf() {
+      if (!state.currentBoard) return;
+      const b = state.currentBoard;
+      const published = state.posts.filter(p => p.status !== 'pending');
+      const groups = state.sections.length
+        ? getGroupedColumns(published)
+        : [{ title: '全部貼文', posts: published }];
+
+      const sectionsHtml = groups.map(g => {
+        if (!g.posts.length) return '';
+        const cards = g.posts.map(p => {
+          const cmts = state.comments.filter(c => c.post_id === p.post_id);
+          const rxns = state.reactions.filter(r => r.post_id === p.post_id);
+          const rxnMap = new Map();
+          rxns.forEach(r => rxnMap.set(r.emoji, (rxnMap.get(r.emoji) || 0) + 1));
+          const rxnStr = Array.from(rxnMap.entries()).map(([e, c]) => `${e} ${c}`).join(' · ');
+          const imgHtml = (p.attach_type === 'image' && p.attach_url)
+            ? `<img src="${escapeHtml(p.attach_url)}" style="max-width:100%;max-height:240px;object-fit:contain;border-radius:8px;margin:8px 0;display:block;" />`
+            : (p.attach_url ? `<div style="font-size:12px;color:#1d4ed8;margin:6px 0;word-break:break-all;">附件連結：${escapeHtml(p.attach_url)}</div>` : '');
+          const cmtsHtml = cmts.length
+            ? `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed #cbd5e1;font-size:12px;color:#475569;">${cmts.map(c => `<div><strong>${escapeHtml(c.author_name)}：</strong>${escapeHtml(c.content)}</div>`).join('')}</div>`
+            : '';
+          return `
+            <div class="pdf-card">
+              <div class="pdf-card-meta"><span>👤 ${escapeHtml(p.author_name || '訪客')}</span><span>${formatShortTime(p.created_at)}</span></div>
+              ${p.subject ? `<h3>${escapeHtml(p.subject)}</h3>` : ''}
+              ${imgHtml}
+              ${p.caption ? `<div style="font-size:12px;color:#64748b;margin-bottom:6px;">圖說：${escapeHtml(p.caption)}</div>` : ''}
+              ${p.body ? `<p>${escapeHtml(p.body)}</p>` : ''}
+              ${rxnStr ? `<div style="font-size:12px;margin-top:6px;">${rxnStr}</div>` : ''}
+              ${cmtsHtml}
+            </div>`;
+        }).join('');
+        return `<section><h2>🗂️ ${escapeHtml(g.title)}（${g.posts.length}）</h2><div class="pdf-grid">${cards}</div></section>`;
+      }).join('');
+
+      const win = window.open('', '_blank', 'width=920,height=1000');
+      if (!win) { showToast('瀏覽器封鎖了彈出視窗，請允許彈窗後再試'); return; }
+      win.document.write(`<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="UTF-8"><title>${escapeHtml(b.title)} — 整板匯出 PDF</title>
+        <style>
+          @page { size: A4 portrait; margin: 14mm; }
+          body { font-family: 'Noto Sans TC', -apple-system, sans-serif; color: #0f172a; margin: 0; line-height: 1.55; }
+          header { border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 20px; }
+          header h1 { margin: 0 0 4px; font-size: 24px; }
+          header p { margin: 0; font-size: 13px; color: #475569; }
+          section { margin-bottom: 22px; }
+          section h2 { font-size: 16px; margin: 0 0 10px; padding: 4px 10px; background: #f1f5f9; border-left: 4px solid #2563eb; }
+          .pdf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+          .pdf-card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; break-inside: avoid; background: #fff; }
+          .pdf-card-meta { display: flex; justify-content: space-between; font-size: 11px; color: #64748b; margin-bottom: 6px; }
+          .pdf-card h3 { margin: 0 0 6px; font-size: 15px; }
+          .pdf-card p { margin: 0; font-size: 13px; white-space: pre-wrap; color: #334155; }
+        </style></head><body>
+        <header>
+          <h1>${escapeHtml(b.icon || '📌')} ${escapeHtml(b.title)}</h1>
+          <p>${escapeHtml(b.description || '')} ｜ 共 ${published.length} 則貼文 ｜ 匯出時間：${formatShortTime(new Date().toISOString())}</p>
+        </header>
+        ${sectionsHtml || '<p>此看板尚無已公開貼文。</p>'}
+        <script>window.onload = () => setTimeout(() => window.print(), 350);<\/script>
+      </body></html>`);
+      win.document.close();
+    }
+
+    $('btnExportBoardPdf').addEventListener('click', exportFullBoardPdf);
+    $('btnExportBoardPdfShare').addEventListener('click', exportFullBoardPdf);
+
+    async function loadDriveManager() {
+      const bar = $('driveSummaryBar').querySelector('span');
+      const list = $('driveFileList');
+      bar.textContent = '載入雲端檔案中...';
+      list.innerHTML = '';
+      try {
+        const res = await apiCall('files.list');
+        const files = res.files || [];
+        const mb = ((res.total_bytes || 0) / (1024 * 1024)).toFixed(2);
+        bar.textContent = `共 ${files.length} 個檔案 · 已使用約 ${mb} MB`;
+        if (!files.length) {
+          list.innerHTML = '<div class="hint" style="text-align:center;padding:24px;">您尚未上傳任何圖片或 PDF 附件至 NoteShare 雲端空間。</div>';
+          return;
+        }
+        list.innerHTML = files.map(f => {
+          const kb = ((f.size_bytes || 0) / 1024).toFixed(0);
+          const icon = String(f.mime_type || '').startsWith('image/') ? '🖼️' : '📄';
+          return `
+            <div class="drive-file-row">
+              <div class="drive-file-meta">
+                <div class="drive-file-name">${icon} ${escapeHtml(f.file_name)}</div>
+                <div class="drive-file-sub">看板：${escapeHtml(f.board_title)} · ${kb} KB · ${formatShortTime(f.created_at)}</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <a class="btn btn-sm" style="text-decoration:none;" href="${escapeHtml(f.view_url)}" target="_blank" rel="noopener noreferrer">開啟</a>
+                <button type="button" class="btn btn-sm btn-danger" data-del-drive-file="${escapeHtml(f.file_id)}">刪除</button>
+              </div>
+            </div>`;
+        }).join('');
+        list.querySelectorAll('[data-del-drive-file]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (!confirm('確定要將此檔案移至 Google Drive 垃圾桶並移除關聯附件嗎？')) return;
+            try {
+              await apiCall('files.delete', { file_id: btn.dataset.delDriveFile });
+              showToast('已刪除雲端檔案');
+              loadDriveManager();
+            } catch (err) { showToast(err.message); }
+          });
+        });
+      } catch (err) {
+        bar.textContent = '載入失敗：' + err.message;
+      }
+    }
+
+    $('openDriveModalBtn').addEventListener('click', () => { openModal('modalDriveManager'); loadDriveManager(); });
+    $('btnRefreshDrive').addEventListener('click', loadDriveManager);
+
     (async function bootstrap() {
+      if (new URLSearchParams(location.search).get('embed') === '1') document.body.classList.add('embed-mode');
       updateModeBadge();
       if (state.token) {
         try {
