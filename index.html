@@ -1130,6 +1130,149 @@
     .ss-kbd-hint { font-size: 12px; color: #94a3b8; white-space: nowrap; }
     @media (max-width: 720px) { .ss-kbd-hint { display: none; } }
 
+
+    /* Phase 4: Banners, Pinned QR, Share & Info Modals */
+    .status-banner {
+      max-width: 1380px;
+      margin: 0 auto 14px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .frozen-banner { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .role-banner { background: rgba(255, 255, 255, 0.9); color: #334155; border: 1px solid rgba(15, 23, 42, 0.12); }
+
+    .pinned-qr-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 5px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: 11px;
+      cursor: pointer;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .pinned-qr-mini { width: 34px; height: 34px; display: grid; place-items: center; overflow: hidden; border-radius: 4px; }
+    .pinned-qr-mini img, .pinned-qr-mini canvas { width: 34px !important; height: 34px !important; }
+
+    .modal-lg { max-width: 600px; }
+    .subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      gap: 4px;
+    }
+    .subtab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .subtab-btn.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+    .qr-preview-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .qr-box-frame {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      min-width: 210px;
+      min-height: 210px;
+      display: grid;
+      place-items: center;
+    }
+    .share-link-row { display: flex; gap: 8px; }
+    .share-link-row input { flex: 1; font-size: 12.5px; background: var(--surface-2); }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      margin-bottom: 10px;
+    }
+    .switch-row strong { display: block; font-size: 13.5px; color: var(--ink); }
+    .switch-row span { font-size: 12px; color: var(--muted); }
+    .switch-row input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--primary); }
+
+    .collab-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .collab-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 22px; font-weight: 800; color: var(--ink); }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .activity-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13px;
+    }
+    .activity-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; }
+    .lock-badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; background: #fef3c7; color: #92400e;
+    }
+
   </style>
 </head>
 <body>
@@ -1158,7 +1301,7 @@
   <section id="viewAuth" class="auth-wrap">
     <div class="auth-card">
       <h1>歡迎使用 NoteShare</h1>
-      <p class="sub">視覺化協作看板平台 · Phase 3 多元排版與簡報模式</p>
+      <p class="sub">視覺化協作看板平台 · Phase 4 分享權限與協作治理版</p>
 
       <div id="googleBtnContainer" style="margin-bottom:10px;display:flex;justify-content:center;"></div>
       <div id="googleFallbackHint" class="hint" style="text-align:center;margin-bottom:8px;"></div>
@@ -1193,7 +1336,7 @@
     <div class="dash-header">
       <div>
         <h1 id="dashGreeting">我的看板</h1>
-        <p>建立並管理您的視覺化協作看板，支援 7 種排版模式、自訂分區、外觀主題與全螢幕簡報播放。</p>
+        <p>建立並管理您的視覺化協作看板，支援 7 種排版、全螢幕簡報、QR Code 海報、4 級權限與密碼鎖。</p>
       </div>
       <button class="btn btn-primary" id="openNewBoardBtn" type="button">＋ 建立新看板</button>
     </div>
@@ -1210,6 +1353,10 @@
           <h1 class="board-hero-title" id="boardTitleDisplay">看板標題</h1>
           <p class="board-hero-sub" id="boardDescDisplay"></p>
         </div>
+        <button type="button" class="pinned-qr-chip hidden" id="pinnedQrWrap" title="點擊開啟分享面板與 QR Code 海報">
+          <span class="pinned-qr-mini" id="pinnedQrMini"></span>
+          <span style="font-size:12px;font-weight:700;">掃碼加入</span>
+        </button>
       </div>
 
       <div class="board-actions">
@@ -1232,11 +1379,17 @@
           <option value="stream">📜 Stream 動態流</option>
         </select>
         <button class="btn btn-sm btn-slideshow" id="openSlideshowBtn" type="button">▶ 簡報</button>
-        <button class="btn btn-sm" id="copyBoardLinkBtn" type="button">🔗 分享</button>
+        <button class="btn btn-sm" id="openShareModalBtn" type="button">🔗 分享與權限</button>
+        <button class="btn btn-sm" id="openBoardInfoBtn" type="button">📊 資訊</button>
         <button class="btn btn-sm" id="openBoardSettingsBtn" type="button">🎨 設定</button>
       </div>
     </div>
 
+    <div id="frozenBanner" class="status-banner frozen-banner hidden">
+      <span>❄️ 此看板已凍結（唯讀模式）— 訪客暫時無法新增貼文、留言或按讚。</span>
+      <button type="button" class="btn btn-sm hidden" id="quickUnfreezeBtn">解除凍結</button>
+    </div>
+    <div id="roleBanner" class="status-banner role-banner hidden"></div>
     <div id="searchBanner" class="hidden" style="max-width:1380px;margin:0 auto 14px;font-size:13px;font-weight:700;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,0.88);color:var(--ink);"></div>
     <div id="postsWrap" class="posts-wrap layout-wall"></div>
     <button class="fab" id="openNewPostBtn" type="button">＋ 發布貼文</button>
@@ -1511,6 +1664,196 @@
     </div>
   </div>
 
+
+  <!-- Modal: Share, QR Poster, Security & Collaborators (Phase 4) -->
+  <div class="modal-backdrop" id="modalShare">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <h2>🔗 分享、QR Code 與權限安全</h2>
+        <button class="btn btn-sm" data-close="modalShare" type="button">✕</button>
+      </div>
+
+      <div class="subtabs" id="shareSubtabs">
+        <button type="button" class="subtab-btn active" data-stab="qr">📱 分享與 QR 海報</button>
+        <button type="button" class="subtab-btn" data-stab="security">🔐 權限與密碼鎖</button>
+        <button type="button" class="subtab-btn" data-stab="collab">👥 協作者名單</button>
+      </div>
+
+      <!-- Tab 1: Share & QR -->
+      <div id="sharePanelQr">
+        <div class="field">
+          <label>看板專屬分享連結</label>
+          <div class="share-link-row">
+            <input id="shareLinkInput" type="text" readonly />
+            <button type="button" class="btn btn-primary btn-sm" id="btnCopyShareUrl">複製連結</button>
+          </div>
+        </div>
+
+        <div class="qr-preview-card">
+          <div class="qr-box-frame" id="shareQrBox"></div>
+          <div style="font-size:13px;color:var(--muted);text-align:center;">手機掃描此 QR Code 即可直接加入本看板</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+            <button type="button" class="btn btn-sm btn-primary" id="btnDownloadQrPng">🖼️ 下載 QR Code PNG</button>
+            <button type="button" class="btn btn-sm" id="btnPrintA4Poster">🖨️ 列印／另存 A4 海報 PDF</button>
+          </div>
+        </div>
+
+        <div class="switch-row" id="pinQrRow">
+          <div>
+            <strong>釘選 QR Code 至看板頁首</strong>
+            <span>投影上課或研習時，讓遲到學員隨時掃碼加入</span>
+          </div>
+          <input type="checkbox" id="sharePinQrToggle" />
+        </div>
+      </div>
+
+      <!-- Tab 2: Security & 4-Tier Permissions -->
+      <div id="sharePanelSecurity" class="hidden">
+        <div id="secNonOwnerNote" class="hint hidden" style="margin-bottom:12px;padding:10px;background:#fef3c7;border-radius:8px;color:#92400e;">僅看板擁有者可修改權限與安全設定。</div>
+        <form id="securityForm">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="field">
+              <label for="secIsPublic">存取可見度</label>
+              <select id="secIsPublic">
+                <option value="true">🌐 公開（知道連結即可進入）</option>
+                <option value="false">🔒 私密（僅擁有者與協作者）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="secVisitorRole">4 級訪客預設權限</label>
+              <select id="secVisitorRole">
+                <option value="reader">👀 Reader（僅可閱讀）</option>
+                <option value="commentor">💬 Commentor（可留言與按讚）</option>
+                <option value="writer">✍️ Writer（可自由發文與互動）</option>
+                <option value="moderator">🛡️ Moderator（協同管理員）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <strong>要求登入才能發文／互動</strong>
+              <span>關閉時允許未登入訪客直接參與</span>
+            </div>
+            <input type="checkbox" id="secRequireLogin" />
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <strong>❄️ 凍結看板（唯讀鎖定）</strong>
+              <span>活動結束後鎖定版面，停止新增貼文、留言與表情</span>
+            </div>
+            <input type="checkbox" id="secIsFrozen" />
+          </div>
+
+          <div class="field" style="margin-top:12px;">
+            <label for="secBoardPassword">
+              看板密碼鎖（選填，至少 4 碼）
+              <span id="secPassStatusBadge" class="lock-badge hidden">已啟用密碼鎖</span>
+            </label>
+            <div style="display:flex;gap:8px;">
+              <input id="secBoardPassword" type="password" placeholder="輸入新密碼以設定或變更（留空維持原狀）" minlength="4" />
+              <button type="button" class="btn btn-sm btn-danger hidden" id="btnClearBoardPass">移除密碼</button>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary" id="btnSaveSecurity">儲存權限與安全設定</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab 3: Collaborators -->
+      <div id="sharePanelCollab" class="hidden">
+        <div id="collabNonOwnerNote" class="hint hidden" style="margin-bottom:12px;padding:10px;background:#fef3c7;border-radius:8px;color:#92400e;">僅看板擁有者可管理受邀協作者名單。</div>
+        <form id="collabForm" style="display:grid;grid-template-columns:1fr 150px auto;gap:8px;align-items:end;">
+          <div class="field" style="margin:0;">
+            <label for="collabEmail">受邀者 Email</label>
+            <input id="collabEmail" type="email" required placeholder="colleague@school.edu.tw" />
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="collabRole">賦予角色</label>
+            <select id="collabRole">
+              <option value="moderator">Moderator</option>
+              <option value="writer" selected>Writer</option>
+              <option value="commentor">Commentor</option>
+              <option value="reader">Reader</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="height:40px;">加入</button>
+        </form>
+        <div id="collabList" class="collab-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Board Details, Activity Logs & Remake (Phase 4) -->
+  <div class="modal-backdrop" id="modalBoardInfo">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <h2>📊 看板資訊、活動紀錄與複製</h2>
+        <button class="btn btn-sm" data-close="modalBoardInfo" type="button">✕</button>
+      </div>
+
+      <div class="subtabs" id="infoSubtabs">
+        <button type="button" class="subtab-btn active" data-itab="stats">📊 統計資訊</button>
+        <button type="button" class="subtab-btn" data-itab="activity">📜 活動紀錄</button>
+        <button type="button" class="subtab-btn" data-itab="remake">📋 複製看板</button>
+      </div>
+
+      <div id="infoPanelStats">
+        <div class="stats-grid" id="boardStatsGrid"></div>
+        <div id="boardMetaDetails" style="font-size:13px;color:var(--ink-2);line-height:1.8;background:var(--surface-2);padding:12px 14px;border-radius:12px;"></div>
+      </div>
+
+      <div id="infoPanelActivity" class="hidden">
+        <div id="activityList" class="activity-list">載入活動紀錄中...</div>
+      </div>
+
+      <div id="infoPanelRemake" class="hidden">
+        <form id="remakeForm">
+          <div class="field">
+            <label for="rmTitle">新看板名稱</label>
+            <input id="rmTitle" type="text" required placeholder="例如：115 學年度共備牆（副本）" />
+          </div>
+          <div class="switch-row">
+            <div>
+              <strong>一併複製現有貼文內容</strong>
+              <span>關閉時僅複製看板外觀設定、排版與所有分區架構（適合當作課堂範本）</span>
+            </div>
+            <input type="checkbox" id="rmCopyPosts" checked />
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary" id="btnRunRemake">📋 建立看板副本</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Board Password Unlock (Phase 4) -->
+  <div class="modal-backdrop" id="modalBoardUnlock">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-head">
+        <h2>🔒 此看板受密碼保護</h2>
+        <button class="btn btn-sm" id="btnCancelUnlock" type="button">返回</button>
+      </div>
+      <div style="text-align:center;margin-bottom:16px;">
+        <div id="unlockBoardIcon" style="font-size:40px;margin-bottom:6px;">📌</div>
+        <div id="unlockBoardTitle" style="font-size:18px;font-weight:800;"></div>
+        <div class="hint" style="margin-top:4px;">請輸入看板擁有者提供的通關密碼以檢視內容</div>
+      </div>
+      <form id="unlockForm">
+        <input type="hidden" id="unlockBoardId" />
+        <div class="field">
+          <label for="unlockPasswordInput">看板密碼</label>
+          <input id="unlockPasswordInput" type="password" required placeholder="請輸入通關密碼..." />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="btnSubmitUnlock">🔓 解鎖進入看板</button>
+      </form>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1526,7 +1869,7 @@
       CONFIG: 'noteshare_cfg_v1',
       TOKEN: 'noteshare_token_v1',
       GUEST_ID: 'noteshare_guest_id_v1',
-      DEMO_DB: 'noteshare_demo_db_v3'
+      DEMO_DB: 'noteshare_demo_db_v4'
     };
 
     const state = {
@@ -1541,6 +1884,9 @@
       comments: [],
       reactions: [],
       dragPostId: null,
+      myRole: 'owner',
+      collaborators: [],
+      stats: null,
       slideshow: { open: false, index: 0, slides: [], autoTimer: null },
       searchQuery: '',
       openEmojiPostId: null,
@@ -1595,6 +1941,8 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed.sections)) parsed.sections = [];
+        if (!Array.isArray(parsed.collaborators)) parsed.collaborators = [];
+        if (!Array.isArray(parsed.activityLogs)) parsed.activityLogs = [];
         return parsed;
       }
       const now = new Date().toISOString();
@@ -1611,7 +1959,8 @@
           title: '這是我的 NoteShare 平台',
           description: '試試切換上方 7 種排版（含 Columns 分區拖曳）、調整外觀主題，或點擊「▶ 簡報」全螢幕播放！',
           icon: '📌', layout: 'columns',
-          theme: { wallpaper: 'cork', colorScheme: 'light', font: 'sans', postSize: 'standard' },
+          theme: { wallpaper: 'cork', colorScheme: 'light', font: 'sans', postSize: 'standard', pinQr: false },
+          visitor_role: 'writer', require_login: false, pass_plain: '', has_password: false, is_frozen: false, is_public: true, views: 12,
           created_at: earliest, updated_at: now
         }],
         sections: [
@@ -1651,6 +2000,11 @@
           { reaction_id: 'rxn_01', post_id: 'pst_yt01', board_id: 'brd_welcome', actor_key: 'usr_demo01', emoji: '👍', created_at: now },
           { reaction_id: 'rxn_02', post_id: 'pst_info02', board_id: 'brd_welcome', actor_key: 'usr_demo01', emoji: '🔥', created_at: now },
           { reaction_id: 'rxn_03', post_id: 'pst_slide03', board_id: 'brd_welcome', actor_key: 'usr_demo01', emoji: '🎉', created_at: now }
+        ],
+        collaborators: [],
+        activityLogs: [
+          { log_id: 'log_01', board_id: 'brd_welcome', actor_id: 'usr_demo01', actor_name: 'Demo 體驗老師', action_type: 'board.create', target_id: 'brd_welcome', summary: '建立了看板「這是我的 NoteShare 平台」', created_at: earliest },
+          { log_id: 'log_02', board_id: 'brd_welcome', actor_id: 'usr_demo01', actor_name: 'Demo 體驗老師', action_type: 'post.create', target_id: 'pst_slide03', summary: '發布了貼文「一鍵進入全螢幕 Slideshow 簡報模式」', created_at: now }
         ]
       };
       localStorage.setItem(LS_KEYS.DEMO_DB, JSON.stringify(seed));
@@ -1716,19 +2070,86 @@
       if (action === 'boards.get') {
         const b = db.boards.find(x => x.board_id === p.board_id);
         if (!b) throw new Error('找不到此看板');
+        const isOwner = Boolean(curUser && b.owner_id === curUser.user_id);
+        if (b.pass_plain && !isOwner) {
+          if (!p.board_password) return { ok: true, locked: true, board: { ...b, has_password: true } };
+          if (p.board_password !== b.pass_plain) throw new Error('看板密碼錯誤，請重新輸入');
+        }
+        if (!p.silent) { b.views = (b.views || 0) + 1; saveDemoDb(db); }
+        const posts = db.posts.filter(x => x.board_id === b.board_id);
+        const sections = db.sections.filter(x => x.board_id === b.board_id).sort((a, c) => (a.sort_order || 0) - (c.sort_order || 0));
+        const comments = db.comments.filter(x => x.board_id === b.board_id);
+        const reactions = db.reactions.filter(x => x.board_id === b.board_id);
+        const collabs = (db.collaborators || []).filter(x => x.board_id === b.board_id);
         return {
-          ok: true, board: b,
-          sections: db.sections.filter(x => x.board_id === b.board_id).sort((a, c) => (a.sort_order || 0) - (c.sort_order || 0)),
-          posts: db.posts.filter(x => x.board_id === b.board_id),
-          comments: db.comments.filter(x => x.board_id === b.board_id),
-          reactions: db.reactions.filter(x => x.board_id === b.board_id)
+          ok: true, locked: false,
+          my_role: isOwner ? 'owner' : (b.visitor_role || 'writer'),
+          board: { ...b, has_password: Boolean(b.pass_plain) },
+          sections, posts, comments, reactions,
+          collaborators: isOwner ? collabs : [],
+          stats: { views: b.views || 0, posts: posts.length, sections: sections.length, comments: comments.length, reactions: reactions.length, files: posts.filter(x => x.attach_type === 'image' || x.attach_type === 'pdf').length }
         };
+      }
+      if (action === 'boards.activity') {
+        const logs = (db.activityLogs || []).filter(l => l.board_id === p.board_id).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+        return { ok: true, logs };
+      }
+      if (action === 'boards.remake') {
+        const src = db.boards.find(x => x.board_id === p.board_id);
+        if (!src) throw new Error('找不到來源看板');
+        const newId = 'brd_' + Math.random().toString(36).slice(2, 8);
+        const nb = {
+          ...src, board_id: newId, owner_id: curUser.user_id, owner_name: curUser.display_name,
+          title: p.title || (src.title + '（副本）'), pass_plain: '', has_password: false, is_frozen: false, views: 0,
+          created_at: now, updated_at: now
+        };
+        db.boards.unshift(nb);
+        const secMap = {};
+        db.sections.filter(s => s.board_id === src.board_id).forEach(s => {
+          const nid = 'sec_' + Math.random().toString(36).slice(2, 8);
+          secMap[s.section_id] = nid;
+          db.sections.push({ ...s, section_id: nid, board_id: newId, created_at: now });
+        });
+        if (p.copy_posts) {
+          db.posts.filter(x => x.board_id === src.board_id).forEach(x => {
+            db.posts.push({ ...x, post_id: 'pst_' + Math.random().toString(36).slice(2, 8), board_id: newId, section_id: secMap[x.section_id] || '', created_at: now });
+          });
+        }
+        db.activityLogs.push({ log_id: 'log_' + Date.now(), board_id: newId, actor_id: curUser.user_id, actor_name: curUser.display_name, action_type: 'board.remake', target_id: newId, summary: '從「' + src.title + '」複製建立看板', created_at: now });
+        saveDemoDb(db);
+        return { ok: true, board: nb };
+      }
+      if (action === 'collaborators.add') {
+        const email = String(p.email || '').trim().toLowerCase();
+        let ex = db.collaborators.find(c => c.board_id === p.board_id && c.email === email);
+        if (ex) ex.role = p.role;
+        else db.collaborators.push({ collab_id: 'col_' + Date.now(), board_id: p.board_id, email, role: p.role || 'writer', invited_at: now });
+        db.activityLogs.push({ log_id: 'log_' + Date.now(), board_id: p.board_id, actor_id: curUser.user_id, actor_name: curUser.display_name, action_type: 'collab.add', target_id: email, summary: '加入協作者 ' + email + '（' + p.role + '）', created_at: now });
+        saveDemoDb(db);
+        return { ok: true, collaborators: db.collaborators.filter(c => c.board_id === p.board_id) };
+      }
+      if (action === 'collaborators.remove') {
+        const target = db.collaborators.find(c => c.collab_id === p.collab_id);
+        db.collaborators = db.collaborators.filter(c => c.collab_id !== p.collab_id);
+        saveDemoDb(db);
+        return { ok: true, collaborators: target ? db.collaborators.filter(c => c.board_id === target.board_id) : [] };
       }
       if (action === 'boards.checkUpdate') return { ok: true, changed: false, updated_at: now };
       if (action === 'boards.update') {
         const b = db.boards.find(x => x.board_id === p.board_id);
-        Object.assign(b, { title: p.title ?? b.title, description: p.description ?? b.description, icon: p.icon ?? b.icon, layout: p.layout ?? b.layout, theme: p.theme ?? b.theme, updated_at: now });
-        saveDemoDb(db); return { ok: true, board: b };
+        Object.assign(b, {
+          title: p.title ?? b.title, description: p.description ?? b.description, icon: p.icon ?? b.icon,
+          layout: p.layout ?? b.layout, theme: p.theme ? Object.assign({}, b.theme || {}, p.theme) : b.theme,
+          visitor_role: p.visitor_role ?? b.visitor_role,
+          require_login: p.require_login !== undefined ? Boolean(p.require_login) : b.require_login,
+          is_public: p.is_public !== undefined ? Boolean(p.is_public) : b.is_public,
+          is_frozen: p.is_frozen !== undefined ? Boolean(p.is_frozen) : b.is_frozen,
+          updated_at: now
+        });
+        if (p.clear_password) { b.pass_plain = ''; b.has_password = false; }
+        else if (p.board_password) { b.pass_plain = p.board_password; b.has_password = true; }
+        db.activityLogs.push({ log_id: 'log_' + Date.now(), board_id: b.board_id, actor_id: curUser ? curUser.user_id : 'guest', actor_name: curUser ? curUser.display_name : '訪客', action_type: 'board.update', target_id: b.board_id, summary: '更新了看板設定或安全權限', created_at: now });
+        saveDemoDb(db); return { ok: true, board: { ...b, has_password: Boolean(b.pass_plain) } };
       }
       if (action === 'boards.delete') {
         db.boards = db.boards.filter(x => x.board_id !== p.board_id);
@@ -2003,7 +2424,15 @@
       grid.querySelectorAll('.board-card').forEach(c => c.addEventListener('click', () => openBoard(c.dataset.boardId)));
     }
 
-    async function openBoard(boardId, silent = false) {
+    function getSavedBoardPass(boardId) {
+      return sessionStorage.getItem('ns_bpass_' + boardId) || '';
+    }
+    function setSavedBoardPass(boardId, pw) {
+      if (pw) sessionStorage.setItem('ns_bpass_' + boardId, pw);
+      else sessionStorage.removeItem('ns_bpass_' + boardId);
+    }
+
+    async function openBoard(boardId, silent = false, providedPass = '') {
       if (!silent) {
         showView('viewBoard');
         state.searchQuery = '';
@@ -2012,8 +2441,23 @@
         $('postsWrap').innerHTML = '<div style="padding:32px;color:#fff;font-weight:600;">載入看板內容中...</div>';
       }
       try {
-        const res = await apiCall('boards.get', { board_id: boardId });
+        const passToUse = providedPass || getSavedBoardPass(boardId);
+        const res = await apiCall('boards.get', { board_id: boardId, silent, board_password: passToUse });
+        if (res.locked) {
+          stopPolling();
+          $('unlockBoardId').value = res.board.board_id;
+          $('unlockBoardIcon').textContent = res.board.icon || '📌';
+          $('unlockBoardTitle').textContent = res.board.title || '受保護看板';
+          $('unlockPasswordInput').value = '';
+          openModal('modalBoardUnlock');
+          return;
+        }
+        if (providedPass) setSavedBoardPass(boardId, providedPass);
+        closeModal('modalBoardUnlock');
         state.currentBoard = res.board;
+        state.myRole = res.my_role || (isBoardOwner() ? 'owner' : (res.board.visitor_role || 'writer'));
+        state.collaborators = res.collaborators || [];
+        state.stats = res.stats || null;
         state.sections = res.sections || [];
         state.posts = res.posts || [];
         state.comments = res.comments || [];
@@ -2023,7 +2467,11 @@
       } catch (err) {
         if (!silent) {
           showToast(err.message);
-          if (state.user) loadDashboard();
+          if (providedPass) {
+            setSavedBoardPass(boardId, '');
+          } else if (state.user) {
+            loadDashboard();
+          }
         }
       }
     }
@@ -2135,7 +2583,7 @@
       const visible = showAll ? list : list.slice(-2);
 
       const itemsHtml = visible.map(c => {
-        const canEdit = state.user && (state.user.user_id === c.author_id || state.user.user_id === boardOwnerId);
+        const canEdit = Boolean(state.user && (!state.currentBoard.is_frozen || state.myRole === 'owner') && (state.user.user_id === c.author_id || canModerateBoard()));
         return `
           <div class="cmt-item" data-cmt-id="${escapeHtml(c.comment_id)}">
             <div class="cmt-head">
@@ -2162,6 +2610,24 @@
     function isBoardOwner() {
       return Boolean(state.user && state.currentBoard && state.user.user_id === state.currentBoard.owner_id);
     }
+    function canModerateBoard() { return state.myRole === 'owner' || state.myRole === 'moderator'; }
+    function canWriteBoard() {
+      if (!state.currentBoard) return false;
+      if (state.currentBoard.is_frozen && state.myRole !== 'owner') return false;
+      if (state.currentBoard.require_login && !state.user) return false;
+      return ['owner', 'moderator', 'writer'].includes(state.myRole);
+    }
+    function canCommentBoard() {
+      if (!state.currentBoard) return false;
+      if (state.currentBoard.is_frozen && state.myRole !== 'owner') return false;
+      if (state.currentBoard.require_login && !state.user) return false;
+      return ['owner', 'moderator', 'writer', 'commentor'].includes(state.myRole);
+    }
+    function getBoardShareUrl(boardId) {
+      const u = new URL(location.href);
+      u.searchParams.set('board', boardId);
+      return u.toString();
+    }
 
     function getSectionName(secId) {
       if (!secId) return '未分類';
@@ -2170,7 +2636,7 @@
     }
 
     function buildPostCardHtml(p, b, opts = {}) {
-      const canEdit = state.user && (state.user.user_id === p.author_id || state.user.user_id === b.owner_id);
+      const canEdit = Boolean(state.user && (!b.is_frozen || state.myRole === 'owner') && (state.user.user_id === p.author_id || canModerateBoard()));
       const draggableAttr = opts.draggable && canEdit ? 'draggable="true"' : '';
       const showSectionChip = opts.showSectionChip && p.section_id && state.sections.some(s => s.section_id === p.section_id);
       return `
@@ -2227,6 +2693,35 @@
 
       const layout = b.layout || 'wall';
       $('layoutQuickSelect').value = layout;
+      $('openBoardSettingsBtn').classList.toggle('hidden', !isBoardOwner());
+      $('openNewPostBtn').classList.toggle('hidden', !canWriteBoard());
+
+      // 凍結與權限提示橫幅
+      $('frozenBanner').classList.toggle('hidden', !b.is_frozen);
+      $('quickUnfreezeBtn').classList.toggle('hidden', !isBoardOwner());
+      const roleBanner = $('roleBanner');
+      if (!b.is_frozen && state.myRole !== 'owner' && (!canWriteBoard())) {
+        const msg = (b.require_login && !state.user)
+          ? '🔐 此看板要求登入帳號後才能發文或互動。'
+          : (state.myRole === 'reader' ? '👀 您目前的權限為「僅可閱讀（Reader）」。' : '💬 您目前的權限為「可留言互動（Commentor）」，無法新增貼文。');
+        roleBanner.textContent = msg;
+        roleBanner.classList.remove('hidden');
+      } else {
+        roleBanner.classList.add('hidden');
+      }
+
+      // 頁首釘選 QR Code
+      const pinnedWrap = $('pinnedQrWrap');
+      if (theme.pinQr) {
+        pinnedWrap.classList.remove('hidden');
+        const mini = $('pinnedQrMini');
+        mini.innerHTML = '';
+        if (window.QRCode) {
+          new QRCode(mini, { text: getBoardShareUrl(b.board_id), width: 34, height: 34, colorDark: '#0f172a', colorLight: '#ffffff' });
+        }
+      } else {
+        pinnedWrap.classList.add('hidden');
+      }
 
       const filtered = getFilteredPosts();
       const banner = $('searchBanner');
@@ -2267,7 +2762,7 @@
     }
 
     function renderColumnsLayout(wrap, filtered, b) {
-      const owner = isBoardOwner();
+      const owner = canModerateBoard();
       const groups = getGroupedColumns(filtered);
 
       const lanesHtml = groups.map((g, idx) => {
@@ -2305,7 +2800,7 @@
     }
 
     function renderRowsLayout(wrap, filtered, b) {
-      const owner = isBoardOwner();
+      const owner = canModerateBoard();
       const groups = getGroupedColumns(filtered);
       const shelvesHtml = groups.map(g => {
         const cardsHtml = g.posts.length
@@ -2339,7 +2834,7 @@
         return;
       }
       const rowsHtml = filtered.map(p => {
-        const canEdit = state.user && (state.user.user_id === p.author_id || state.user.user_id === b.owner_id);
+        const canEdit = Boolean(state.user && (!b.is_frozen || state.myRole === 'owner') && (state.user.user_id === p.author_id || canModerateBoard()));
         const rxnCount = state.reactions.filter(r => r.post_id === p.post_id).length;
         const cmtCount = state.comments.filter(c => c.post_id === p.post_id).length;
         const thumb = p.attach_type === 'image' && p.attach_url
@@ -3107,12 +3602,328 @@
       }
     });
 
-    $('copyBoardLinkBtn').addEventListener('click', async () => {
+    /* ==========================================================================
+     * Phase 4: 分享面板、QR Code PNG / A4 PDF 海報、4 級權限、協作者、資訊與複製
+     * ======================================================================== */
+    function switchShareSubtab(tab) {
+      document.querySelectorAll('#shareSubtabs .subtab-btn').forEach(b => b.classList.toggle('active', b.dataset.stab === tab));
+      $('sharePanelQr').classList.toggle('hidden', tab !== 'qr');
+      $('sharePanelSecurity').classList.toggle('hidden', tab !== 'security');
+      $('sharePanelCollab').classList.toggle('hidden', tab !== 'collab');
+    }
+
+    function renderCollaboratorsList() {
+      const box = $('collabList');
+      if (!state.collaborators.length) {
+        box.innerHTML = '<div class="hint" style="text-align:center;padding:12px;">目前尚未邀請任何個別協作者</div>';
+        return;
+      }
+      box.innerHTML = state.collaborators.map(c => `
+        <div class="collab-item">
+          <div><strong>${escapeHtml(c.email)}</strong> <span class="tbl-badge">${escapeHtml(c.role)}</span></div>
+          ${isBoardOwner() ? `<button type="button" class="btn btn-sm btn-danger" data-rm-collab="${escapeHtml(c.collab_id)}">移除</button>` : ''}
+        </div>`).join('');
+      box.querySelectorAll('[data-rm-collab]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          try {
+            const res = await apiCall('collaborators.remove', { collab_id: btn.dataset.rmCollab });
+            state.collaborators = res.collaborators || [];
+            renderCollaboratorsList();
+            showToast('已移除協作者');
+          } catch (err) { showToast(err.message); }
+        });
+      });
+    }
+
+    function openShareModal() {
       if (!state.currentBoard) return;
-      const u = new URL(location.href);
-      u.searchParams.set('board', state.currentBoard.board_id);
-      try { await navigator.clipboard.writeText(u.toString()); showToast('已複製看板分享連結！'); }
-      catch (e) { showToast('連結：' + u.toString()); }
+      const b = state.currentBoard;
+      const shareUrl = getBoardShareUrl(b.board_id);
+      $('shareLinkInput').value = shareUrl;
+
+      const qrBox = $('shareQrBox');
+      qrBox.innerHTML = '';
+      if (window.QRCode) {
+        new QRCode(qrBox, { text: shareUrl, width: 196, height: 196, colorDark: '#0f172a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
+      } else {
+        qrBox.innerHTML = `<div class="hint">${escapeHtml(shareUrl)}</div>`;
+      }
+
+      const owner = isBoardOwner();
+      $('pinQrRow').classList.toggle('hidden', !owner);
+      $('sharePinQrToggle').checked = Boolean(b.theme && b.theme.pinQr);
+
+      $('secNonOwnerNote').classList.toggle('hidden', owner);
+      $('collabNonOwnerNote').classList.toggle('hidden', owner);
+      $('securityForm').querySelectorAll('input, select, button').forEach(el => { el.disabled = !owner; });
+      $('collabForm').querySelectorAll('input, select, button').forEach(el => { el.disabled = !owner; });
+
+      $('secIsPublic').value = b.is_public === false ? 'false' : 'true';
+      $('secVisitorRole').value = b.visitor_role || 'writer';
+      $('secRequireLogin').checked = Boolean(b.require_login);
+      $('secIsFrozen').checked = Boolean(b.is_frozen);
+      $('secBoardPassword').value = '';
+      $('secPassStatusBadge').classList.toggle('hidden', !b.has_password);
+      $('btnClearBoardPass').classList.toggle('hidden', !b.has_password || !owner);
+
+      renderCollaboratorsList();
+      switchShareSubtab('qr');
+      openModal('modalShare');
+    }
+
+    function getQrDataUrlFromBox() {
+      const qrBox = $('shareQrBox');
+      const canvas = qrBox.querySelector('canvas');
+      if (canvas) return canvas.toDataURL('image/png');
+      const img = qrBox.querySelector('img');
+      if (img && img.src) return img.src;
+      return '';
+    }
+
+    function downloadQrPng() {
+      const b = state.currentBoard;
+      const qrSrc = getQrDataUrlFromBox();
+      if (!qrSrc) { showToast('QR Code 尚未生成'); return; }
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = 900; c.height = 1120;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(60, 60, 780, 1000, 36);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 44px "Noto Sans TC", sans-serif';
+        ctx.fillText((b.icon || '📌') + ' ' + b.title.slice(0, 22), 450, 165);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '24px "Noto Sans TC", sans-serif';
+        ctx.fillText((b.description || '掃描下方 QR Code 立即加入協作看板').slice(0, 36), 450, 220);
+
+        ctx.drawImage(img, 200, 280, 500, 500);
+
+        ctx.fillStyle = '#2563eb';
+        ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
+        ctx.fillText('📱 使用手機相機掃描加入 NoteShare', 450, 860);
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '18px monospace';
+        const url = getBoardShareUrl(b.board_id);
+        ctx.fillText(url.length > 62 ? url.slice(0, 59) + '...' : url, 450, 920);
+
+        const a = document.createElement('a');
+        a.href = c.toDataURL('image/png');
+        a.download = `NoteShare-QR-${b.board_id}.png`;
+        a.click();
+        showToast('已下載高解析 QR Code PNG！');
+      };
+      img.src = qrSrc;
+    }
+
+    function printA4QrPoster() {
+      const b = state.currentBoard;
+      const qrSrc = getQrDataUrlFromBox();
+      if (!qrSrc) { showToast('QR Code 尚未生成'); return; }
+      const url = getBoardShareUrl(b.board_id);
+      const win = window.open('', '_blank', 'width=840,height=1080');
+      if (!win) { showToast('瀏覽器封鎖了彈出視窗，請允許彈窗後再試'); return; }
+      win.document.write(`<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="UTF-8"><title>${escapeHtml(b.title)} — A4 QR 海報</title>
+        <style>
+          @page { size: A4 portrait; margin: 14mm; }
+          body { margin: 0; font-family: 'Noto Sans TC', -apple-system, sans-serif; color: #0f172a; background: #fff; display: grid; place-items: center; min-height: 96vh; }
+          .poster { width: 100%; max-width: 680px; border: 3px solid #0f172a; border-radius: 28px; padding: 48px 40px; text-align: center; box-sizing: border-box; }
+          .brand { display: inline-block; padding: 6px 18px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 800; font-size: 15px; margin-bottom: 18px; }
+          .icon { font-size: 64px; margin-bottom: 10px; }
+          h1 { margin: 0 0 12px; font-size: 36px; line-height: 1.25; }
+          p { margin: 0 0 32px; font-size: 18px; color: #475569; line-height: 1.6; }
+          .qr-wrap { display: inline-block; padding: 24px; border: 2px solid #cbd5e1; border-radius: 24px; margin-bottom: 28px; }
+          .qr-wrap img { width: 320px; height: 320px; display: block; }
+          .cta { font-size: 22px; font-weight: 800; color: #1d4ed8; margin-bottom: 12px; }
+          .url { font-size: 13px; color: #64748b; word-break: break-all; font-family: monospace; }
+        </style></head><body>
+        <div class="poster">
+          <div class="brand">NoteShare 協作看板</div>
+          <div class="icon">${escapeHtml(b.icon || '📌')}</div>
+          <h1>${escapeHtml(b.title)}</h1>
+          <p>${escapeHtml(b.description || '掃描下方 QR Code 即可同步加入看板、張貼想法與交流回饋！')}</p>
+          <div class="qr-wrap"><img src="${qrSrc}" alt="QR Code" /></div>
+          <div class="cta">📱 手機掃碼立即參與</div>
+          <div class="url">${escapeHtml(url)}</div>
+        </div>
+        <script>window.onload = () => setTimeout(() => window.print(), 250);<\/script>
+      </body></html>`);
+      win.document.close();
+    }
+
+    function switchInfoSubtab(tab) {
+      document.querySelectorAll('#infoSubtabs .subtab-btn').forEach(b => b.classList.toggle('active', b.dataset.itab === tab));
+      $('infoPanelStats').classList.toggle('hidden', tab !== 'stats');
+      $('infoPanelActivity').classList.toggle('hidden', tab !== 'activity');
+      $('infoPanelRemake').classList.toggle('hidden', tab !== 'remake');
+      if (tab === 'activity') loadBoardActivity();
+    }
+
+    async function loadBoardActivity() {
+      const box = $('activityList');
+      box.innerHTML = '<div class="hint" style="padding:12px;">載入活動紀錄中...</div>';
+      try {
+        const res = await apiCall('boards.activity', { board_id: state.currentBoard.board_id });
+        const logs = res.logs || [];
+        if (!logs.length) { box.innerHTML = '<div class="hint" style="padding:12px;">尚無活動紀錄</div>'; return; }
+        box.innerHTML = logs.map(l => `
+          <div class="activity-item">
+            <div class="activity-meta"><span><strong>${escapeHtml(l.actor_name || '系統')}</strong> · ${escapeHtml(l.action_type)}</span><span>${formatShortTime(l.created_at)}</span></div>
+            <div>${escapeHtml(l.summary)}</div>
+          </div>`).join('');
+      } catch (err) { box.innerHTML = `<div class="hint" style="color:var(--danger);">${escapeHtml(err.message)}</div>`; }
+    }
+
+    function openBoardInfoModal() {
+      if (!state.currentBoard) return;
+      const b = state.currentBoard;
+      const st = state.stats || {
+        views: b.views || 0, posts: state.posts.length, sections: state.sections.length,
+        comments: state.comments.length, reactions: state.reactions.length, files: 0
+      };
+      $('boardStatsGrid').innerHTML = [
+        ['👀 瀏覽人次', st.views], ['📝 貼文數', st.posts], ['🗂️ 分區數', st.sections],
+        ['💬 留言數', st.comments], ['👍 表情數', st.reactions], ['📎 附件檔數', st.files]
+      ].map(([lbl, val]) => `<div class="stat-tile"><div class="stat-val">${val}</div><div class="stat-lbl">${lbl}</div></div>`).join('');
+
+      $('boardMetaDetails').innerHTML = `
+        <div><strong>看板擁有者：</strong>${escapeHtml(b.owner_name || 'NoteShare 用戶')}</div>
+        <div><strong>您目前的角色：</strong><span class="tbl-badge">${escapeHtml(state.myRole)}</span></div>
+        <div><strong>訪客預設權限：</strong>${escapeHtml(b.visitor_role || 'writer')} ｜ <strong>安全狀態：</strong>${b.has_password ? '🔒 已設密碼鎖' : '未設密碼'} · ${b.is_frozen ? '❄️ 已凍結' : '🟢 開放中'}</div>
+        <div><strong>建立時間：</strong>${formatShortTime(b.created_at)} ｜ <strong>最後更新：</strong>${formatShortTime(b.updated_at)}</div>`;
+
+      $('rmTitle').value = b.title + '（副本）';
+      $('rmCopyPosts').checked = true;
+      switchInfoSubtab('stats');
+      openModal('modalBoardInfo');
+    }
+
+    $('openShareModalBtn').addEventListener('click', openShareModal);
+    $('pinnedQrWrap').addEventListener('click', openShareModal);
+    $('openBoardInfoBtn').addEventListener('click', openBoardInfoModal);
+
+    document.querySelectorAll('#shareSubtabs .subtab-btn').forEach(b => b.addEventListener('click', () => switchShareSubtab(b.dataset.stab)));
+    document.querySelectorAll('#infoSubtabs .subtab-btn').forEach(b => b.addEventListener('click', () => switchInfoSubtab(b.dataset.itab)));
+
+    $('btnCopyShareUrl').addEventListener('click', async () => {
+      const val = $('shareLinkInput').value;
+      try { await navigator.clipboard.writeText(val); showToast('已複製看板分享連結！'); }
+      catch (e) { $('shareLinkInput').select(); document.execCommand('copy'); showToast('已複製看板連結'); }
+    });
+    $('btnDownloadQrPng').addEventListener('click', downloadQrPng);
+    $('btnPrintA4Poster').addEventListener('click', printA4QrPoster);
+
+    $('sharePinQrToggle').addEventListener('change', async (e) => {
+      if (!state.currentBoard || !isBoardOwner()) return;
+      const pinQr = e.target.checked;
+      const nextTheme = Object.assign({}, state.currentBoard.theme || {}, { pinQr });
+      state.currentBoard.theme = nextTheme;
+      renderBoard();
+      try {
+        await apiCall('boards.update', { board_id: state.currentBoard.board_id, theme: nextTheme });
+        showToast(pinQr ? '已將 QR Code 釘選至看板頁首' : '已取消釘選頁首 QR Code');
+      } catch (err) { showToast(err.message); }
+    });
+
+    $('securityForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.currentBoard || !isBoardOwner()) return;
+      const btn = $('btnSaveSecurity'); btn.disabled = true;
+      try {
+        const res = await apiCall('boards.update', {
+          board_id: state.currentBoard.board_id,
+          is_public: $('secIsPublic').value === 'true',
+          visitor_role: $('secVisitorRole').value,
+          require_login: $('secRequireLogin').checked,
+          is_frozen: $('secIsFrozen').checked,
+          board_password: $('secBoardPassword').value.trim()
+        });
+        state.currentBoard = res.board;
+        $('secBoardPassword').value = '';
+        $('secPassStatusBadge').classList.toggle('hidden', !res.board.has_password);
+        $('btnClearBoardPass').classList.toggle('hidden', !res.board.has_password);
+        renderBoard();
+        showToast('權限與安全設定已更新！');
+      } catch (err) { showToast(err.message); }
+      finally { btn.disabled = false; }
+    });
+
+    $('btnClearBoardPass').addEventListener('click', async () => {
+      if (!state.currentBoard || !confirm('確定要移除此看板的密碼鎖嗎？')) return;
+      try {
+        const res = await apiCall('boards.update', { board_id: state.currentBoard.board_id, clear_password: true });
+        state.currentBoard = res.board;
+        $('secPassStatusBadge').classList.add('hidden');
+        $('btnClearBoardPass').classList.add('hidden');
+        showToast('已移除看板密碼鎖');
+      } catch (err) { showToast(err.message); }
+    });
+
+    $('quickUnfreezeBtn').addEventListener('click', async () => {
+      if (!state.currentBoard || !isBoardOwner()) return;
+      try {
+        const res = await apiCall('boards.update', { board_id: state.currentBoard.board_id, is_frozen: false });
+        state.currentBoard = res.board;
+        renderBoard();
+        showToast('已解除看板凍結');
+      } catch (err) { showToast(err.message); }
+    });
+
+    $('collabForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await apiCall('collaborators.add', {
+          board_id: state.currentBoard.board_id,
+          email: $('collabEmail').value.trim(),
+          role: $('collabRole').value
+        });
+        state.collaborators = res.collaborators || [];
+        $('collabEmail').value = '';
+        renderCollaboratorsList();
+        showToast('已更新協作者名單');
+      } catch (err) { showToast(err.message); }
+    });
+
+    $('remakeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.user) { showToast('請先登入帳號才能複製看板'); return; }
+      const btn = $('btnRunRemake'); btn.disabled = true; btn.textContent = '複製建立中...';
+      try {
+        const res = await apiCall('boards.remake', {
+          board_id: state.currentBoard.board_id,
+          title: $('rmTitle').value.trim(),
+          copy_posts: $('rmCopyPosts').checked
+        });
+        closeModal('modalBoardInfo');
+        showToast('看板副本建立完成！');
+        openBoard(res.board.board_id);
+      } catch (err) { showToast(err.message); }
+      finally { btn.disabled = false; btn.textContent = '📋 建立看板副本'; }
+    });
+
+    $('unlockForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const bid = $('unlockBoardId').value;
+      const pw = $('unlockPasswordInput').value;
+      if (!bid || !pw) return;
+      await openBoard(bid, false, pw);
+    });
+
+    $('btnCancelUnlock').addEventListener('click', () => {
+      closeModal('modalBoardUnlock');
+      if (state.user) loadDashboard();
+      else showView('viewAuth');
     });
 
     $('postForm').addEventListener('submit', async (e) => {
@@ -3227,6 +4038,11 @@
           else loadDashboard();
           return;
         } catch (e) { state.token = ''; localStorage.removeItem(LS_KEYS.TOKEN); }
+      }
+      const guestBoardParam = new URLSearchParams(location.search).get('board');
+      if (guestBoardParam) {
+        openBoard(guestBoardParam);
+        return;
       }
       showView('viewAuth');
       setTimeout(initGoogleSignIn, 400);
