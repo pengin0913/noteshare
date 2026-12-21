@@ -6,8 +6,9 @@
   <title>NoteShare — 視覺化協作看板平台</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -659,6 +660,476 @@
 
     .hidden { display: none !important; }
     .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* Phase 3: Extra Wallpapers */
+    .wp-aurora { background: linear-gradient(135deg, #312e81 0%, #6d28d9 48%, #0ea5e9 100%); }
+    .wp-paper { background: radial-gradient(circle at 20% 20%, #fffbeb 0%, #f5efe6 60%, #e7dfd3 100%); }
+
+    /* Phase 3: Appearance Themes (Font / Width / Dark Scheme) */
+    .board-stage.font-serif { font-family: 'Noto Serif TC', Georgia, serif; }
+    .board-stage.font-mono { font-family: 'JetBrains Mono', 'Noto Sans TC', monospace; }
+
+    .board-stage.scheme-dark .post-card {
+      background: #1e293b;
+      color: #f1f5f9;
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    .board-stage.scheme-dark .post-card.c-rose { background: #3b1c26; }
+    .board-stage.scheme-dark .post-card.c-amber { background: #382a14; }
+    .board-stage.scheme-dark .post-card.c-emerald { background: #14332b; }
+    .board-stage.scheme-dark .post-card.c-sky { background: #152b3d; }
+    .board-stage.scheme-dark .post-card.c-violet { background: #291f40; }
+    .board-stage.scheme-dark .post-author,
+    .board-stage.scheme-dark .post-body,
+    .board-stage.scheme-dark .cmt-text,
+    .board-stage.scheme-dark .media-caption,
+    .board-stage.scheme-dark .cmt-count-btn,
+    .board-stage.scheme-dark .rxn-add-btn { color: #cbd5e1; }
+    .board-stage.scheme-dark .post-time,
+    .board-stage.scheme-dark .cmt-time { color: #94a3b8; }
+    .board-stage.scheme-dark .cmt-author { color: #f8fafc; }
+    .board-stage.scheme-dark .cmt-item { background: rgba(15, 23, 42, 0.55); }
+    .board-stage.scheme-dark .cmt-form input {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+    }
+    .board-stage.scheme-dark .rxn-pill {
+      background: rgba(15, 23, 42, 0.65);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+    }
+    .board-stage.scheme-dark .rxn-pill.mine {
+      background: #1d4ed8;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+    .board-stage.scheme-dark .post-menu button {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+    }
+    .board-stage.scheme-dark .pdf-box,
+    .board-stage.scheme-dark .post-link-box {
+      background: rgba(15, 23, 42, 0.55);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #93c5fd;
+    }
+    .board-stage.scheme-dark .col-lane,
+    .board-stage.scheme-dark .row-shelf,
+    .board-stage.scheme-dark .table-card {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #f1f5f9;
+    }
+    .board-stage.scheme-dark .col-title,
+    .board-stage.scheme-dark .row-title { color: #f8fafc; }
+    .board-stage.scheme-dark .ns-table th { background: rgba(30, 41, 59, 0.9); color: #cbd5e1; }
+    .board-stage.scheme-dark .ns-table td { border-color: rgba(255, 255, 255, 0.08); color: #e2e8f0; }
+
+    /* Post Width Variants */
+    .board-stage.size-compact .posts-wrap.layout-wall { column-count: 5; }
+    .board-stage.size-compact .posts-wrap.layout-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+    .board-stage.size-compact .col-lane { width: 280px; }
+    .board-stage.size-wide .posts-wrap.layout-wall { column-count: 3; }
+    .board-stage.size-wide .posts-wrap.layout-grid { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+    .board-stage.size-wide .col-lane { width: 380px; }
+    @media (max-width: 1220px) {
+      .board-stage.size-compact .posts-wrap.layout-wall { column-count: 3; }
+      .board-stage.size-wide .posts-wrap.layout-wall { column-count: 2; }
+    }
+    @media (max-width: 720px) {
+      .board-stage.size-compact .posts-wrap.layout-wall,
+      .board-stage.size-wide .posts-wrap.layout-wall { column-count: 1; }
+    }
+
+    /* Layout Quick Select & Slideshow Button */
+    .layout-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      outline: none;
+    }
+    .btn-slideshow {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .btn-slideshow:hover { background: #1e293b; }
+
+    /* Layout: Columns (Sections + Drag & Drop) */
+    .columns-track {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      overflow-x: auto;
+      padding-bottom: 18px;
+      min-height: 60vh;
+    }
+    .col-lane {
+      flex: 0 0 auto;
+      width: 330px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .col-lane.drag-over {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+    .col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 2px 4px;
+    }
+    .col-title-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .col-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .col-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.1);
+      color: var(--ink-2);
+    }
+    .col-tools { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+    .col-tool-btn {
+      border: none;
+      background: rgba(15, 23, 42, 0.07);
+      color: var(--ink-2);
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+    }
+    .col-tool-btn:hover { background: rgba(15, 23, 42, 0.16); color: var(--ink); }
+    .col-body { display: flex; flex-direction: column; gap: 12px; min-height: 60px; }
+    .col-empty {
+      border: 1.5px dashed rgba(15, 23, 42, 0.2);
+      border-radius: 12px;
+      padding: 18px 12px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .col-add-post-btn {
+      width: 100%;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px dashed rgba(15, 23, 42, 0.22);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--ink-2);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .col-add-post-btn:hover { background: rgba(255, 255, 255, 0.95); color: var(--primary); }
+    .add-section-lane {
+      flex: 0 0 auto;
+      width: 260px;
+      border: 2px dashed rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
+      border-radius: 16px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 800;
+      color: inherit;
+    }
+    .add-section-lane:hover { background: rgba(255, 255, 255, 0.45); }
+    .post-card[draggable="true"] { cursor: grab; }
+    .post-card.dragging { opacity: 0.45; }
+
+    /* Layout: Rows (Horizontal Shelves) */
+    .rows-wrap { display: flex; flex-direction: column; gap: 18px; }
+    .row-shelf {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .row-title { font-weight: 800; font-size: 16px; color: var(--ink); }
+    .row-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      align-items: flex-start;
+    }
+    .row-scroll .post-card { flex: 0 0 310px; }
+
+    /* Layout: Table */
+    .table-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 16px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      overflow-x: auto;
+      box-shadow: var(--shadow-md);
+    }
+    .ns-table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    .ns-table th, .ns-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      vertical-align: middle;
+    }
+    .ns-table th {
+      background: var(--surface-2);
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .tbl-thumb {
+      width: 52px; height: 38px; border-radius: 7px; object-fit: cover;
+      border: 1px solid var(--border); cursor: zoom-in;
+    }
+    .tbl-badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; background: #eff6ff; color: #1d4ed8;
+    }
+
+    /* Layout: Timeline */
+    .timeline-wrap {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+      padding-left: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .timeline-wrap::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.12);
+    }
+    .tl-item { position: relative; }
+    .tl-dot {
+      position: absolute;
+      left: -30px;
+      top: 18px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+    }
+    .tl-time-pill {
+      display: inline-block;
+      margin-bottom: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Layout: Stream */
+    .posts-wrap.layout-stream {
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Section tag on post card */
+    .post-sec-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.12);
+      color: #1d4ed8;
+      margin-top: 2px;
+    }
+
+    /* Fullscreen Slideshow Overlay */
+    .slideshow-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: #0b1120;
+      color: #f8fafc;
+      display: none;
+      flex-direction: column;
+    }
+    .slideshow-overlay.open { display: flex; }
+    .ss-topbar {
+      height: 58px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 12px;
+    }
+    .ss-title-bar { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; min-width: 0; }
+    .ss-title-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ss-controls { display: flex; align-items: center; gap: 8px; }
+    .ss-btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ss-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .ss-btn.active { background: #2563eb; border-color: #3b82f6; }
+
+    .ss-stage {
+      flex: 1;
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 28px 72px;
+      overflow-y: auto;
+    }
+    @media (max-width: 720px) { .ss-stage { padding: 18px 16px 64px; } }
+    .ss-nav-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 22px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 5;
+    }
+    .ss-nav-btn:hover { background: rgba(37, 99, 235, 0.85); }
+    .ss-nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+    .ss-nav-prev { left: 16px; }
+    .ss-nav-next { right: 16px; }
+
+    .ss-cover {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 44px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    @media (max-width: 820px) { .ss-cover { grid-template-columns: 1fr; padding: 26px; text-align: center; } }
+    .ss-cover-icon { font-size: 54px; margin-bottom: 10px; }
+    .ss-cover h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.2; }
+    .ss-cover p { margin: 0 0 20px; font-size: 17px; color: #cbd5e1; line-height: 1.65; }
+    .ss-cover-meta { font-size: 14px; color: #94a3b8; display: flex; flex-wrap: wrap; gap: 14px; }
+    .ss-qr-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .ss-qr-box { width: 196px; height: 196px; display: grid; place-items: center; }
+    .ss-qr-caption { font-size: 13px; font-weight: 700; color: #334155; }
+
+    .ss-slide {
+      width: 100%;
+      max-width: 1080px;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .ss-slide.has-media { grid-template-columns: 1.15fr 0.85fr; align-items: center; }
+    @media (max-width: 860px) { .ss-slide.has-media { grid-template-columns: 1fr; padding: 22px; } }
+    .ss-media img {
+      width: 100%; max-height: 62vh; object-fit: contain; border-radius: 14px; background: #0f172a;
+    }
+    .ss-media iframe {
+      width: 100%; height: 52vh; border: 0; border-radius: 14px; background: #0f172a;
+    }
+    .ss-slide-title { margin: 0 0 14px; font-size: clamp(22px, 3vw, 34px); font-weight: 800; line-height: 1.28; }
+    .ss-slide-body { font-size: 18px; line-height: 1.75; color: #e2e8f0; white-space: pre-wrap; word-break: break-word; }
+    .ss-slide-meta {
+      margin-top: 20px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 13.5px; color: #94a3b8;
+    }
+
+    .ss-bottombar {
+      height: 52px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 14px;
+    }
+    .ss-progress-track { flex: 1; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+    .ss-progress-fill { height: 100%; background: #3b82f6; transition: width 0.25s ease; }
+    .ss-counter { font-size: 13px; font-weight: 700; color: #cbd5e1; white-space: nowrap; }
+    .ss-kbd-hint { font-size: 12px; color: #94a3b8; white-space: nowrap; }
+    @media (max-width: 720px) { .ss-kbd-hint { display: none; } }
+
   </style>
 </head>
 <body>
@@ -687,7 +1158,7 @@
   <section id="viewAuth" class="auth-wrap">
     <div class="auth-card">
       <h1>歡迎使用 NoteShare</h1>
-      <p class="sub">視覺化協作看板平台 · Phase 2 多媒體與互動版</p>
+      <p class="sub">視覺化協作看板平台 · Phase 3 多元排版與簡報模式</p>
 
       <div id="googleBtnContainer" style="margin-bottom:10px;display:flex;justify-content:center;"></div>
       <div id="googleFallbackHint" class="hint" style="text-align:center;margin-bottom:8px;"></div>
@@ -722,7 +1193,7 @@
     <div class="dash-header">
       <div>
         <h1 id="dashGreeting">我的看板</h1>
-        <p>建立並管理您的視覺化協作看板，支援圖片/PDF 上傳、YouTube 內嵌、Emoji 按讚與留言討論。</p>
+        <p>建立並管理您的視覺化協作看板，支援 7 種排版模式、自訂分區、外觀主題與全螢幕簡報播放。</p>
       </div>
       <button class="btn btn-primary" id="openNewBoardBtn" type="button">＋ 建立新看板</button>
     </div>
@@ -751,10 +1222,16 @@
           <span class="sync-dot"></span>
           <span id="syncStatusText">自動同步中</span>
         </button>
-        <div class="seg-control">
-          <button class="seg-btn active" id="btnLayoutWall" type="button">Wall</button>
-          <button class="seg-btn" id="btnLayoutGrid" type="button">Grid</button>
-        </div>
+        <select id="layoutQuickSelect" class="layout-select" title="切換看板排版模式">
+          <option value="wall">🧱 Wall 瀑布流</option>
+          <option value="columns">🗂️ Columns 分區欄</option>
+          <option value="grid">🔲 Grid 網格</option>
+          <option value="rows">🎞️ Rows 水平列</option>
+          <option value="table">📊 Table 表格</option>
+          <option value="timeline">🕒 Timeline 時間軸</option>
+          <option value="stream">📜 Stream 動態流</option>
+        </select>
+        <button class="btn btn-sm btn-slideshow" id="openSlideshowBtn" type="button">▶ 簡報</button>
         <button class="btn btn-sm" id="copyBoardLinkBtn" type="button">🔗 分享</button>
         <button class="btn btn-sm" id="openBoardSettingsBtn" type="button">🎨 設定</button>
       </div>
@@ -768,6 +1245,31 @@
   <!-- Image Lightbox -->
   <div class="lightbox" id="lightbox">
     <img id="lightboxImg" src="" alt="預覽圖片" />
+  </div>
+
+  <!-- Fullscreen Slideshow Overlay (Phase 3) -->
+  <div class="slideshow-overlay" id="slideshowOverlay" role="dialog" aria-modal="true" aria-label="簡報播放模式">
+    <div class="ss-topbar">
+      <div class="ss-title-bar">
+        <span id="ssBoardIcon">📌</span>
+        <span id="ssBoardTitle">簡報播放</span>
+      </div>
+      <div class="ss-controls">
+        <button class="ss-btn" id="ssAutoplayBtn" type="button">▶ 自動播放</button>
+        <button class="ss-btn" id="ssFullscreenBtn" type="button">⛶ 全螢幕</button>
+        <button class="ss-btn" id="ssCloseBtn" type="button">✕ 結束 (ESC)</button>
+      </div>
+    </div>
+    <div class="ss-stage" id="ssStage">
+      <button class="ss-nav-btn ss-nav-prev" id="ssPrevBtn" type="button" title="上一頁 (←)">‹</button>
+      <div id="ssSlideHost" style="width:100%;display:grid;place-items:center;"></div>
+      <button class="ss-nav-btn ss-nav-next" id="ssNextBtn" type="button" title="下一頁 (→)">›</button>
+    </div>
+    <div class="ss-bottombar">
+      <div class="ss-counter" id="ssCounter">1 / 1</div>
+      <div class="ss-progress-track"><div class="ss-progress-fill" id="ssProgressFill" style="width:0%;"></div></div>
+      <div class="ss-kbd-hint">快捷鍵：← / → 翻頁 · Space 下一頁 · F 全螢幕 · P 自動播放</div>
+    </div>
   </div>
 
   <!-- Modal: API Config -->
@@ -817,22 +1319,54 @@
             <input id="bfIcon" type="text" value="📌" maxlength="4" style="text-align:center;font-size:18px;" />
           </div>
           <div class="field">
-            <label for="bfLayout">預設排版</label>
+            <label for="bfLayout">看板排版模式</label>
             <select id="bfLayout">
               <option value="wall">Wall（瀑布流牆面）</option>
+              <option value="columns">Columns（分區欄位）</option>
               <option value="grid">Grid（整齊網格）</option>
+              <option value="rows">Rows（水平分區列）</option>
+              <option value="table">Table（結構表格）</option>
+              <option value="timeline">Timeline（時間軸）</option>
+              <option value="stream">Stream（單欄動態流）</option>
             </select>
           </div>
         </div>
         <div class="field">
           <label>選擇背景桌布</label>
-          <div class="wp-picker" id="wpPicker">
-            <div class="wp-opt wp-slate selected" data-wp="slate"></div>
-            <div class="wp-opt wp-ocean" data-wp="ocean"></div>
-            <div class="wp-opt wp-forest" data-wp="forest"></div>
-            <div class="wp-opt wp-sunset" data-wp="sunset"></div>
-            <div class="wp-opt wp-cork" data-wp="cork"></div>
-            <div class="wp-opt wp-midnight" data-wp="midnight"></div>
+          <div class="wp-picker" id="wpPicker" style="grid-template-columns:repeat(4,1fr);">
+            <div class="wp-opt wp-slate selected" data-wp="slate" title="晨霧灰"></div>
+            <div class="wp-opt wp-paper" data-wp="paper" title="暖紙米白"></div>
+            <div class="wp-opt wp-ocean" data-wp="ocean" title="海洋藍"></div>
+            <div class="wp-opt wp-forest" data-wp="forest" title="森林綠"></div>
+            <div class="wp-opt wp-sunset" data-wp="sunset" title="夕陽橘紫"></div>
+            <div class="wp-opt wp-cork" data-wp="cork" title="軟木塞"></div>
+            <div class="wp-opt wp-aurora" data-wp="aurora" title="極光紫藍"></div>
+            <div class="wp-opt wp-midnight" data-wp="midnight" title="午夜深藍"></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          <div class="field">
+            <label for="bfColorScheme">色彩模式</label>
+            <select id="bfColorScheme">
+              <option value="light">淺色卡片</option>
+              <option value="dark">深色卡片</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bfFont">字體風格</label>
+            <select id="bfFont">
+              <option value="sans">現代黑體</option>
+              <option value="serif">書卷明體</option>
+              <option value="mono">等寬筆記</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bfPostSize">卡片寬度</label>
+            <select id="bfPostSize">
+              <option value="compact">精巧</option>
+              <option value="standard">標準</option>
+              <option value="wide">寬版</option>
+            </select>
           </div>
         </div>
         <div class="modal-footer">
@@ -853,6 +1387,10 @@
       </div>
       <form id="postForm">
         <input type="hidden" id="pfPostId" />
+        <div class="field hidden" id="pfSectionWrap">
+          <label for="pfSectionId">所屬分區</label>
+          <select id="pfSectionId"></select>
+        </div>
         <div class="field">
           <label for="pfSubject">標題</label>
           <input id="pfSubject" type="text" placeholder="輸入貼文主題..." />
@@ -988,7 +1526,7 @@
       CONFIG: 'noteshare_cfg_v1',
       TOKEN: 'noteshare_token_v1',
       GUEST_ID: 'noteshare_guest_id_v1',
-      DEMO_DB: 'noteshare_demo_db_v2'
+      DEMO_DB: 'noteshare_demo_db_v3'
     };
 
     const state = {
@@ -998,9 +1536,12 @@
       user: null,
       boards: [],
       currentBoard: null,
+      sections: [],
       posts: [],
       comments: [],
       reactions: [],
+      dragPostId: null,
+      slideshow: { open: false, index: 0, slides: [], autoTimer: null },
       searchQuery: '',
       openEmojiPostId: null,
       expandedComments: new Set(),
@@ -1051,45 +1592,65 @@
 
     function getDemoDb() {
       const raw = localStorage.getItem(LS_KEYS.DEMO_DB);
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.sections)) parsed.sections = [];
+        return parsed;
+      }
       const now = new Date().toISOString();
+      const earlier = new Date(Date.now() - 3600 * 1000 * 2).toISOString();
+      const earliest = new Date(Date.now() - 3600 * 1000 * 5).toISOString();
       const seed = {
         users: [{
           user_id: 'usr_demo01', email: 'demo@noteshare.app', password: 'password',
           display_name: 'Demo 體驗老師', handle: 'demo_teacher', avatar_url: '',
-          bio: '正在體驗 NoteShare Phase 2 媒體與互動功能！', has_password: true, has_google: false, created_at: now
+          bio: '正在體驗 NoteShare Phase 3 多元排版與簡報模式！', has_password: true, has_google: false, created_at: now
         }],
         boards: [{
           board_id: 'brd_welcome', owner_id: 'usr_demo01', owner_name: 'Demo 體驗老師',
-          title: '這是我的 NoteShare 平台', description: 'Phase 2 已支援圖片壓縮上傳、YouTube 內嵌、Emoji 按讚、留言與即時搜尋！',
-          icon: '📌', layout: 'wall', theme: { wallpaper: 'cork', colorScheme: 'light' },
-          created_at: now, updated_at: now
+          title: '這是我的 NoteShare 平台',
+          description: '試試切換上方 7 種排版（含 Columns 分區拖曳）、調整外觀主題，或點擊「▶ 簡報」全螢幕播放！',
+          icon: '📌', layout: 'columns',
+          theme: { wallpaper: 'cork', colorScheme: 'light', font: 'sans', postSize: 'standard' },
+          created_at: earliest, updated_at: now
         }],
+        sections: [
+          { section_id: 'sec_01', board_id: 'brd_welcome', title: '第一章：課程破冰', sort_order: 1000, created_at: earliest },
+          { section_id: 'sec_02', board_id: 'brd_welcome', title: '第二章：分組共備', sort_order: 2000, created_at: earlier },
+          { section_id: 'sec_03', board_id: 'brd_welcome', title: '第三章：成果回饋', sort_order: 3000, created_at: now }
+        ],
         posts: [
           {
-            post_id: 'pst_yt01', board_id: 'brd_welcome', author_id: 'usr_demo01', author_name: 'Demo 體驗老師',
+            post_id: 'pst_yt01', board_id: 'brd_welcome', section_id: 'sec_01', author_id: 'usr_demo01', author_name: 'Demo 體驗老師',
             subject: '支援 YouTube 影片自動內嵌播放',
-            body: '貼上 YouTube 連結就會自動轉成可播放的影片卡片，點下播放鍵立即觀看！',
+            body: '貼上 YouTube 連結就會自動轉成可播放的影片卡片，在簡報模式中也能直接播放！',
             color: 'amber', attach_type: 'youtube', attach_url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
-            drive_file_id: '', caption: '示範影片（Big Buck Bunny）', created_at: now
+            drive_file_id: '', caption: '示範影片（Big Buck Bunny）', created_at: earliest
           },
           {
-            post_id: 'pst_info02', board_id: 'brd_welcome', author_id: 'usr_demo01', author_name: 'Demo 體驗老師',
-            subject: '試試圖片上傳、按讚與留言互動',
-            body: '點擊右下角「＋ 發布貼文」選擇圖片分頁，前端會自動壓縮圖片並上傳至 Google Drive；下方也可直接按讚與留言！',
-            color: 'emerald', attach_type: 'none', attach_url: '', drive_file_id: '', caption: '', created_at: now
+            post_id: 'pst_info02', board_id: 'brd_welcome', section_id: 'sec_02', author_id: 'usr_demo01', author_name: 'Demo 體驗老師',
+            subject: '試試拖曳卡片跨分區與切換 7 種排版',
+            body: '在 Columns 模式下可以直接將這張卡片拖曳到其他分區欄位；點擊上方下拉選單可切換 Wall、Grid、Rows、Table、Timeline、Stream。',
+            color: 'emerald', attach_type: 'none', attach_url: '', drive_file_id: '', caption: '', created_at: earlier
+          },
+          {
+            post_id: 'pst_slide03', board_id: 'brd_welcome', section_id: 'sec_03', author_id: 'usr_demo01', author_name: 'Demo 體驗老師',
+            subject: '一鍵進入全螢幕 Slideshow 簡報模式',
+            body: '點擊工具列的「▶ 簡報」，首頁會自動生成本看板的 QR Code 方便課堂掃碼加入，並可用方向鍵或自動播放逐則展示貼文。',
+            color: 'sky', attach_type: 'none', attach_url: '', drive_file_id: '', caption: '', created_at: now
           }
         ],
         comments: [
           {
             comment_id: 'cmt_01', post_id: 'pst_yt01', board_id: 'brd_welcome',
             author_id: 'usr_demo01', author_name: 'Demo 體驗老師',
-            content: '可以在頂部搜尋框輸入「YouTube」或「圖片」測試即時篩選！', created_at: now, updated_at: now
+            content: '也可以點右上角「🎨 設定」切換深色卡片與書卷明體喔！', created_at: now, updated_at: now
           }
         ],
         reactions: [
           { reaction_id: 'rxn_01', post_id: 'pst_yt01', board_id: 'brd_welcome', actor_key: 'usr_demo01', emoji: '👍', created_at: now },
-          { reaction_id: 'rxn_02', post_id: 'pst_info02', board_id: 'brd_welcome', actor_key: 'usr_demo01', emoji: '🔥', created_at: now }
+          { reaction_id: 'rxn_02', post_id: 'pst_info02', board_id: 'brd_welcome', actor_key: 'usr_demo01', emoji: '🔥', created_at: now },
+          { reaction_id: 'rxn_03', post_id: 'pst_slide03', board_id: 'brd_welcome', actor_key: 'usr_demo01', emoji: '🎉', created_at: now }
         ]
       };
       localStorage.setItem(LS_KEYS.DEMO_DB, JSON.stringify(seed));
@@ -1140,15 +1701,24 @@
         const b = {
           board_id: 'brd_' + Math.random().toString(36).slice(2, 8), owner_id: curUser.user_id, owner_name: curUser.display_name,
           title: p.title || '未命名看板', description: p.description || '', icon: p.icon || '📌',
-          layout: p.layout || 'wall', theme: p.theme || { wallpaper: 'slate' }, post_count: 0, created_at: now, updated_at: now
+          layout: p.layout || 'wall',
+          theme: Object.assign({ wallpaper: 'slate', colorScheme: 'light', font: 'sans', postSize: 'standard' }, p.theme || {}),
+          post_count: 0, created_at: now, updated_at: now
         };
-        db.boards.unshift(b); saveDemoDb(db); return { ok: true, board: b };
+        db.boards.unshift(b);
+        if (b.layout === 'columns' || b.layout === 'rows') {
+          ['第一章', '第二章', '第三章'].forEach((t, idx) => {
+            db.sections.push({ section_id: 'sec_' + Math.random().toString(36).slice(2, 8), board_id: b.board_id, title: t, sort_order: (idx + 1) * 1000, created_at: now });
+          });
+        }
+        saveDemoDb(db); return { ok: true, board: b };
       }
       if (action === 'boards.get') {
         const b = db.boards.find(x => x.board_id === p.board_id);
         if (!b) throw new Error('找不到此看板');
         return {
           ok: true, board: b,
+          sections: db.sections.filter(x => x.board_id === b.board_id).sort((a, c) => (a.sort_order || 0) - (c.sort_order || 0)),
           posts: db.posts.filter(x => x.board_id === b.board_id),
           comments: db.comments.filter(x => x.board_id === b.board_id),
           reactions: db.reactions.filter(x => x.board_id === b.board_id)
@@ -1162,10 +1732,36 @@
       }
       if (action === 'boards.delete') {
         db.boards = db.boards.filter(x => x.board_id !== p.board_id);
+        db.sections = db.sections.filter(x => x.board_id !== p.board_id);
         db.posts = db.posts.filter(x => x.board_id !== p.board_id);
         db.comments = db.comments.filter(x => x.board_id !== p.board_id);
         db.reactions = db.reactions.filter(x => x.board_id !== p.board_id);
         saveDemoDb(db); return { ok: true };
+      }
+      if (action === 'sections.create') {
+        const list = db.sections.filter(s => s.board_id === p.board_id);
+        const maxOrder = list.reduce((m, s) => Math.max(m, Number(s.sort_order || 0)), 0);
+        const sec = { section_id: 'sec_' + Math.random().toString(36).slice(2, 8), board_id: p.board_id, title: p.title, sort_order: maxOrder + 1000, created_at: now };
+        db.sections.push(sec); saveDemoDb(db); return { ok: true, section: sec };
+      }
+      if (action === 'sections.update') {
+        const sec = db.sections.find(s => s.section_id === p.section_id);
+        if (!sec) throw new Error('找不到分區');
+        sec.title = p.title; saveDemoDb(db); return { ok: true, section: sec };
+      }
+      if (action === 'sections.delete') {
+        db.sections = db.sections.filter(s => s.section_id !== p.section_id);
+        db.posts.forEach(post => { if (post.section_id === p.section_id) post.section_id = ''; });
+        saveDemoDb(db); return { ok: true };
+      }
+      if (action === 'sections.reorder') {
+        (p.section_ids || []).forEach((id, idx) => {
+          const sec = db.sections.find(s => s.section_id === id);
+          if (sec) sec.sort_order = (idx + 1) * 1000;
+        });
+        saveDemoDb(db);
+        const updated = db.sections.filter(s => s.board_id === p.board_id).sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+        return { ok: true, sections: updated };
       }
       if (action === 'files.upload') {
         const isImg = String(p.mime_type || '').startsWith('image/');
@@ -1183,7 +1779,7 @@
           ? p.attach_type
           : (p.attach_url ? (extractYoutubeId(p.attach_url) ? 'youtube' : 'link') : 'none');
         const post = {
-          post_id: 'pst_' + Math.random().toString(36).slice(2, 8), board_id: p.board_id,
+          post_id: 'pst_' + Math.random().toString(36).slice(2, 8), board_id: p.board_id, section_id: p.section_id || '',
           author_id: curUser ? curUser.user_id : 'guest', author_name: curUser ? curUser.display_name : '訪客',
           subject: p.subject || '', body: p.body || '', color: p.color || 'white',
           attach_type: atype, attach_url: p.attach_url || '', drive_file_id: p.drive_file_id || '',
@@ -1197,6 +1793,7 @@
         const atype = p.attach_type ?? (url ? (extractYoutubeId(url) ? 'youtube' : 'link') : 'none');
         Object.assign(post, {
           subject: p.subject ?? post.subject, body: p.body ?? post.body, color: p.color ?? post.color,
+          section_id: p.section_id !== undefined ? p.section_id : (post.section_id || ''),
           attach_url: url, attach_type: atype, drive_file_id: p.drive_file_id ?? post.drive_file_id,
           caption: p.caption ?? post.caption
         });
@@ -1314,7 +1911,7 @@
 
     function openModal(id) { $(id).classList.add('open'); }
     function closeModal(id) { $(id).classList.remove('open'); }
-    function isAnyModalOpen() { return Boolean(document.querySelector('.modal-backdrop.open')); }
+    function isAnyModalOpen() { return Boolean(document.querySelector('.modal-backdrop.open')) || state.slideshow.open; }
 
     function showView(name) {
       ['viewAuth', 'viewDashboard', 'viewBoard'].forEach(v => $(v).classList.add('hidden'));
@@ -1417,6 +2014,7 @@
       try {
         const res = await apiCall('boards.get', { board_id: boardId });
         state.currentBoard = res.board;
+        state.sections = res.sections || [];
         state.posts = res.posts || [];
         state.comments = res.comments || [];
         state.reactions = res.reactions || [];
@@ -1561,19 +2159,74 @@
         </div>`;
     }
 
+    function isBoardOwner() {
+      return Boolean(state.user && state.currentBoard && state.user.user_id === state.currentBoard.owner_id);
+    }
+
+    function getSectionName(secId) {
+      if (!secId) return '未分類';
+      const s = state.sections.find(x => x.section_id === secId);
+      return s ? s.title : '未分類';
+    }
+
+    function buildPostCardHtml(p, b, opts = {}) {
+      const canEdit = state.user && (state.user.user_id === p.author_id || state.user.user_id === b.owner_id);
+      const draggableAttr = opts.draggable && canEdit ? 'draggable="true"' : '';
+      const showSectionChip = opts.showSectionChip && p.section_id && state.sections.some(s => s.section_id === p.section_id);
+      return `
+        <article class="post-card c-${escapeHtml(p.color || 'white')}" data-post-id="${escapeHtml(p.post_id)}" ${draggableAttr}>
+          <div class="post-head">
+            <div>
+              <div class="post-author">${escapeHtml(p.author_name || '訪客')}</div>
+              <div class="post-time">${formatShortTime(p.created_at)}</div>
+              ${showSectionChip ? `<span class="post-sec-chip">🗂️ ${escapeHtml(getSectionName(p.section_id))}</span>` : ''}
+            </div>
+            ${canEdit ? `<div class="post-menu"><button type="button" data-edit="${escapeHtml(p.post_id)}">編輯</button><button type="button" data-del="${escapeHtml(p.post_id)}">刪除</button></div>` : ''}
+          </div>
+          ${p.subject ? `<h3 class="post-subject">${escapeHtml(p.subject)}</h3>` : ''}
+          ${renderMediaHtml(p)}
+          ${p.body ? `<p class="post-body">${escapeHtml(p.body)}</p>` : ''}
+          ${renderReactionsHtml(p.post_id)}
+          ${renderCommentsHtml(p.post_id, b.owner_id)}
+        </article>`;
+    }
+
+    function getGroupedColumns(filtered) {
+      const groups = state.sections.map(s => ({
+        section_id: s.section_id,
+        title: s.title,
+        isVirtual: false,
+        posts: filtered.filter(p => p.section_id === s.section_id)
+      }));
+      const validIds = new Set(state.sections.map(s => s.section_id));
+      const unassigned = filtered.filter(p => !p.section_id || !validIds.has(p.section_id));
+      if (unassigned.length || !groups.length) {
+        groups.push({ section_id: '', title: '未分類', isVirtual: true, posts: unassigned });
+      }
+      return groups;
+    }
+
     function renderBoard() {
       const b = state.currentBoard;
-      const wp = (b.theme && b.theme.wallpaper) || 'slate';
+      const theme = Object.assign({ wallpaper: 'slate', colorScheme: 'light', font: 'sans', postSize: 'standard' }, b.theme || {});
+      const wp = theme.wallpaper || 'slate';
+      const darkHero = wp === 'slate' || wp === 'paper';
       const stage = $('viewBoard');
-      stage.className = `board-stage wp-${wp} ${wp === 'slate' ? 'dark-text' : 'light-text'}`;
+      stage.className = [
+        'board-stage',
+        `wp-${wp}`,
+        darkHero ? 'dark-text' : 'light-text',
+        theme.colorScheme === 'dark' ? 'scheme-dark' : '',
+        theme.font === 'serif' ? 'font-serif' : (theme.font === 'mono' ? 'font-mono' : ''),
+        theme.postSize === 'compact' ? 'size-compact' : (theme.postSize === 'wide' ? 'size-wide' : '')
+      ].filter(Boolean).join(' ');
 
       $('boardIconDisplay').textContent = b.icon || '📌';
       $('boardTitleDisplay').textContent = b.title;
       $('boardDescDisplay').textContent = b.description || '';
 
-      const isGrid = b.layout === 'grid';
-      $('btnLayoutWall').classList.toggle('active', !isGrid);
-      $('btnLayoutGrid').classList.toggle('active', isGrid);
+      const layout = b.layout || 'wall';
+      $('layoutQuickSelect').value = layout;
 
       const filtered = getFilteredPosts();
       const banner = $('searchBanner');
@@ -1585,33 +2238,415 @@
       }
 
       const wrap = $('postsWrap');
-      wrap.className = `posts-wrap ${isGrid ? 'layout-grid' : 'layout-wall'}`;
+      wrap.className = `posts-wrap layout-${layout}`;
 
+      if (layout === 'columns') {
+        renderColumnsLayout(wrap, filtered, b);
+        return;
+      }
+      if (layout === 'rows') {
+        renderRowsLayout(wrap, filtered, b);
+        return;
+      }
+      if (layout === 'table') {
+        renderTableLayout(wrap, filtered, b);
+        return;
+      }
+      if (layout === 'timeline') {
+        renderTimelineLayout(wrap, filtered, b);
+        return;
+      }
+
+      // Wall / Grid / Stream
       if (!filtered.length) {
         wrap.innerHTML = `<div class="empty-state" style="column-span:all;grid-column:1/-1;"><h3>${state.searchQuery ? '找不到符合關鍵字的貼文' : '這個看板還是空的'}</h3><p style="color:var(--muted);font-size:14px;">${state.searchQuery ? '請嘗試其他關鍵字或清除搜尋條件。' : '點擊右下角「＋ 發布貼文」新增第一則內容！'}</p></div>`;
         return;
       }
+      wrap.innerHTML = filtered.map(p => buildPostCardHtml(p, b, { showSectionChip: state.sections.length > 0 })).join('');
+      bindPostCardEvents(wrap);
+    }
 
-      wrap.innerHTML = filtered.map(p => {
-        const canEdit = state.user && (state.user.user_id === p.author_id || state.user.user_id === b.owner_id);
+    function renderColumnsLayout(wrap, filtered, b) {
+      const owner = isBoardOwner();
+      const groups = getGroupedColumns(filtered);
+
+      const lanesHtml = groups.map((g, idx) => {
+        const realIdx = state.sections.findIndex(s => s.section_id === g.section_id);
+        const toolsHtml = (!g.isVirtual && owner) ? `
+          <div class="col-tools">
+            <button type="button" class="col-tool-btn" data-sec-move="${escapeHtml(g.section_id)}" data-dir="-1" title="左移分區" ${realIdx <= 0 ? 'disabled' : ''}>←</button>
+            <button type="button" class="col-tool-btn" data-sec-move="${escapeHtml(g.section_id)}" data-dir="1" title="右移分區" ${realIdx >= state.sections.length - 1 ? 'disabled' : ''}>→</button>
+            <button type="button" class="col-tool-btn" data-sec-rename="${escapeHtml(g.section_id)}" title="重新命名">✎</button>
+            <button type="button" class="col-tool-btn" data-sec-del="${escapeHtml(g.section_id)}" title="刪除分區">🗑</button>
+          </div>` : '';
+
+        const cardsHtml = g.posts.length
+          ? g.posts.map(p => buildPostCardHtml(p, b, { draggable: true })).join('')
+          : `<div class="col-empty">此分區尚無貼文<br/>可拖曳卡片至此或點擊下方新增</div>`;
+
         return `
-          <article class="post-card c-${escapeHtml(p.color || 'white')}" data-post-id="${escapeHtml(p.post_id)}">
-            <div class="post-head">
-              <div>
-                <div class="post-author">${escapeHtml(p.author_name || '訪客')}</div>
-                <div class="post-time">${formatShortTime(p.created_at)}</div>
+          <div class="col-lane" data-drop-section="${escapeHtml(g.section_id)}">
+            <div class="col-head">
+              <div class="col-title-wrap">
+                <span class="col-title">${escapeHtml(g.title)}</span>
+                <span class="col-count">${g.posts.length}</span>
               </div>
-              ${canEdit ? `<div class="post-menu"><button type="button" data-edit="${escapeHtml(p.post_id)}">編輯</button><button type="button" data-del="${escapeHtml(p.post_id)}">刪除</button></div>` : ''}
+              ${toolsHtml}
             </div>
-            ${p.subject ? `<h3 class="post-subject">${escapeHtml(p.subject)}</h3>` : ''}
-            ${renderMediaHtml(p)}
-            ${p.body ? `<p class="post-body">${escapeHtml(p.body)}</p>` : ''}
-            ${renderReactionsHtml(p.post_id)}
-            ${renderCommentsHtml(p.post_id, b.owner_id)}
-          </article>`;
+            <div class="col-body">${cardsHtml}</div>
+            <button type="button" class="col-add-post-btn" data-add-in-sec="${escapeHtml(g.section_id)}">＋ 在此分區新增貼文</button>
+          </div>`;
       }).join('');
 
+      const addSecHtml = owner ? `<button type="button" class="add-section-lane" id="btnAddSection">＋ 新增分區欄位</button>` : '';
+      wrap.innerHTML = `<div class="columns-track">${lanesHtml}${addSecHtml}</div>`;
       bindPostCardEvents(wrap);
+      bindSectionAndDragEvents(wrap);
+    }
+
+    function renderRowsLayout(wrap, filtered, b) {
+      const owner = isBoardOwner();
+      const groups = getGroupedColumns(filtered);
+      const shelvesHtml = groups.map(g => {
+        const cardsHtml = g.posts.length
+          ? g.posts.map(p => buildPostCardHtml(p, b)).join('')
+          : `<div class="col-empty" style="min-width:240px;">此分區尚無貼文</div>`;
+        return `
+          <div class="row-shelf">
+            <div class="row-head">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="row-title">${escapeHtml(g.title)}</span>
+                <span class="col-count">${g.posts.length}</span>
+              </div>
+              <div style="display:flex;gap:6px;">
+                ${(!g.isVirtual && owner) ? `<button type="button" class="btn btn-sm" data-sec-rename="${escapeHtml(g.section_id)}">✎ 改名</button><button type="button" class="btn btn-sm" data-sec-del="${escapeHtml(g.section_id)}">🗑</button>` : ''}
+                <button type="button" class="btn btn-sm btn-primary" data-add-in-sec="${escapeHtml(g.section_id)}">＋ 新增貼文</button>
+              </div>
+            </div>
+            <div class="row-scroll">${cardsHtml}</div>
+          </div>`;
+      }).join('');
+
+      const addBtn = owner ? `<div style="text-align:center;margin-top:4px;"><button type="button" class="btn" id="btnAddSection">＋ 新增水平分區列</button></div>` : '';
+      wrap.innerHTML = `<div class="rows-wrap">${shelvesHtml}${addBtn}</div>`;
+      bindPostCardEvents(wrap);
+      bindSectionAndDragEvents(wrap);
+    }
+
+    function renderTableLayout(wrap, filtered, b) {
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="empty-state"><h3>${state.searchQuery ? '找不到符合關鍵字的貼文' : '尚無貼文資料'}</h3></div>`;
+        return;
+      }
+      const rowsHtml = filtered.map(p => {
+        const canEdit = state.user && (state.user.user_id === p.author_id || state.user.user_id === b.owner_id);
+        const rxnCount = state.reactions.filter(r => r.post_id === p.post_id).length;
+        const cmtCount = state.comments.filter(c => c.post_id === p.post_id).length;
+        const thumb = p.attach_type === 'image' && p.attach_url
+          ? `<img class="tbl-thumb media-img" src="${escapeHtml(p.attach_url)}" alt="" />`
+          : (p.attach_type === 'youtube' ? '🎬 影片' : (p.attach_type === 'pdf' ? '📄 PDF' : (p.attach_url ? '🔗 連結' : '—')));
+        return `
+          <tr>
+            <td>${thumb}</td>
+            <td><strong>${escapeHtml(p.subject || '（無標題）')}</strong></td>
+            <td style="max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.body || p.caption || '—')}</td>
+            <td><span class="tbl-badge">${escapeHtml(getSectionName(p.section_id))}</span></td>
+            <td>${escapeHtml(p.author_name || '訪客')}</td>
+            <td>👍 ${rxnCount} · 💬 ${cmtCount}</td>
+            <td style="white-space:nowrap;">${formatShortTime(p.created_at)}</td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn btn-sm" data-slide-post="${escapeHtml(p.post_id)}">檢視</button>
+              ${canEdit ? `<button type="button" class="btn btn-sm" data-edit="${escapeHtml(p.post_id)}">編輯</button> <button type="button" class="btn btn-sm btn-danger" data-del="${escapeHtml(p.post_id)}">刪除</button>` : ''}
+            </td>
+          </tr>`;
+      }).join('');
+
+      wrap.innerHTML = `
+        <div class="table-card">
+          <table class="ns-table">
+            <thead>
+              <tr><th>附件</th><th>標題</th><th>內容摘要</th><th>分區</th><th>作者</th><th>互動</th><th>發布時間</th><th>操作</th></tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>`;
+      bindPostCardEvents(wrap);
+      wrap.querySelectorAll('[data-slide-post]').forEach(btn => {
+        btn.addEventListener('click', () => openSlideshow(btn.dataset.slidePost));
+      });
+    }
+
+    function renderTimelineLayout(wrap, filtered, b) {
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="empty-state"><h3>${state.searchQuery ? '找不到符合關鍵字的貼文' : '這個時間軸還是空的'}</h3></div>`;
+        return;
+      }
+      const chronological = filtered.slice().sort((a, c) => String(a.created_at || '').localeCompare(String(c.created_at || '')));
+      wrap.innerHTML = `<div class="timeline-wrap">${chronological.map(p => `
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time-pill">🕒 ${formatShortTime(p.created_at)} ${p.section_id ? '· ' + escapeHtml(getSectionName(p.section_id)) : ''}</div>
+          ${buildPostCardHtml(p, b)}
+        </div>`).join('')}</div>`;
+      bindPostCardEvents(wrap);
+    }
+
+    function bindSectionAndDragEvents(wrap) {
+      const addSecBtn = wrap.querySelector('#btnAddSection');
+      if (addSecBtn) {
+        addSecBtn.addEventListener('click', async () => {
+          const title = prompt('請輸入新分區名稱（例如：第四章、討論區）：');
+          if (!title || !title.trim()) return;
+          try {
+            const res = await apiCall('sections.create', { board_id: state.currentBoard.board_id, title: title.trim() });
+            state.sections.push(res.section);
+            renderBoard();
+            showToast('已新增分區「' + res.section.title + '」');
+          } catch (err) { showToast(err.message); }
+        });
+      }
+
+      wrap.querySelectorAll('[data-add-in-sec]').forEach(btn => {
+        btn.addEventListener('click', () => openPostModal(null, btn.dataset.addInSec));
+      });
+
+      wrap.querySelectorAll('[data-sec-rename]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const sec = state.sections.find(s => s.section_id === btn.dataset.secRename);
+          if (!sec) return;
+          const next = prompt('修改分區名稱：', sec.title);
+          if (!next || !next.trim() || next.trim() === sec.title) return;
+          try {
+            const res = await apiCall('sections.update', { section_id: sec.section_id, title: next.trim() });
+            sec.title = res.section.title;
+            renderBoard();
+            showToast('已更新分區名稱');
+          } catch (err) { showToast(err.message); }
+        });
+      });
+
+      wrap.querySelectorAll('[data-sec-del]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('確定要刪除此分區嗎？（分區內的貼文將會保留並移至「未分類」）')) return;
+          try {
+            const secId = btn.dataset.secDel;
+            await apiCall('sections.delete', { section_id: secId });
+            state.sections = state.sections.filter(s => s.section_id !== secId);
+            state.posts.forEach(p => { if (p.section_id === secId) p.section_id = ''; });
+            renderBoard();
+            showToast('已刪除分區');
+          } catch (err) { showToast(err.message); }
+        });
+      });
+
+      wrap.querySelectorAll('[data-sec-move]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const secId = btn.dataset.secMove;
+          const dir = Number(btn.dataset.dir);
+          const idx = state.sections.findIndex(s => s.section_id === secId);
+          const targetIdx = idx + dir;
+          if (idx === -1 || targetIdx < 0 || targetIdx >= state.sections.length) return;
+          const copy = state.sections.slice();
+          const [moved] = copy.splice(idx, 1);
+          copy.splice(targetIdx, 0, moved);
+          state.sections = copy;
+          renderBoard();
+          try {
+            await apiCall('sections.reorder', {
+              board_id: state.currentBoard.board_id,
+              section_ids: state.sections.map(s => s.section_id)
+            });
+          } catch (err) { showToast(err.message); }
+        });
+      });
+
+      // Drag & Drop 貼文跨分區移動
+      wrap.querySelectorAll('.post-card[draggable="true"]').forEach(card => {
+        card.addEventListener('dragstart', (e) => {
+          state.dragPostId = card.dataset.postId;
+          card.classList.add('dragging');
+          if (e.dataTransfer) e.dataTransfer.setData('text/plain', state.dragPostId);
+        });
+        card.addEventListener('dragend', () => {
+          card.classList.remove('dragging');
+          state.dragPostId = null;
+          wrap.querySelectorAll('.col-lane.drag-over').forEach(l => l.classList.remove('drag-over'));
+        });
+      });
+
+      wrap.querySelectorAll('.col-lane[data-drop-section]').forEach(lane => {
+        lane.addEventListener('dragover', (e) => {
+          if (!state.dragPostId) return;
+          e.preventDefault();
+          lane.classList.add('drag-over');
+        });
+        lane.addEventListener('dragleave', () => lane.classList.remove('drag-over'));
+        lane.addEventListener('drop', async (e) => {
+          e.preventDefault();
+          lane.classList.remove('drag-over');
+          const postId = state.dragPostId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+          const targetSecId = lane.dataset.dropSection;
+          if (!postId) return;
+          const post = state.posts.find(p => p.post_id === postId);
+          if (!post || (post.section_id || '') === targetSecId) return;
+          const prevSecId = post.section_id || '';
+          post.section_id = targetSecId;
+          renderBoard();
+          try {
+            await apiCall('posts.update', { post_id: postId, section_id: targetSecId });
+            showToast('已移至「' + getSectionName(targetSecId) + '」');
+          } catch (err) {
+            post.section_id = prevSecId;
+            renderBoard();
+            showToast(err.message);
+          }
+        });
+      });
+    }
+
+    /* ==========================================================================
+     * Phase 3: 全螢幕 Slideshow 簡報模式（封面自動 QR Code + 逐則投影片 + 鍵盤與自動播放）
+     * ======================================================================== */
+    function openSlideshow(jumpPostId = null) {
+      if (!state.currentBoard) return;
+      const filtered = getFilteredPosts();
+      const orderedPosts = (state.currentBoard.layout === 'columns' || state.currentBoard.layout === 'rows')
+        ? getGroupedColumns(filtered).flatMap(g => g.posts)
+        : filtered;
+
+      const slides = [{ type: 'cover', board: state.currentBoard, count: orderedPosts.length }]
+        .concat(orderedPosts.map(p => ({ type: 'post', post: p })));
+
+      let startIdx = 0;
+      if (jumpPostId) {
+        const found = slides.findIndex(s => s.type === 'post' && s.post.post_id === jumpPostId);
+        if (found !== -1) startIdx = found;
+      }
+
+      state.slideshow = { open: true, index: startIdx, slides, autoTimer: null };
+      $('ssBoardIcon').textContent = state.currentBoard.icon || '📌';
+      $('ssBoardTitle').textContent = state.currentBoard.title;
+      $('ssAutoplayBtn').classList.remove('active');
+      $('ssAutoplayBtn').textContent = '▶ 自動播放';
+      $('slideshowOverlay').classList.add('open');
+      renderSlideshowSlide();
+    }
+
+    function closeSlideshow() {
+      stopSlideshowAutoplay();
+      state.slideshow.open = false;
+      $('slideshowOverlay').classList.remove('open');
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function stopSlideshowAutoplay() {
+      if (state.slideshow.autoTimer) {
+        clearInterval(state.slideshow.autoTimer);
+        state.slideshow.autoTimer = null;
+      }
+      $('ssAutoplayBtn').classList.remove('active');
+      $('ssAutoplayBtn').textContent = '▶ 自動播放';
+    }
+
+    function toggleSlideshowAutoplay() {
+      if (state.slideshow.autoTimer) {
+        stopSlideshowAutoplay();
+        return;
+      }
+      $('ssAutoplayBtn').classList.add('active');
+      $('ssAutoplayBtn').textContent = '⏸ 暫停播放';
+      state.slideshow.autoTimer = setInterval(() => {
+        if (state.slideshow.index < state.slideshow.slides.length - 1) {
+          state.slideshow.index++;
+        } else {
+          state.slideshow.index = 0;
+        }
+        renderSlideshowSlide();
+      }, 6000);
+    }
+
+    function toggleSlideshowFullscreen() {
+      const el = $('slideshowOverlay');
+      if (!document.fullscreenElement) {
+        el.requestFullscreen().catch(() => showToast('此瀏覽器不支援全螢幕 API'));
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function renderSlideshowSlide() {
+      const { index, slides } = state.slideshow;
+      const item = slides[index];
+      const host = $('ssSlideHost');
+      $('ssCounter').textContent = `${index + 1} / ${slides.length}`;
+      $('ssProgressFill').style.width = `${((index + 1) / Math.max(slides.length, 1)) * 100}%`;
+      $('ssPrevBtn').disabled = index <= 0;
+      $('ssNextBtn').disabled = index >= slides.length - 1;
+
+      if (item.type === 'cover') {
+        const b = item.board;
+        const shareUrl = new URL(location.href);
+        shareUrl.searchParams.set('board', b.board_id);
+        host.innerHTML = `
+          <div class="ss-cover">
+            <div>
+              <div class="ss-cover-icon">${escapeHtml(b.icon || '📌')}</div>
+              <h1>${escapeHtml(b.title)}</h1>
+              <p>${escapeHtml(b.description || '掃描右側 QR Code 立即加入協作看板並同步瀏覽貼文。')}</p>
+              <div class="ss-cover-meta">
+                <span>👤 ${escapeHtml(b.owner_name || 'NoteShare 作者')}</span>
+                <span>📝 共 ${item.count} 則貼文</span>
+                <span>🗂️ ${state.sections.length} 個分區</span>
+              </div>
+            </div>
+            <div class="ss-qr-card">
+              <div class="ss-qr-box" id="ssQrBox"></div>
+              <div class="ss-qr-caption">掃描 QR Code 加入看板</div>
+            </div>
+          </div>`;
+        const qrBox = $('ssQrBox');
+        if (window.QRCode && qrBox) {
+          new QRCode(qrBox, { text: shareUrl.toString(), width: 188, height: 188, colorDark: '#0f172a', colorLight: '#ffffff' });
+        } else if (qrBox) {
+          qrBox.innerHTML = `<div style="font-size:12px;color:#64748b;word-break:break-all;">${escapeHtml(shareUrl.toString())}</div>`;
+        }
+        return;
+      }
+
+      const p = item.post;
+      const ytId = p.attach_url ? extractYoutubeId(p.attach_url) : null;
+      let mediaHtml = '';
+      if (ytId) {
+        mediaHtml = `<div class="ss-media"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>${p.caption ? `<div class="hint" style="color:#cbd5e1;margin-top:8px;">${escapeHtml(p.caption)}</div>` : ''}</div>`;
+      } else if (p.attach_type === 'image' && p.attach_url) {
+        mediaHtml = `<div class="ss-media"><img src="${escapeHtml(p.attach_url)}" alt="${escapeHtml(p.caption || p.subject || '')}" />${p.caption ? `<div class="hint" style="color:#cbd5e1;margin-top:8px;text-align:center;">${escapeHtml(p.caption)}</div>` : ''}</div>`;
+      } else if (p.attach_type === 'pdf' && p.attach_url) {
+        mediaHtml = `<div class="ss-media"><iframe src="${escapeHtml(p.attach_url)}" title="PDF 簡報預覽"></iframe>${p.caption ? `<div class="hint" style="color:#cbd5e1;margin-top:8px;">${escapeHtml(p.caption)}</div>` : ''}</div>`;
+      } else if (p.attach_url) {
+        mediaHtml = `<div class="ss-media"><a class="post-link-box" style="background:rgba(255,255,255,0.1);color:#93c5fd;" href="${escapeHtml(p.attach_url)}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHtml(p.attach_url)}</a></div>`;
+      }
+
+      const rxns = state.reactions.filter(r => r.post_id === p.post_id);
+      const rxnMap = new Map();
+      rxns.forEach(r => rxnMap.set(r.emoji, (rxnMap.get(r.emoji) || 0) + 1));
+      const rxnSummary = Array.from(rxnMap.entries()).map(([e, c]) => `${e} ${c}`).join('  ');
+      const cmtCount = state.comments.filter(c => c.post_id === p.post_id).length;
+
+      host.innerHTML = `
+        <div class="ss-slide ${mediaHtml ? 'has-media' : ''}">
+          ${mediaHtml}
+          <div>
+            ${p.section_id ? `<div style="margin-bottom:10px;"><span class="tbl-badge">🗂️ ${escapeHtml(getSectionName(p.section_id))}</span></div>` : ''}
+            ${p.subject ? `<h2 class="ss-slide-title">${escapeHtml(p.subject)}</h2>` : ''}
+            ${p.body ? `<div class="ss-slide-body">${escapeHtml(p.body)}</div>` : ''}
+            <div class="ss-slide-meta">
+              <span>👤 ${escapeHtml(p.author_name || '訪客')} · ${formatShortTime(p.created_at)}</span>
+              <span>${rxnSummary ? rxnSummary + ' · ' : ''}💬 ${cmtCount} 則留言</span>
+            </div>
+          </div>
+        </div>`;
     }
 
     function bindPostCardEvents(wrap) {
@@ -1780,15 +2815,30 @@
       $('bfIcon').value = board ? (board.icon || '📌') : '📌';
       $('bfLayout').value = board ? (board.layout || 'wall') : 'wall';
       $('deleteBoardBtn').classList.toggle('hidden', !board);
-      state.selectedWp = (board && board.theme && board.theme.wallpaper) || 'slate';
+      const theme = (board && board.theme) || {};
+      state.selectedWp = theme.wallpaper || 'slate';
+      $('bfColorScheme').value = theme.colorScheme || 'light';
+      $('bfFont').value = theme.font || 'sans';
+      $('bfPostSize').value = theme.postSize || 'standard';
       document.querySelectorAll('#wpPicker .wp-opt').forEach(el => el.classList.toggle('selected', el.dataset.wp === state.selectedWp));
       openModal('modalBoard');
     }
 
-    function openPostModal(post = null) {
+    function openPostModal(post = null, defaultSectionId = '') {
       $('modalPostTitle').textContent = post ? '編輯貼文' : '發布新貼文';
       $('pfSubmitBtn').textContent = post ? '更新貼文' : '發布';
       $('pfPostId').value = post ? post.post_id : '';
+      const secWrap = $('pfSectionWrap');
+      const secSel = $('pfSectionId');
+      if (state.sections.length > 0) {
+        secWrap.classList.remove('hidden');
+        secSel.innerHTML = '<option value="">（未分類）</option>' +
+          state.sections.map(s => `<option value="${escapeHtml(s.section_id)}">${escapeHtml(s.title)}</option>`).join('');
+        secSel.value = post ? (post.section_id || '') : (defaultSectionId || '');
+      } else {
+        secWrap.classList.add('hidden');
+        secSel.innerHTML = '';
+      }
       $('pfSubject').value = post ? (post.subject || '') : '';
       $('pfBody').value = post ? (post.body || '') : '';
       $('pfCaption').value = post ? (post.caption || '') : '';
@@ -1995,7 +3045,12 @@
       const payload = {
         board_id: id, title: $('bfTitle').value.trim(), description: $('bfDesc').value.trim(),
         icon: $('bfIcon').value.trim() || '📌', layout: $('bfLayout').value,
-        theme: { wallpaper: state.selectedWp, colorScheme: 'light' }
+        theme: {
+          wallpaper: state.selectedWp,
+          colorScheme: $('bfColorScheme').value,
+          font: $('bfFont').value,
+          postSize: $('bfPostSize').value
+        }
       };
       try {
         if (id) {
@@ -2025,8 +3080,32 @@
         try { await apiCall('boards.update', { board_id: state.currentBoard.board_id, layout }); } catch (err) {}
       }
     }
-    $('btnLayoutWall').addEventListener('click', () => switchBoardLayout('wall'));
-    $('btnLayoutGrid').addEventListener('click', () => switchBoardLayout('grid'));
+    $('layoutQuickSelect').addEventListener('change', (e) => switchBoardLayout(e.target.value));
+    $('openSlideshowBtn').addEventListener('click', () => openSlideshow());
+    $('ssCloseBtn').addEventListener('click', () => closeSlideshow());
+    $('ssAutoplayBtn').addEventListener('click', () => toggleSlideshowAutoplay());
+    $('ssFullscreenBtn').addEventListener('click', () => toggleSlideshowFullscreen());
+    $('ssPrevBtn').addEventListener('click', () => {
+      if (state.slideshow.index > 0) { state.slideshow.index--; renderSlideshowSlide(); }
+    });
+    $('ssNextBtn').addEventListener('click', () => {
+      if (state.slideshow.index < state.slideshow.slides.length - 1) { state.slideshow.index++; renderSlideshowSlide(); }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!state.slideshow.open) return;
+      if (e.key === 'Escape') closeSlideshow();
+      else if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        if (state.slideshow.index < state.slideshow.slides.length - 1) { state.slideshow.index++; renderSlideshowSlide(); }
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (state.slideshow.index > 0) { state.slideshow.index--; renderSlideshowSlide(); }
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleSlideshowFullscreen();
+      } else if (e.key.toLowerCase() === 'p') {
+        toggleSlideshowAutoplay();
+      }
+    });
 
     $('copyBoardLinkBtn').addEventListener('click', async () => {
       if (!state.currentBoard) return;
@@ -2071,6 +3150,7 @@
         const payload = {
           post_id: postId,
           board_id: state.currentBoard.board_id,
+          section_id: state.sections.length > 0 ? $('pfSectionId').value : '',
           subject: $('pfSubject').value.trim(),
           body: $('pfBody').value.trim(),
           caption: $('pfCaption').value.trim(),
